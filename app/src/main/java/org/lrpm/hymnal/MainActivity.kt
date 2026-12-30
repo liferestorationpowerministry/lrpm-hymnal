@@ -43,16 +43,19 @@ private val Ink = Color(0xFF17243A)
 private val Muted = Color(0xFF718096)
 
 class MainActivity : ComponentActivity() {
+    private var authCallbackVersion by mutableIntStateOf(0)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         runCatching { LrpmAccountService.handleDeepLink(intent) }
-        setContent { LrpmHymnalApp() }
+        setContent { LrpmHymnalApp(authCallbackVersion) }
     }
 
     override fun onNewIntent(intent: android.content.Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
         runCatching { LrpmAccountService.handleDeepLink(intent) }
+        authCallbackVersion++
     }
 }
 
@@ -75,7 +78,7 @@ private data class Hymn(
 
 // The list intentionally starts empty: no unverified or third-party hymn lyrics are bundled.
 @Composable
-private fun LrpmHymnalApp() {
+private fun LrpmHymnalApp(authCallbackVersion: Int) {
     val context = LocalContext.current
     var showSplash by remember { mutableStateOf(true) }
     LaunchedEffect(Unit) { delay(1800); showSplash = false }
@@ -141,6 +144,7 @@ private fun LrpmHymnalApp() {
                         onBack = { screen = Screen.HYMNS_LIST })
                 } ?: run { screen = Screen.HYMNS_LIST }
                 Screen.ACCOUNT -> AccountScreen(
+                    authCallbackVersion = authCallbackVersion,
                     onBack = { screen = Screen.MAIN },
                     onSignedIn = { screen = Screen.MAIN; selectedTab = Tab.PROFILE }
                 )
