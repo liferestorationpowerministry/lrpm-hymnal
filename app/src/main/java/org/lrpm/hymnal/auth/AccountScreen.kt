@@ -36,12 +36,14 @@ fun AccountScreen(
     onBack: () -> Unit,
     onSignedIn: () -> Unit,
     onGuest: () -> Unit,
-    onRegistrationSubmitted: () -> Unit
+    onRegistrationSubmitted: () -> Unit,
+    isPasswordRecovery: Boolean,
+    onPasswordResetCompleted: () -> Unit
 ) {
-    LaunchedEffect(authCallbackVersion) {
-        if (authCallbackVersion > 0 && LrpmAccountService.isSignedIn()) onSignedIn()
+    LaunchedEffect(authCallbackVersion, isPasswordRecovery) {
+        if (authCallbackVersion > 0 && !isPasswordRecovery && LrpmAccountService.isSignedIn()) onSignedIn()
     }
-    var mode by remember { mutableStateOf("register") }
+    var mode by remember { mutableStateOf(if (isPasswordRecovery) "reset" else "register") }
     var fullName by remember { mutableStateOf("") }
     var username by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
@@ -55,6 +57,12 @@ fun AccountScreen(
     val termsPrefs = remember { context.getSharedPreferences("lrpm_hymnal_legal", android.content.Context.MODE_PRIVATE) }
     var termsAccepted by remember { mutableStateOf(termsPrefs.getBoolean("terms_accepted_v1", false)) }
     val scope = rememberCoroutineScope()
+    LaunchedEffect(isPasswordRecovery) {
+        if (isPasswordRecovery) {
+            mode = "reset"
+            message = "Choose a new password for your account."
+        }
+    }
 
     Column(
         Modifier.fillMaxSize().background(AuthNavy).verticalScroll(rememberScrollState()).padding(horizontal = 22.dp, vertical = 12.dp),
@@ -62,15 +70,25 @@ fun AccountScreen(
     ) {
         IconButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, contentDescription = "Back", tint = AuthGold) }
         Text("WELCOME TO LRPM HYMNAL", color = AuthGold, fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.5.sp)
-        Text(if (mode == "register") "Create your account" else "Welcome back", color = Color.White, fontSize = 27.sp, fontWeight = FontWeight.Bold)
-        Text("Your account keeps your worship profile and favourites with you.", color = Color(0xFFD7DFE9), fontSize = 13.sp)
+        Text(when (mode) {
+            "register" -> "Create your account"
+            "reset" -> "Set a new password"
+            else -> "Welcome back"
+        }, color = Color.White, fontSize = 27.sp, fontWeight = FontWeight.Bold)
+        Text(
+            if (mode == "reset") "Choose a strong new password for your LRPM HYMNAL account."
+            else "Your account keeps your worship profile and favourites with you.",
+            color = Color(0xFFD7DFE9), fontSize = 13.sp
+        )
 
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf("register" to "Register", "signin" to "Sign in").forEach { (key, label) ->
-                if (mode == key) Button(onClick = { mode = key; message = null }, modifier = Modifier.weight(1f),
-                    colors = ButtonDefaults.buttonColors(containerColor = AuthGold, contentColor = AuthNavy)) { Text(label) }
-                else OutlinedButton(onClick = { mode = key; message = null }, modifier = Modifier.weight(1f)) {
-                    Text(label, color = AuthGold)
+        if (mode != "reset") {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf("register" to "Register", "signin" to "Sign in").forEach { (key, label) ->
+                    if (mode == key) Button(onClick = { mode = key; message = null }, modifier = Modifier.weight(1f),
+                        colors = ButtonDefaults.buttonColors(containerColor = AuthGold, contentColor = AuthNavy)) { Text(label) }
+                    else OutlinedButton(onClick = { mode = key; message = null }, modifier = Modifier.weight(1f)) {
+                        Text(label, color = AuthGold)
+                    }
                 }
             }
         }
@@ -81,15 +99,17 @@ fun AccountScreen(
             OutlinedTextField(username, { username = it }, modifier = Modifier.fillMaxWidth(),
                 label = { Text("Username") }, singleLine = true)
         }
-        OutlinedTextField(email, { email = it.trimStart() }, modifier = Modifier.fillMaxWidth(),
-            label = { Text("Email address") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email))
+        if (mode != "reset") {
+            OutlinedTextField(email, { email = it.trimStart() }, modifier = Modifier.fillMaxWidth(),
+                label = { Text("Email address") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email))
+        }
         OutlinedTextField(password, { password = it }, modifier = Modifier.fillMaxWidth(),
-            label = { Text("Password") }, singleLine = true,
+            label = { Text(if (mode == "reset") "New password" else "Password") }, singleLine = true,
             visualTransformation = if (showPassword) VisualTransformation.None else PasswordVisualTransformation(),
             trailingIcon = { IconButton(onClick = { showPassword = !showPassword }) { Icon(if (showPassword) Icons.Filled.VisibilityOff else Icons.Filled.Visibility, "Toggle password visibility") } })
-        if (mode == "register") {
+        if (mode == "register" || mode == "reset") {
             OutlinedTextField(confirmPassword, { confirmPassword = it }, modifier = Modifier.fillMaxWidth(),
-                label = { Text("Confirm password") }, singleLine = true,
+                label = { Text(if (mode == "reset") "Confirm new password" else "Confirm password") }, singleLine = true,
                 visualTransformation = if (showConfirmPassword) VisualTransformation.None else PasswordVisualTransformation(),
                 trailingIcon = { IconButton(onClick = { showConfirmPassword = !showConfirmPassword }) { Icon(if (showConfirmPassword) Icons.Filled.VisibilityOff else Icons.Filled.Visibility, "Toggle confirmation visibility") } })
         }
@@ -102,18 +122,29 @@ fun AccountScreen(
                     busy = true
                     message = null
                     try {
-                        if (mode == "register") {
-                            if (password != confirmPassword) error("The passwords do not match.")
-                            LrpmAccountService.register(fullName, username, email, password)
-                            if (LrpmAccountService.isSignedIn()) {
-                                onSignedIn()
-                            } else {
-                                onRegistrationSubmitted()
-                                message = "Registration received. Check your email and verify your address before signing in."
+                        when (mode) {
+                            "register" -> {
+                                if (password != confirmPassword) error("The passwords do not match.")
+                                LrpmAccountService.register(fullName, username, email, password)
+                                if (LrpmAccountService.isSignedIn()) {
+                                    onSignedIn()
+                                } else {
+                                    onRegistrationSubmitted()
+                                    message = "Registration received. Check your email and verify your address before signing in."
+                                }
                             }
-                        } else {
-                            LrpmAccountService.signIn(email, password)
-                            onSignedIn()
+                            "reset" -> {
+                                if (password != confirmPassword) error("The passwords do not match.")
+                                LrpmAccountService.updatePassword(password)
+                                password = ""
+                                confirmPassword = ""
+                                message = "Your password has been updated."
+                                onPasswordResetCompleted()
+                            }
+                            else -> {
+                                LrpmAccountService.signIn(email, password)
+                                onSignedIn()
+                            }
                         }
                     } catch (e: Exception) {
                         message = e.message ?: "We could not complete that request. Please try again."
@@ -130,20 +161,23 @@ fun AccountScreen(
             Text(when {
                 busy -> "Please wait…"
                 mode == "register" -> "Create account"
+                mode == "reset" -> "Save new password"
                 else -> "Sign in"
             }, fontWeight = FontWeight.Bold)
         }
 
-        OutlinedButton(onClick = {
-            scope.launch {
-                busy = true
-                message = null
-                try { LrpmAccountService.signInWithGoogle() }
-                catch (e: Exception) { message = e.message ?: "Google sign-in could not start." }
-                finally { busy = false }
+        if (mode != "reset") {
+            OutlinedButton(onClick = {
+                scope.launch {
+                    busy = true
+                    message = null
+                    try { LrpmAccountService.signInWithGoogle() }
+                    catch (e: Exception) { message = e.message ?: "Google sign-in could not start." }
+                    finally { busy = false }
+                }
+            }, enabled = !busy, modifier = Modifier.fillMaxWidth().height(48.dp)) {
+                Icon(Icons.Filled.Login, null); Spacer(Modifier.width(8.dp)); Text("Continue with Google")
             }
-        }, enabled = !busy, modifier = Modifier.fillMaxWidth().height(48.dp)) {
-            Icon(Icons.Filled.Login, null); Spacer(Modifier.width(8.dp)); Text("Continue with Google")
         }
 
         if (mode == "signin") {
@@ -163,13 +197,14 @@ fun AccountScreen(
             }, enabled = !busy) { Text("Forgot password?", color = AuthGold) }
         }
 
-        Text("Google sign-in requires the ministry's Google provider to be enabled in Supabase Auth.", color = Color(0xFFD7DFE9), fontSize = 11.sp)
-
-        Spacer(Modifier.weight(1f))
-        TextButton(onClick = onGuest, modifier = Modifier.fillMaxWidth()) {
-            Text("Continue as guest", color = AuthGold, fontWeight = FontWeight.SemiBold)
+        if (mode != "reset") {
+            Text("Google sign-in requires the ministry's Google provider to be enabled in Supabase Auth.", color = Color(0xFFD7DFE9), fontSize = 11.sp)
+            Spacer(Modifier.weight(1f))
+            TextButton(onClick = onGuest, modifier = Modifier.fillMaxWidth()) {
+                Text("Continue as guest", color = AuthGold, fontWeight = FontWeight.SemiBold)
+            }
+            Text("You can browse without an account. Your guest profile stays on this phone until you register.", color = Color(0xFFD7DFE9), fontSize = 11.sp)
         }
-        Text("You can browse without an account. Your guest profile stays on this phone until you register.", color = Color(0xFFD7DFE9), fontSize = 11.sp)
         Text("LIFE RESTORATION POWER MINISTRY", color = AuthGold, fontWeight = FontWeight.SemiBold, fontSize = 10.sp)
     }
     if (!termsAccepted) {
