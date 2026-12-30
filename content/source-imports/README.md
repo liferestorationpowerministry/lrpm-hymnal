@@ -20,3 +20,13 @@ See `twi-source-audit.json`. The source contains 770 records, but the audit foun
 
 ## Import policy
 Do not add any candidate to the app's offline assets merely because it is visible online. Retain full verses, choruses, title, source, licence and authorship where available. Keep incomplete records and unresolved title collisions out of the final player library.
+
+
+## Review of the other discovered repositories
+
+- [ChurchApps WorshipCommonsContent](https://github.com/ChurchApps/WorshipCommonsContent): song-by-song licences are recorded in each `song.json`. LRPM's current English asset already contains 635 records sourced from this library; 635 normalized titles are unique and the current JSON has no empty lyric fields. The repository's own rights ledger still flags records for Ghana-specific review.
+- [Gospel Hymns & Songs](https://github.com/marvinjude/gospel-hymns): 260 JSON records were inspected. No repository licence file was found in the inspected root, so these lyrics were not copied.
+- [OpenChristianData](https://github.com/OpenChristianData/open-christian-data): repository code/tooling uses CC BY-NC 4.0, but published texts have per-text terms. No bulk lyric import was made.
+- [Hymn Book JSON Data](https://github.com/josmithua/song-data): contains Believers Hymn Book and Sacred Songs for Singing Saints; repository declares AGPL-3.0. No lyrics were imported pending review of source-text rights and distribution obligations.
+- [Rejnac compiled-hymnal index](https://github.com/rejnac/compiled-hymnal): useful discovery index, not a separately cleared lyric collection.
+- [Rejnac Twi Hymnal](https://github.com/rejnac-foundation/twi-hymnal): audited separately; see `twi-source-audit.json`. No lyrics imported pending permission for the underlying translation.
