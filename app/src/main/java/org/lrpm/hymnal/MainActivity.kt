@@ -431,6 +431,7 @@ private fun LrpmHymnalApp(authCallbackVersion: Int, passwordRecoveryLink: Boolea
                     hymnCounts = hymns.groupingBy { it.language }.eachCount(),
                     hymnsTotal = hymns.size,
                     announcements = announcements,
+                    hymns = hymns.toList(), onOpenHymn = openHymn,
                     isSignedIn = signedIn,
                     memberId = memberNumber?.let { "LRPM-" + it.padStart(6, '0') },
                     accountName = accountName,
@@ -640,6 +641,7 @@ private fun MainShell(
     hasPlayer: Boolean, playerTitle: String?, isPlaying: Boolean, onPlayer: () -> Unit, onClearPlayer: () -> Unit, favoritesCount: Int,
     recentHymns: List<Hymn>, onOpenRecentHymn: (Hymn) -> Unit, featuredHymn: Hymn?,
     hymnCounts: Map<String, Int>, hymnsTotal: Int, announcements: List<HymnalAnnouncement>,
+    hymns: List<Hymn>, onOpenHymn: (Hymn) -> Unit,
     isSignedIn: Boolean, memberId: String?, accountName: String?, accountEmail: String?,
     guestId: String?, onLogout: () -> Unit
 ) {
@@ -798,7 +800,7 @@ private fun MainShell(
                         featuredHymn, hymnCounts, hymnsTotal, announcements
                     )
                     Tab.HYMNS -> HymnsLanding(onSelectHymnLanguage, hymnCounts)
-                    Tab.GIDEON_AI -> GideonAiScreen(hymns = hymns.toList(), onOpenHymn = openHymn)
+                    Tab.GIDEON_AI -> GideonAiScreen(hymns = hymns, onOpenHymn = onOpenHymn)
                     Tab.PROFILE -> ProfileScreen(
                         onOpenSettings, onOpenFavorites, favoritesCount, onOpenSignIn, isSignedIn,
                         memberId, accountName, accountEmail, guestId, onLogout
@@ -2525,7 +2527,7 @@ private fun SettingsScreen(current: String, pending: String, onPending: (String)
 @Composable
 private fun HymnCreditsScreen(onBack: () -> Unit) {
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(22.dp),
+        Modifier.fillMaxSize().verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(22.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
