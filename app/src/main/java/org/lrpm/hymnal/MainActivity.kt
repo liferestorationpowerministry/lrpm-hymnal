@@ -98,7 +98,7 @@ private enum class Tab(val label: String) {
     HOME("Home"), HYMNS("Hymns"), GIDEON_AI("GIDEON AI"), PROFILE("Profile"), MINISTRY("Ministry")
 }
 
-private enum class Screen { MAIN, SETTINGS, HYMNS_LIST, HYMN_DETAIL, PLAYER, ACCOUNT }
+private enum class Screen { MAIN, SCRIPTURE, SETTINGS, HYMNS_LIST, HYMN_DETAIL, PLAYER, ACCOUNT }
 
 private data class Hymn(
     val id: String,
@@ -140,7 +140,7 @@ private fun LrpmHymnalApp(authCallbackVersion: Int, passwordRecoveryLink: Boolea
     )
     val entryNumber = prefs.getInt("splash_entry_count", 0)
     val identityKey = if (signedIn) LrpmAccountService.currentUserId().orEmpty() else guestId ?: "visitor"
-    val splashVariant = Math.floorMod(identityKey.hashCode() + entryNumber, 5)
+    val splashVariant = Math.floorMod(identityKey.hashCode() + entryNumber, 20)
     val splashMessage = splashMessages[Math.floorMod(identityKey.hashCode() + entryNumber, splashMessages.size)]
     LaunchedEffect(Unit) {
         prefs.edit().putInt("splash_entry_count", prefs.getInt("splash_entry_count", 0) + 1).putLong("last_opened_at", System.currentTimeMillis()).apply()
@@ -148,14 +148,21 @@ private fun LrpmHymnalApp(authCallbackVersion: Int, passwordRecoveryLink: Boolea
             runCatching { LrpmAccountService.currentMemberNumber()?.let { memberNumber = it.toString() } }
         }
         if (showSplash) {
-            delay(1800)
+            delay(8000)
             showSplash = false
         }
     }
     var selectedTab by remember { mutableStateOf(Tab.HOME) }
     var passwordRecoveryMode by remember(passwordRecoveryLink) { mutableStateOf(passwordRecoveryLink) }
     var screen by remember(passwordRecoveryLink) {
-        mutableStateOf(if (passwordRecoveryLink) Screen.ACCOUNT else if (signedIn || guestId != null) Screen.MAIN else Screen.ACCOUNT)
+        mutableStateOf(
+            when {
+                passwordRecoveryLink -> Screen.ACCOUNT
+                signedIn || guestId != null -> Screen.MAIN
+                !prefs.getBoolean("scripture_welcome_seen_v1", false) -> Screen.SCRIPTURE
+                else -> Screen.ACCOUNT
+            }
+        )
     }
     LaunchedEffect(authCallbackVersion) {
         // Recovery links must stay on the password form even after Supabase restores a session.
@@ -304,6 +311,12 @@ private fun LrpmHymnalApp(authCallbackVersion: Int, passwordRecoveryLink: Boolea
             if (showSplash) {
                 SplashScreen(message = splashMessage, displayName = accountName ?: if (guestId != null) "Guest" else null, variant = splashVariant)
             } else when (screen) {
+                Screen.SCRIPTURE -> ScriptureWelcomeScreen(
+                    onContinue = {
+                        prefs.edit().putBoolean("scripture_welcome_seen_v1", true).apply()
+                        screen = Screen.ACCOUNT
+                    }
+                )
                 Screen.SETTINGS -> SettingsScreen(
                     selectedLanguage, pendingLanguage,
                     onPending = { pendingLanguage = it },
@@ -487,13 +500,68 @@ private fun LrpmHymnalApp(authCallbackVersion: Int, passwordRecoveryLink: Boolea
 
 
 @Composable
+private fun ScriptureWelcomeScreen(onContinue: () -> Unit) {
+    Column(
+        Modifier.fillMaxSize().background(
+            Brush.verticalGradient(listOf(Navy, Color(0xFF173657), Color(0xFF071426)))
+        ).padding(horizontal = 26.dp, vertical = 30.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Icon(Icons.Filled.MenuBook, contentDescription = null, tint = GoldLight, modifier = Modifier.size(58.dp))
+        Spacer(Modifier.height(22.dp))
+        Text("A MOMENT IN THE WORD", color = GoldLight, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.8.sp)
+        Spacer(Modifier.height(18.dp))
+        Text(
+            "Sing to the LORD a new song; sing to the LORD, all the earth.",
+            color = Color.White, fontSize = 25.sp, fontWeight = FontWeight.SemiBold,
+            textAlign = TextAlign.Center, lineHeight = 34.sp
+        )
+        Spacer(Modifier.height(12.dp))
+        Text("Psalm 96:1", color = GoldLight, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+        Spacer(Modifier.height(22.dp))
+        Text(
+            "May every hymn draw your heart closer to God, strengthen your faith and fill your life with praise.",
+            color = Color.White.copy(alpha = .82f), fontSize = 14.sp,
+            textAlign = TextAlign.Center, lineHeight = 22.sp
+        )
+        Spacer(Modifier.height(34.dp))
+        Button(
+            onClick = onContinue,
+            modifier = Modifier.fillMaxWidth().height(54.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = Gold, contentColor = Navy),
+            shape = RoundedCornerShape(16.dp)
+        ) {
+            Text("Continue to LRPM HYMNAL", fontWeight = FontWeight.Bold)
+        }
+        Spacer(Modifier.height(16.dp))
+        Text("LIFE RESTORATION POWER MINISTRY", color = GoldLight.copy(alpha = .75f), fontSize = 10.sp, letterSpacing = 1.2.sp)
+    }
+}
+
+@Composable
 private fun SplashScreen(message: String, displayName: String?, variant: Int) {
     val backgrounds = listOf(
         listOf(Navy, Color(0xFF102746), Color(0xFF061326)),
         listOf(Color(0xFF101E38), Color(0xFF314968), Color(0xFF071321)),
         listOf(Color(0xFF171A32), Color(0xFF55452F), Color(0xFF08172C)),
         listOf(Color(0xFF0B2630), Color(0xFF214B50), Color(0xFF071923)),
-        listOf(Color(0xFF251A35), Color(0xFF49364F), Color(0xFF0A172B))
+        listOf(Color(0xFF251A35), Color(0xFF49364F), Color(0xFF0A172B)),
+        listOf(Color(0xFF061B2D), Color(0xFF23506A), Color(0xFF071321)),
+        listOf(Color(0xFF261C13), Color(0xFF71532C), Color(0xFF101A29)),
+        listOf(Color(0xFF102A24), Color(0xFF35634B), Color(0xFF071923)),
+        listOf(Color(0xFF20152E), Color(0xFF68466C), Color(0xFF0A172B)),
+        listOf(Color(0xFF14243B), Color(0xFF53647C), Color(0xFF08172C)),
+        listOf(Color(0xFF2A1B18), Color(0xFF754A3A), Color(0xFF111827)),
+        listOf(Color(0xFF092B36), Color(0xFF28717A), Color(0xFF071923)),
+        listOf(Color(0xFF1C2038), Color(0xFF4C5274), Color(0xFF091528)),
+        listOf(Color(0xFF2B2113), Color(0xFF80643A), Color(0xFF111B2B)),
+        listOf(Color(0xFF0D2435), Color(0xFF315C78), Color(0xFF08172C)),
+        listOf(Color(0xFF1B2630), Color(0xFF53636B), Color(0xFF0B1724)),
+        listOf(Color(0xFF2B1830), Color(0xFF76506D), Color(0xFF101728)),
+        listOf(Color(0xFF0D2A25), Color(0xFF39705B), Color(0xFF071923)),
+        listOf(Color(0xFF202B43), Color(0xFF66718B), Color(0xFF0B1728)),
+        listOf(Color(0xFF302315), Color(0xFF8A6B3E), Color(0xFF101A29))
     )
     Box(
         Modifier.fillMaxSize().background(
@@ -504,7 +572,7 @@ private fun SplashScreen(message: String, displayName: String?, variant: Int) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Image(
                 painter = painterResource(id = org.lrpm.hymnal.R.drawable.lrpm_hymnal_foreground),
-                contentDescription = "LRPM Bible emblem",
+                contentDescription = "LRPM HYMNAL emblem",
                 modifier = Modifier.size(124.dp).clip(RoundedCornerShape(28.dp))
             )
             Text("LRPM HYMNAL", color = Ivory, fontSize = 27.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 2.sp)
@@ -718,7 +786,28 @@ private fun MainShell(
             onDismissRequest = { showAbout = false },
             title = { Text("About LRPM HYMNAL", color = Navy) },
             text = {
-                Text("A hymn and worship companion of LIFE RESTORATION POWER MINISTRY. Created to help people explore hymns, worship, learn and grow in faith.\n\nDeveloped by GIDEON GALLEY-FIADONU · IT Department.", color = Ink)
+                Column(
+                    Modifier.heightIn(max = 440.dp).verticalScroll(androidx.compose.foundation.rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Text("ABOUT THE APP", color = Gold, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                    Text(
+                        "LRPM HYMNAL is the hymn and worship companion of LIFE RESTORATION POWER MINISTRY. It is being developed to help worshippers discover and read hymns, explore the four language collections, build a personal worship library and grow through worship and learning.",
+                        color = Ink
+                    )
+                    Text("ABOUT THE DEVELOPER", color = Gold, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                    Text(
+                        "GIDEON GALLEY-FIADONU\nIT DEPARTMENT · LIFE RESTORATION POWER MINISTRY",
+                        color = Navy, fontWeight = FontWeight.Bold
+                    )
+                    Text(
+                        "Gideon Galley-Fiadonu is a Ghanaian technology enthusiast, web and mobile app developer, and digital creator serving in the IT Department of Life Restoration Power Ministry. He designed and developed LRPM HYMNAL, built the LRPM BIBLE Android app, and designed and developed the LRPM ministry website.",
+                        color = Ink
+                    )
+                    Text("OTHER LRPM DIGITAL WORK", color = Gold, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                    Text("LRPM BIBLE · Android application\nLRPM Ministry Website · https://lrpm.floot.app", color = Ink)
+                    Text("Restoring Lives. Raising Destinies. Releasing Power.", color = Muted, fontSize = 11.sp)
+                }
             },
             confirmButton = { TextButton(onClick = { showAbout = false }) { Text("Close") } }
         )
