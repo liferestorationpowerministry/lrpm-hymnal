@@ -75,6 +75,8 @@ object LrpmAccountService {
     fun currentUserId(): String? = client.auth.currentUserOrNull()?.id
     fun currentFullName(): String? =
         client.auth.currentUserOrNull()?.userMetadata?.get("full_name")?.toString()?.trim('"')
+    fun currentPhoneNumber(): String? =
+        client.auth.currentUserOrNull()?.userMetadata?.get("phone_number")?.toString()?.trim('"')
 
     suspend fun currentMemberNumber(): Long? {
         val uid = currentUserId() ?: return null
