@@ -7,15 +7,16 @@ import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.auth.handleDeeplinks
 import io.github.jan.supabase.auth.providers.Google
 import io.github.jan.supabase.auth.providers.builtin.Email
+import io.github.jan.supabase.postgrest.Postgrest
+import io.github.jan.supabase.postgrest.from
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 
-/**
- * LRPM HYMNAL account service.
- *
- * Supabase Auth replaces Firebase for this app. The publishable key is safe for
- * mobile-client use; never place a Supabase secret/service-role key in the APK.
- */
+@Serializable
+private data class MemberNumberRow(@SerialName("member_number") val memberNumber: Long)
+
 object LrpmAccountService {
     private const val AUTH_REDIRECT = "lrpmhymnal://auth-callback"
 
@@ -27,12 +28,12 @@ object LrpmAccountService {
             install(Auth) {
                 scheme = "lrpmhymnal"
                 host = "auth-callback"
-                // Session persistence and automatic token refresh use the SDK defaults.
             }
+            install(Postgrest)
         }
     }
 
-    suspend fun register(fullName: String, username: String, email: String, password: String) {
+    suspend fun register(fullName: String, username: String, phoneNumber: String, email: String, password: String) {
         require(fullName.isNotBlank()) { "Enter your full name." }
         require(username.matches(Regex("^[A-Za-z0-9_]{3,24}$"))) {
             "Username must be 3–24 characters and use letters, numbers or underscores."
@@ -46,6 +47,7 @@ object LrpmAccountService {
             data = buildJsonObject {
                 put("full_name", fullName.trim())
                 put("username", username.trim())
+                if (phoneNumber.isNotBlank()) put("phone_number", phoneNumber.trim())
             }
         }
     }
@@ -69,8 +71,18 @@ object LrpmAccountService {
     }
 
     fun isSignedIn(): Boolean = client.auth.currentSessionOrNull() != null
-
     fun currentEmail(): String? = client.auth.currentUserOrNull()?.email
+    fun currentUserId(): String? = client.auth.currentUserOrNull()?.id
+    fun currentFullName(): String? =
+        client.auth.currentUserOrNull()?.userMetadata?.get("full_name")?.toString()?.trim('"')
+
+    suspend fun currentMemberNumber(): Long? {
+        val uid = currentUserId() ?: return null
+        return client.from("lrpm_hymnal_profiles")
+            .select { filter { eq("auth_uid", uid) } }
+            .decodeList<MemberNumberRow>()
+            .firstOrNull()?.memberNumber
+    }
 
     suspend fun signOut() {
         client.auth.signOut()
