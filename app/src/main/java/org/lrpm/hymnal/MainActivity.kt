@@ -157,6 +157,14 @@ private fun LrpmHymnalApp(authCallbackVersion: Int) {
         context.getSharedPreferences("lrpm_hymnal_local", android.content.Context.MODE_PRIVATE)
             .edit().putStringSet("favorites", favorites.toSet()).apply()
     }
+    val recentHymnIds = remember {
+        mutableStateListOf<String>().apply {
+            addAll(prefs.getString("recent_hymn_ids", "").orEmpty().split("|").filter { it.isNotBlank() }.take(20))
+        }
+    }
+    LaunchedEffect(recentHymnIds.toList()) {
+        prefs.edit().putString("recent_hymn_ids", recentHymnIds.joinToString("|")).apply()
+    }
     val hymns = remember { mutableStateListOf<Hymn>() }
     LaunchedEffect(Unit) {
         if (hymns.isEmpty()) {
@@ -191,6 +199,15 @@ private fun LrpmHymnalApp(authCallbackVersion: Int) {
         }
     }
 
+    val recentHymns = recentHymnIds.mapNotNull { id -> hymns.firstOrNull { it.id == id } }
+    val openHymn: (Hymn) -> Unit = { hymn ->
+        recentHymnIds.remove(hymn.id)
+        recentHymnIds.add(0, hymn.id)
+        while (recentHymnIds.size > 20) recentHymnIds.removeAt(recentHymnIds.lastIndex)
+        selectedHymn = hymn
+        screen = Screen.HYMN_DETAIL
+    }
+
     MaterialTheme(
         colorScheme = lightColorScheme(
             primary = Navy, onPrimary = Ivory, secondary = Gold, onSecondary = Navy,
@@ -221,7 +238,7 @@ private fun LrpmHymnalApp(authCallbackVersion: Int) {
                     language = selectedHymnLanguage, search = search, onSearch = { search = it },
                     category = selectedCategory, onCategory = { selectedCategory = it },
                     hymns = hymns, favorites = favorites,
-                    onOpen = { selectedHymn = it; screen = Screen.HYMN_DETAIL },
+                    onOpen = openHymn,
                     onBack = { screen = Screen.MAIN }
                 )
                 Screen.HYMN_DETAIL -> selectedHymn?.let { hymn ->
@@ -273,6 +290,8 @@ private fun LrpmHymnalApp(authCallbackVersion: Int) {
                     isPlaying = playing,
                     onPlayer = { screen = Screen.PLAYER },
                     favoritesCount = favorites.size,
+                    recentHymns = recentHymns,
+                    onOpenRecentHymn = openHymn,
                     hymnCounts = hymns.groupingBy { it.language }.eachCount(),
                     hymnsTotal = hymns.size,
                     isSignedIn = signedIn,
@@ -348,6 +367,7 @@ private fun MainShell(
     selectedTab: Tab, onTab: (Tab) -> Unit, onOpenSettings: () -> Unit,
     onOpenHymns: () -> Unit, onOpenFavorites: () -> Unit, onSelectHymnLanguage: (String) -> Unit, onOpenSignIn: () -> Unit,
     hasPlayer: Boolean, isPlaying: Boolean, onPlayer: () -> Unit, favoritesCount: Int,
+    recentHymns: List<Hymn>, onOpenRecentHymn: (Hymn) -> Unit,
     hymnCounts: Map<String, Int>, hymnsTotal: Int,
     isSignedIn: Boolean, memberId: String?, accountName: String?, accountEmail: String?,
     guestId: String?, onLogout: () -> Unit
@@ -382,7 +402,7 @@ private fun MainShell(
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             when (selectedTab) {
-                Tab.HOME -> HomeScreen(onOpenHymns, onOpenFavorites, onSelectHymnLanguage, onOpenSettings, favoritesCount, accountName, guestId, hymnCounts, hymnsTotal)
+                Tab.HOME -> HomeScreen(onOpenHymns, onOpenFavorites, onSelectHymnLanguage, onOpenSettings, favoritesCount, accountName, guestId, recentHymns, onOpenRecentHymn, hymnCounts, hymnsTotal)
                 Tab.HYMNS -> HymnsLanding(onSelectHymnLanguage, hymnCounts)
                 Tab.GIDEON_AI -> GideonAiScreen()
                 Tab.PROFILE -> ProfileScreen(
@@ -413,7 +433,7 @@ private fun MainShell(
 }
 
 @Composable
-private fun HomeScreen(onHymns: () -> Unit, onFavorites: () -> Unit, onSelectLanguage: (String) -> Unit, onSettings: () -> Unit, favorites: Int, accountName: String?, guestId: String?, hymnCounts: Map<String, Int>, hymnsTotal: Int) {
+private fun HomeScreen(onHymns: () -> Unit, onFavorites: () -> Unit, onSelectLanguage: (String) -> Unit, onSettings: () -> Unit, favorites: Int, accountName: String?, guestId: String?, recentHymns: List<Hymn>, onOpenRecentHymn: (Hymn) -> Unit, hymnCounts: Map<String, Int>, hymnsTotal: Int) {
     val greeting = when (java.time.LocalTime.now().hour) { in 5..11 -> "Good morning"; in 12..16 -> "Good afternoon"; else -> "Good evening" }
     val dailyReadings = listOf(
         "The LORD is my shepherd; I shall not want. — Psalm 23:1 (KJV)",
@@ -479,6 +499,24 @@ private fun HomeScreen(onHymns: () -> Unit, onFavorites: () -> Unit, onSelectLan
                                     Icon(Icons.Filled.ChevronRight, null, tint = Muted, modifier = Modifier.size(17.dp))
                                 }
                             }
+                        }
+                    }
+                }
+            }
+        }
+        if (recentHymns.isNotEmpty()) item {
+            Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
+                SectionHeading("Recently opened", "Pick up where you left off")
+                recentHymns.take(5).forEach { hymn ->
+                    Surface(Modifier.fillMaxWidth().clickable { onOpenRecentHymn(hymn) }, color = Color.White, shape = RoundedCornerShape(14.dp)) {
+                        Row(Modifier.padding(horizontal = 14.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Filled.History, null, tint = Gold)
+                            Spacer(Modifier.width(10.dp))
+                            Column(Modifier.weight(1f)) {
+                                Text(hymn.title, color = Navy, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                                Text("${hymn.language} · ${hymn.firstLine}", color = Muted, fontSize = 11.sp, maxLines = 1)
+                            }
+                            Icon(Icons.Filled.ChevronRight, null, tint = Muted)
                         }
                     }
                 }
