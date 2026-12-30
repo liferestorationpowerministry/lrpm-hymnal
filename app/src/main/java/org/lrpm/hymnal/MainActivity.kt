@@ -834,13 +834,11 @@ private fun MainShell(
                     verticalArrangement = Arrangement.spacedBy(9.dp)
                 ) {
                     Text("THIRD-PARTY OWNERSHIP", color = Gold, fontWeight = FontWeight.Bold, fontSize = 12.sp)
-                    Text("Third-party hymn words, translations, music and arrangements remain the property of their respective authors and rights holders. LRPM HYMNAL does not claim ownership.", color = Ink, fontSize = 12.sp)
-                    Text("SOURCE & LICENCES", color = Gold, fontWeight = FontWeight.Bold, fontSize = 12.sp)
-                    Text("Sources include Project Gutenberg and WorshipCommonsContent; each hymn retains its credited authorship and applicable source/licence details. LRPM claims no ownership of third-party works.", color = Ink, fontSize = 12.sp)
-                    Text("CREDIT", color = Gold, fontWeight = FontWeight.Bold, fontSize = 12.sp)
-                    Text("Source: ChurchApps WorshipCommonsContent (GitHub). Hymns remain the works of their respective authors and rights holders; LRPM claims no ownership.", color = Ink, fontSize = 11.sp)
+                    Text("Hymn words, translations and arrangements remain the work and property of their respective authors and rights holders. LRPM HYMNAL does not claim ownership.", color = Ink, fontSize = 12.sp)
+                    Text("SOURCE & CREDIT", color = Gold, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                    Text("English collection sources include Project Gutenberg and ChurchApps WorshipCommonsContent (github.com/ChurchApps/WorshipCommonsContent). Author, translator and available licence credits appear with each hymn.", color = Ink, fontSize = 11.sp)
                     Text("ACCOUNT PRIVACY", color = Gold, fontWeight = FontWeight.Bold, fontSize = 12.sp)
-                    Text("Account information supports sign-in and account features in LRPM HYMNAL. Hymn texts in the bundled collections remain available offline.", color = Ink, fontSize = 12.sp)
+                    Text("Account information supports sign-in and account features in LRPM HYMNAL. Bundled hymn texts remain available offline.", color = Ink, fontSize = 12.sp)
                 }
             },
             confirmButton = { TextButton(onClick = { showPrivacyRights = false }) { Text("Close") } }

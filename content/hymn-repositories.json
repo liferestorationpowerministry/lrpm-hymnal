@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "generatedAt": "2026-12-30",
-  "note": "All LRPM tags are uppercase and use language-local numbering. A source's US public-domain label is not proof of Ghana public-domain status. Attribution does not replace permission.",
+  "note": "All LRPM hymn numbers and tags are assigned by LRPM. Display numbers are language-local (Hymn No. 001, without a language suffix); tags are uppercase and language-distinct, e.g. LRPM.HYMN.EN.001 and LRPM.HYMN.GA.001. Source identifiers are provenance only. Public-domain labels from US catalogues are not Ghana-specific legal opinions.",
   "collections": [
     {
       "language": "English",
       "appAsset": "app/src/main/assets/hymns/en.json",
-      "currentlyBundled": 453,
+      "currentlyBundled": 635,
       "discovered": {
         "source": "ChurchApps WorshipCommonsContent",
         "url": "https://github.com/ChurchApps/WorshipCommonsContent",
@@ -18,7 +18,7 @@
         "globallyLicensedImported": 47,
         "rightsReviewPendingInApp": 333
       },
-      "status": "453 English entries are present in the source asset. 29 have CC BY/BY-SA terms and 47 have the WorshipCommons free-for-worship grant. 333 entries are marked public domain in the US only and remain flagged for Ghana territorial review; CI prevents an APK from being produced until those rights are cleared. 32 historic 1870 entries also require territorial review."
+      "status": "635 English hymns/songs are bundled offline. The 518 source entries marked PD were checked against existing titles; 182 new records were added and two entries with known conflicting copyright dates were withheld. Author, source and available licence metadata are retained. The remaining PD labels still require Ghana-specific clearance before public distribution."
     },
     {
       "language": "Twi",
