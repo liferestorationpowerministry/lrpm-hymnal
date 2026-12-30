@@ -2,9 +2,18 @@
 
 ## Repository inventory
 
-The current app keeps lyrics in four independent bundled JSON files. Current bundled counts remain English 12, Twi 1, Ewe 0, Ga 0. Source discovery is not the same as permission to redistribute.
+The current app keeps lyrics in four independent bundled JSON files. Current bundled counts: English 30, Twi 1, Ewe 0, Ga 0. English and Twi entries carry LRPM-assigned numbers and identifiers; Ewe and Ga remain empty until rights-cleared texts are added. Source discovery is not the same as permission to redistribute.
 
 See `content/hymn-repositories.json` for source counts and rights status, and `app/src/main/assets/listen/english-midi-catalog.json` for the 507 English public-domain-labelled MIDI entries.
+
+## LRPM hymn pack identifiers and tags
+
+- Each hymn receives an LRPM collection number, starting at 1 independently within each language.
+- The stable identifier format is `LRPM-HYMN-{LANG}-{FOUR_DIGIT_NUMBER}`; examples: `LRPM-HYMN-EN-0001`, `LRPM-HYMN-TW-0001`.
+- The identifier is assigned by LRPM and is never copied from the source hymnal's number, code, or repository ID.
+- The `lrpmTags` array contains LRPM-controlled theme tags in the form `LRPM-THEME-{THEME}`. Source-book classifications are not reused as LRPM tags.
+- Original source hymn numbers, when useful, are stored separately as provenance metadata and are not the LRPM hymn number.
+- Author, composer, tune, year, meter, Scripture, translator, and history are metadata for the bottom of the opened hymn; they must not be mixed into the title or lyric body.
 
 ## Listen matching rules
 
