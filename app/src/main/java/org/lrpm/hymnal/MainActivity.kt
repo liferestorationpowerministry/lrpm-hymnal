@@ -98,7 +98,7 @@ private fun LrpmHymnalApp(authCallbackVersion: Int) {
     var accountName by remember { mutableStateOf(LrpmAccountService.currentFullName()) }
     var accountEmail by remember { mutableStateOf(LrpmAccountService.currentEmail()) }
     val scope = rememberCoroutineScope()
-    var showSplash by remember { mutableStateOf(true) }
+    var showSplash by remember { mutableStateOf(System.currentTimeMillis() - prefs.getLong("last_opened_at", 0L) >= 10L * 60L * 1000L) }
     val splashMessages = listOf(
         "The Lord is my strength and my song.",
         "Sing to the Lord a new song.",
@@ -112,12 +112,14 @@ private fun LrpmHymnalApp(authCallbackVersion: Int) {
     val splashVariant = Math.floorMod(identityKey.hashCode() + entryNumber, 5)
     val splashMessage = splashMessages[Math.floorMod(identityKey.hashCode() + entryNumber, splashMessages.size)]
     LaunchedEffect(Unit) {
-        prefs.edit().putInt("splash_entry_count", prefs.getInt("splash_entry_count", 0) + 1).apply()
+        prefs.edit().putInt("splash_entry_count", prefs.getInt("splash_entry_count", 0) + 1).putLong("last_opened_at", System.currentTimeMillis()).apply()
         if (signedIn) {
             runCatching { LrpmAccountService.currentMemberNumber()?.let { memberNumber = it.toString() } }
         }
-        delay(1800)
-        showSplash = false
+        if (showSplash) {
+            delay(1800)
+            showSplash = false
+        }
     }
     var selectedTab by remember { mutableStateOf(Tab.HOME) }
     var screen by remember { mutableStateOf(if (signedIn || guestId != null) Screen.MAIN else Screen.ACCOUNT) }
@@ -384,7 +386,7 @@ private fun MainShell(
                 Tab.HYMNS -> HymnsLanding(onSelectHymnLanguage, hymnCounts)
                 Tab.GIDEON_AI -> GideonAiScreen()
                 Tab.PROFILE -> ProfileScreen(
-                    onOpenSettings, favoritesCount, onOpenSignIn, isSignedIn,
+                    onOpenSettings, onOpenFavorites, favoritesCount, onOpenSignIn, isSignedIn,
                     memberId, accountName, accountEmail, guestId, onLogout
                 )
                 Tab.MINISTRY -> MinistryScreen()
@@ -717,7 +719,7 @@ private fun GideonAiScreen() {
 
 @Composable
 private fun ProfileScreen(
-    onSettings: () -> Unit, favoritesCount: Int, onAccount: () -> Unit,
+    onSettings: () -> Unit, onFavorites: () -> Unit, favoritesCount: Int, onAccount: () -> Unit,
     isSignedIn: Boolean, memberId: String?, accountName: String?, accountEmail: String?,
     guestId: String?, onLogout: () -> Unit
 ) {
@@ -742,7 +744,7 @@ private fun ProfileScreen(
         } else {
             ProfileAction("Create permanent account", "Keep your profile with a permanent LRPM ID", Icons.Filled.AccountCircle, onAccount)
         }
-        ProfileAction("My favourites", "$favoritesCount hymns saved on this device", Icons.Filled.Favorite, onSettings)
+        ProfileAction("My favourites", "$favoritesCount hymns saved on this device", Icons.Filled.Favorite, onFavorites)
         ProfileAction("Settings", "Language and app preferences", Icons.Filled.Settings, onSettings)
         Text("Your hymnal remains available offline.", color = Muted, fontSize = 12.sp)
         Text("Developer: GIDEON GALLEY-FIADONU", color = Muted, fontSize = 11.sp)
