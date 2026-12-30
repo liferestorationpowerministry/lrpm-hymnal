@@ -836,7 +836,7 @@ private fun MainShell(
                     Text("THIRD-PARTY OWNERSHIP", color = Gold, fontWeight = FontWeight.Bold, fontSize = 12.sp)
                     Text("Hymn words, translations and arrangements remain the work and property of their respective authors and rights holders. LRPM HYMNAL does not claim ownership.", color = Ink, fontSize = 12.sp)
                     Text("SOURCE & CREDIT", color = Gold, fontWeight = FontWeight.Bold, fontSize = 12.sp)
-                    Text("Collected from Project Gutenberg, ChurchApps WorshipCommonsContent, Hymnary.org and cited hymn archives. Use remains subject to each work’s licence and applicable law.", color = Ink, fontSize = 11.sp)
+                    Text("Sources: Project Gutenberg, WorshipCommons and Hymnary.org.", color = Ink, fontSize = 11.sp)
                     Text("ACCOUNT PRIVACY", color = Gold, fontWeight = FontWeight.Bold, fontSize = 12.sp)
                     Text("Account information supports sign-in and account features in LRPM HYMNAL. Bundled hymn texts remain available offline.", color = Ink, fontSize = 12.sp)
                 }
