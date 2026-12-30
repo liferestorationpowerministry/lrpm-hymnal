@@ -1059,7 +1059,24 @@ private fun HymnDetailScreen(hymn: Hymn, favorite: Boolean, onFavorite: () -> Un
     val context = LocalContext.current
     val notePrefs = remember { context.getSharedPreferences("lrpm_hymnal_hymn_notes", android.content.Context.MODE_PRIVATE) }
     var personalNote by remember(hymn.id) { mutableStateOf(notePrefs.getString(hymn.id, "") ?: "") }
-    var lyricFontSize by remember(hymn.id) { mutableFloatStateOf(16f) }
+    var lyricFontSize by remember(hymn.id) {
+        mutableFloatStateOf(notePrefs.getFloat("lyric_font_size", 16f).coerceIn(14f, 28f))
+    }
+    var showWorshipSets by remember { mutableStateOf(false) }
+    var newSetName by remember { mutableStateOf("") }
+    var worshipSetsRevision by remember { mutableIntStateOf(0) }
+    fun readWorshipSets(): org.json.JSONObject = runCatching {
+        org.json.JSONObject(notePrefs.getString("worship_sets", "{}") ?: "{}")
+    }.getOrDefault(org.json.JSONObject())
+    fun addHymnToSet(setName: String) {
+        val sets = readWorshipSets()
+        val entries = sets.optJSONArray(setName) ?: org.json.JSONArray()
+        val hymnKey = hymn.id
+        if ((0 until entries.length()).none { entries.optString(it) == hymnKey }) entries.put(hymnKey)
+        sets.put(setName, entries)
+        notePrefs.edit().putString("worship_sets", sets.toString()).apply()
+        worshipSetsRevision++
+    }
     Column(Modifier.fillMaxSize().verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(22.dp)) {
         IconButton(onClick = onBack) { Icon(Icons.Filled.ArrowBack, "Back") }
         Spacer(Modifier.height(16.dp))
@@ -1070,7 +1087,7 @@ private fun HymnDetailScreen(hymn: Hymn, favorite: Boolean, onFavorite: () -> Un
             Text("Hymn text", color = Navy, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
             Text("${lyricFontSize.toInt()} sp", color = Muted, fontSize = 10.sp)
         }
-        Slider(value = lyricFontSize, onValueChange = { lyricFontSize = it }, valueRange = 14f..28f, modifier = Modifier.fillMaxWidth())
+        Slider(value = lyricFontSize, onValueChange = { lyricFontSize = it; notePrefs.edit().putFloat("lyric_font_size", it).apply() }, valueRange = 14f..28f, modifier = Modifier.fillMaxWidth())
         val verseBlocks = remember(hymn.id, hymn.lyrics) {
             hymn.lyrics.trim().split(Regex("\\n\\s*\\n+")).filter { it.isNotBlank() }
         }
@@ -1128,6 +1145,38 @@ private fun HymnDetailScreen(hymn: Hymn, favorite: Boolean, onFavorite: () -> Un
             placeholder = { Text("Write a reflection, teaching note or prayer connected to this hymn…") }, shape = RoundedCornerShape(14.dp))
         if (personalNote.isNotBlank()) TextButton(onClick = { personalNote = ""; notePrefs.edit().remove(hymn.id).apply() }) {
             Icon(Icons.Filled.DeleteOutline, null); Spacer(Modifier.width(5.dp)); Text("Clear my note")
+        }
+        Spacer(Modifier.height(18.dp))
+        OutlinedButton(onClick = { showWorshipSets = true }, modifier = Modifier.fillMaxWidth()) {
+            Icon(Icons.Filled.QueueMusic, null); Spacer(Modifier.width(7.dp)); Text("Add to a worship set")
+        }
+        if (showWorshipSets) {
+            val sets = readWorshipSets()
+            val names = (0 until sets.length()).map { sets.names().asSequence().toList().getOrNull(it) }.filterNotNull().sorted()
+            AlertDialog(
+                onDismissRequest = { showWorshipSets = false },
+                title = { Text("Add to worship set") },
+                text = {
+                    Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
+                        Text("Choose an existing set or create a new one. Sets are saved on this device.", color = Muted, fontSize = 12.sp)
+                        OutlinedTextField(value = newSetName, onValueChange = { newSetName = it }, modifier = Modifier.fillMaxWidth(), label = { Text("New worship set name") }, singleLine = true)
+                        Button(onClick = {
+                            val name = newSetName.trim()
+                            if (name.isNotEmpty()) { addHymnToSet(name); newSetName = ""; showWorshipSets = false }
+                        }, enabled = newSetName.isNotBlank(), modifier = Modifier.fillMaxWidth()) { Text("Create set and add hymn") }
+                        if (names.isNotEmpty()) {
+                            Text("Existing sets", color = Navy, fontWeight = FontWeight.SemiBold)
+                            names.forEach { name ->
+                                val count = sets.optJSONArray(name)?.length() ?: 0
+                                TextButton(onClick = { addHymnToSet(name); showWorshipSets = false }, modifier = Modifier.fillMaxWidth()) {
+                                    Text("$name · $count hymns", modifier = Modifier.fillMaxWidth())
+                                }
+                            }
+                        }
+                    }
+                },
+                confirmButton = { TextButton(onClick = { showWorshipSets = false }) { Text("Close") } }
+            )
         }
         Spacer(Modifier.height(18.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
