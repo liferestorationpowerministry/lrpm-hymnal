@@ -24,6 +24,16 @@ private data class HymnalFavoriteRow(
     @SerialName("hymn_number") val hymnNumber: String
 )
 
+@Serializable
+data class HymnalAnnouncement(
+    val id: String,
+    val title: String,
+    val body: String = "",
+    @SerialName("image_url") val imageUrl: String? = null,
+    @SerialName("action_url") val actionUrl: String? = null,
+    @SerialName("published_at") val publishedAt: String? = null
+)
+
 object LrpmAccountService {
     private const val AUTH_REDIRECT = "lrpmhymnal://auth-callback"
 
@@ -89,6 +99,13 @@ object LrpmAccountService {
             .decodeList<MemberNumberRow>()
             .firstOrNull()?.memberNumber
     }
+
+    suspend fun fetchPublishedAnnouncements(): List<HymnalAnnouncement> =
+        client.from("lrpm_hymnal_announcements")
+            .select { filter { eq("published", true) } }
+            .decodeList<HymnalAnnouncement>()
+            .filter { it.title.isNotBlank() }
+            .take(20)
 
     suspend fun fetchHymnalFavorites(): Set<Pair<String, String>> {
         val uid = currentUserId() ?: return emptySet()
