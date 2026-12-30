@@ -1,1 +1,86 @@
-{"language":"English","hymns":[]}
+{
+  "language": "English",
+  "catalogueNote": "Initial offline set: public-domain-era hymn texts transcribed from The Christian Hymn Book (1870), Project Gutenberg eBook 46041. Check applicable local copyright before redistribution.",
+  "hymns": [
+    {
+      "id": "en-0001",
+      "title": "The Works and the Word of God",
+      "firstLine": "The heavens declare thy glory, Lord!",
+      "category": "Praise",
+      "author": "Isaac Watts",
+      "lyrics": "The heavens declare thy glory, Lord!\nIn every star thy wisdom shines;\nBut when our eyes behold thy word,\nWe read thy name in fairer lines.\n\n2. The rolling sun, the changing light,\nAnd nights and days, thy power confess;\nBut the blest volume thou hast writ,\nReveals thy justice and thy grace.\n\n3. Sun, moon, and stars, convey thy praise\nRound the whole earth, and never stand;\nSo when thy truth began its race,\nIt touched and glanced on every land.\n\n4. Nor shall thy spreading gospel rest\nTill through the world thy truth has run;\nTill Christ has all the nations blest\nThat see the light, or feel the sun.\n\n5. Great Sun of Righteousness! arise;\nBless the dark world with heavenly light:\nThy gospel makes the simple wise,\nThy laws are pure, thy judgments right.\n\n6. Thy noblest wonders here we view,\nIn souls renewed, and sins forgiven;\nLord! cleanse my sins, my soul renew,\nAnd make thy word my guide to heaven.",
+      "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
+      "history": "A Scripture-themed hymn printed in the 1870 edition of The Christian Hymn Book and credited there to Isaac Watts."
+    },
+    {
+      "id": "en-0002",
+      "title": "Father of Mercies, in Thy Word",
+      "firstLine": "Father of Mercies! in thy word",
+      "category": "Thanksgiving",
+      "author": "Anne Steele",
+      "lyrics": "Father of Mercies! in thy word\nWhat endless glory shines!\nFor ever be thine name adored\nFor these celestial lines!\n\n2. Here may the wretched sons of want\nExhaustless riches find;\nRiches above what earth can grant,\nAnd lasting as the mind.\n\n3. Here the fair tree of knowledge grows,\nAnd yields a rich repast:\nSublimer sweets than nature knows\nInvite the longing taste.\n\n4. Here springs of consolation rise\nTo cheer the fainting mind,\nAnd thirsty souls receive supplies,\nAnd sweet refreshment find.\n\n5. Here the Redeemer’s welcome voice\nSpreads heavenly peace around;\nAnd life and everlasting joys\nAttend the blissful sound.\n\n6. O may these heavenly pages be\nMy ever dear delight;\nAnd still new beauties may I see,\nAnd still increasing light.\n\n7. Divine Instructor! gracious Lord,\nBe thou for ever near;\nTeach me to love thy sacred word,\nAnd view my Saviour there!",
+      "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
+      "history": "The source credits this hymn to Mrs. Steele (Anne Steele). The text appears in the 1870 Christian Hymn Book."
+    },
+    {
+      "id": "en-0003",
+      "title": "How Precious Is the Book Divine",
+      "firstLine": "How precious is the book divine",
+      "category": "Faith",
+      "author": "John Fawcett",
+      "lyrics": "How precious is the book divine,\nBy inspiration given!\nBright as a lamp its precepts shine,\nTo guide our souls to heaven.\n\n2. It sweetly cheers our drooping hearts\nIn this dark vale of tears;\nLife, light, and joy, it still imparts,\nAnd quells our rising fears.\n\n3. This lamp, through all the tedious night\nOf life, shall guide our way,\nTill we behold the clearer light\nOf an eternal day.",
+      "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
+      "history": "A hymn on Scripture, attributed to Fawcett in the 1870 Christian Hymn Book."
+    },
+    {
+      "id": "en-0004",
+      "title": "A Light unto My Path",
+      "firstLine": "What glory gilds the sacred page",
+      "category": "Hope",
+      "author": "William Cowper",
+      "lyrics": "What glory gilds the sacred page,\nMajestic like the sun!\nIt gives a light to every age—\nIt gives, but borrows none.\n\n2. The hand that gave it, still supplies\nHis gracious light and heat;\nHis truths upon the nations rise—\nThey rise, but never set.\n\n3. Let everlasting thanks be thine\nFor such a bright display,\nAs makes the world of darkness shine\nWith beams of heavenly day.\n\n4. My soul rejoices to pursue\nThe paths of truth and love,\nTill glory breaks upon my view\nIn brighter worlds above.",
+      "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
+      "history": "The source attributes this hymn to Cowper and prints it under the theme of God's revealed word."
+    },
+    {
+      "id": "en-0005",
+      "title": "O How I Love Thy Holy Law",
+      "firstLine": "O how I love thy holy law!",
+      "category": "Worship",
+      "author": "Isaac Watts",
+      "lyrics": "O how I love thy holy law!\n’Tis daily my delight;\nAnd thence my meditations draw\nDivine advice by night.\n\n2. I wake before the dawn of day,\nTo meditate thy word;\nMy soul with longing melts away,\nTo hear thy gospel, Lord.\n\n3. How doth thy word my heart engage,\nHow well employ my tongue;\nAnd in my tiresome pilgrimage,\nYields me a heavenly song.\n\n4. When nature sinks, and spirits droop,\nThy promises of grace\nAre pillars to support my hope,\nAnd there I write thy praise.",
+      "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
+      "history": "A Psalm 119-themed hymn credited to Isaac Watts in the 1870 source."
+    },
+    {
+      "id": "en-0006",
+      "title": "Word of the Everlasting God",
+      "firstLine": "Lamp of our feet! whereby we trace",
+      "category": "Guidance",
+      "author": "Bernard Barton",
+      "lyrics": "Lamp of our feet! whereby we trace\nOur path when wont to stray;\nStream from the fount of heavenly grace!\nBrook by the traveller’s way!\n\n2. Bread of our souls, whereon we feed!\nTrue manna from on high!\nOur guide and chart! wherein we read\nOf realms beyond the sky.\n\n3. Pillar of fire through watches dark,\nAnd radiant cloud by day!\nWhen waves would whelm our tossing bark,\nOur anchor and our stay!\n\n4. Word of the everlasting God!\nWill of his glorious Son!\nWithout thee how could earth be trod,\nOr heaven itself be won?",
+      "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
+      "history": "The 1870 Christian Hymn Book attributes this hymn to Bernard Barton."
+    },
+    {
+      "id": "en-0007",
+      "title": "The Law of the Lord Is Perfect",
+      "firstLine": "O Lord, thy perfect word",
+      "category": "General",
+      "author": "Benjamin Beddome",
+      "lyrics": "O Lord, thy perfect word\nDirects our steps aright;\nNor can all other books afford\nSuch profit or delight.\n\n2. Celestial light it sheds\nTo cheer this vale below;\nTo distant lands its glory spreads,\nAnd streams of mercy flow.\n\n3. True wisdom it imparts;\nCommands our hope and fear:\nO may we hide it in our hearts,\nAnd feel its influence there!",
+      "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
+      "history": "A short hymn based on Psalm 19:7, credited to Beddome in the 1870 collection."
+    },
+    {
+      "id": "en-0008",
+      "title": "Strength and Peace from the Divine Word",
+      "firstLine": "There is a stream whose gentle flow",
+      "category": "Comfort",
+      "author": "Isaac Watts",
+      "lyrics": "There is a stream whose gentle flow\nSupplies the city of our God;\nLife, love, and joy, still gliding through,\nAnd watering our divine abode.\n\n2. That sacred stream, thy holy word,\nSupports our faith, our fear controls;\nSweet peace thy promises afford,\nAnd give new strength to fainting souls.",
+      "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
+      "history": "A hymn about the comfort of God's word, attributed to Isaac Watts in the 1870 source."
+    }
+  ]
+}
