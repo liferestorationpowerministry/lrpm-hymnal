@@ -483,7 +483,7 @@ private fun HomeScreen(onHymns: () -> Unit, onFavorites: () -> Unit, onSelectLan
             }
         }
         item {
-            Surface(color = Navy, shape = RoundedCornerShape(18.dp)) {
+            Surface(Modifier.fillMaxWidth().clickable(onClick = onFavorites), color = Navy, shape = RoundedCornerShape(18.dp)) {
                 Row(Modifier.fillMaxWidth().padding(17.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text("Your saved worship", color = GoldLight, fontWeight = FontWeight.Bold)
@@ -580,11 +580,11 @@ private fun HymnsScreen(
         Spacer(Modifier.height(12.dp))
         androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             items(categories) { item ->
-                FilterChip(selected = category == item, onClick = { onCategory(item) }, label = { Text(if (item == "Favorites") "Favorites (${hymns.count { favorites.contains(it.id) && it.language == language }})" else item) })
+                FilterChip(selected = category == item, onClick = { onCategory(item) }, label = { Text(if (item == "Favorites") "Favorites (${hymns.count { favorites.contains(it.id) }})" else item) })
             }
         }
         Spacer(Modifier.height(8.dp))
-        Text("${filtered.size} hymns shown · ${hymns.count { it.language == language }} in this language", color = Muted, fontSize = 11.sp)
+        Text(if (category == "Favorites") "${filtered.size} saved hymns across all languages" else "${filtered.size} hymns shown · ${hymns.count { it.language == language }} in $language", color = Muted, fontSize = 11.sp)
         Spacer(Modifier.height(8.dp))
         if (filtered.isEmpty()) {
             Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
