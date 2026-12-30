@@ -2,6 +2,8 @@ package org.lrpm.hymnal.auth
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
@@ -26,7 +28,8 @@ fun AccountScreen(
     authCallbackVersion: Int,
     onBack: () -> Unit,
     onSignedIn: () -> Unit,
-    onGuest: () -> Unit
+    onGuest: () -> Unit,
+    onRegistrationSubmitted: () -> Unit
 ) {
     LaunchedEffect(authCallbackVersion) {
         if (authCallbackVersion > 0 && LrpmAccountService.isSignedIn()) onSignedIn()
@@ -43,7 +46,7 @@ fun AccountScreen(
     val scope = rememberCoroutineScope()
 
     Column(
-        Modifier.fillMaxSize().background(AuthNavy).padding(horizontal = 22.dp, vertical = 12.dp),
+        Modifier.fillMaxSize().background(AuthNavy).verticalScroll(rememberScrollState()).padding(horizontal = 22.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         IconButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, contentDescription = "Back", tint = AuthGold) }
@@ -89,6 +92,7 @@ fun AccountScreen(
                         if (mode == "register") {
                             if (password != confirmPassword) error("The passwords do not match.")
                             LrpmAccountService.register(fullName, username, phoneNumber, email, password)
+                            onRegistrationSubmitted()
                             message = "Registration received. Please verify your email before signing in."
                         } else {
                             LrpmAccountService.signIn(email, password)
