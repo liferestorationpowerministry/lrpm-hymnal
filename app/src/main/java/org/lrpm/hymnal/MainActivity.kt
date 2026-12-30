@@ -1154,6 +1154,19 @@ private fun PlayerScreen(hymn: Hymn?, playing: Boolean, onToggle: () -> Unit, on
     val context = LocalContext.current
     var speechReady by remember { mutableStateOf(false) }
     var speechRate by remember { mutableFloatStateOf(1f) }
+    var sleepMinutes by remember { mutableIntStateOf(15) }
+    var sleepRemaining by remember { mutableIntStateOf(0) }
+    var sleepTimerRunning by remember { mutableStateOf(false) }
+    LaunchedEffect(sleepTimerRunning) {
+        while (sleepTimerRunning && sleepRemaining > 0) {
+            delay(1000)
+            sleepRemaining -= 1
+            if (sleepRemaining <= 0) {
+                sleepTimerRunning = false
+                onStop()
+            }
+        }
+    }
     val speechEngine = remember {
         TextToSpeech(context) { status -> speechReady = status == TextToSpeech.SUCCESS }
     }
@@ -1191,6 +1204,27 @@ private fun PlayerScreen(hymn: Hymn?, playing: Boolean, onToggle: () -> Unit, on
         Spacer(Modifier.height(38.dp))
         Text("Reading speed · ${String.format(Locale.US, "%.1f", speechRate)}×", color = GoldLight, fontSize = 12.sp)
         Slider(value = speechRate, onValueChange = { speechRate = it }, valueRange = .65f..1.5f, modifier = Modifier.fillMaxWidth(), colors = SliderDefaults.colors(thumbColor = Gold, activeTrackColor = Gold))
+        Text("Sleep timer", color = GoldLight, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+            listOf(5, 10, 15, 30).forEach { value ->
+                FilterChip(
+                    selected = sleepMinutes == value,
+                    onClick = { sleepMinutes = value; sleepRemaining = value * 60; sleepTimerRunning = false },
+                    enabled = !sleepTimerRunning,
+                    label = { Text("${value}m", fontSize = 10.sp) },
+                    colors = FilterChipDefaults.filterChipColors(selectedContainerColor = Gold, selectedLabelColor = Navy)
+                )
+            }
+            TextButton(onClick = {
+                if (sleepTimerRunning) sleepTimerRunning = false
+                else { if (sleepRemaining <= 0) sleepRemaining = sleepMinutes * 60; sleepTimerRunning = true }
+            }) { Text(if (sleepTimerRunning) "Pause" else "Start", color = GoldLight) }
+            TextButton(onClick = { sleepTimerRunning = false; sleepRemaining = 0 }) { Text("Clear", color = GoldLight) }
+        }
+        if (sleepRemaining > 0) Text(
+            "Stops read-aloud in ${String.format(Locale.US, "%02d:%02d", sleepRemaining / 60, sleepRemaining % 60)}",
+            color = Color.White.copy(alpha = .7f), fontSize = 10.sp
+        )
         Text(if (hymn?.lyrics.isNullOrBlank()) "No approved lyrics are available to read aloud yet." else if (!speechReady) "Preparing your device's speech engine…" else if (playing) "Reading hymn lyrics aloud" else "Speech paused", color = Color.White.copy(alpha = .75f), textAlign = TextAlign.Center, fontSize = 12.sp)
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(34.dp)) {
             IconButton(onClick = onStop) { Icon(Icons.Filled.StopCircle, "Stop", tint = Color.White, modifier = Modifier.size(34.dp)) }
