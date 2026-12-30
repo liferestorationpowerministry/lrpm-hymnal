@@ -3,6 +3,7 @@ package org.lrpm.hymnal.auth
 import org.lrpm.hymnal.BuildConfig
 import io.github.jan.supabase.createSupabaseClient
 import io.github.jan.supabase.auth.Auth
+import io.github.jan.supabase.auth.OtpType
 import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.auth.handleDeeplinks
 import io.github.jan.supabase.auth.providers.Google
@@ -80,6 +81,11 @@ object LrpmAccountService {
     suspend fun sendPasswordReset(email: String) {
         require(email.contains("@")) { "Enter the email address on your account." }
         client.auth.resetPasswordForEmail(email.trim(), redirectUrl = AUTH_REDIRECT)
+    }
+
+    suspend fun resendSignupConfirmation(email: String) {
+        require(email.contains("@")) { "Enter the email address used during registration." }
+        client.auth.resendEmail(OtpType.Email.SIGNUP, email.trim())
     }
 
     suspend fun updatePassword(newPassword: String) {
