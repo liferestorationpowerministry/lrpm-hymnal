@@ -334,15 +334,16 @@ private fun LrpmHymnalApp(authCallbackVersion: Int, passwordRecoveryLink: Boolea
                     onBack = { screen = Screen.MAIN }
                 )
                 Screen.HYMN_DETAIL -> selectedHymn?.let { hymn ->
-                    val hymnIndex = hymns.indexOfFirst { it.id == hymn.id }
+                    val languageHymns = hymns.filter { it.language == hymn.language }
+                    val hymnIndex = languageHymns.indexOfFirst { it.id == hymn.id }
                     HymnDetailScreen(hymn, favorites.contains(hymn.id),
                         canPrevious = hymnIndex > 0,
-                        canNext = hymnIndex >= 0 && hymnIndex < hymns.lastIndex,
+                        canNext = hymnIndex >= 0 && hymnIndex < languageHymns.lastIndex,
                         onFavorite = { toggleFavorite(hymn.id) },
                         onReadAloud = { hasOpenedPlayer = true; playing = true; screen = Screen.PLAYER },
                         onInstrumentalListen = { playing = false; hasOpenedPlayer = false; screen = Screen.INSTRUMENTAL_LISTEN },
-                        onPrevious = { if (hymnIndex > 0) selectedHymn = hymns[hymnIndex - 1] },
-                        onNext = { if (hymnIndex >= 0 && hymnIndex < hymns.lastIndex) selectedHymn = hymns[hymnIndex + 1] },
+                        onPrevious = { if (hymnIndex > 0) selectedHymn = languageHymns[hymnIndex - 1] },
+                        onNext = { if (hymnIndex >= 0 && hymnIndex < languageHymns.lastIndex) selectedHymn = languageHymns[hymnIndex + 1] },
                         onShare = {
                             val shareText = buildString {
                                 append(hymn.title).append("\n\n").append(hymn.lyrics)
