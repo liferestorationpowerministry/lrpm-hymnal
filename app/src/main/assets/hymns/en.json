@@ -1,6 +1,6 @@
 {
   "language": "English",
-  "catalogueNote": "LRPM English Hymn Pack. LRPM numbers and LRPM-HYMN-EN tags are assigned by LRPM and are independent of source-book numbering. The initial 30-hymn set is transcribed from The Christian Hymn Book (1870), Project Gutenberg eBook #46041. Source publication is 1870; local copyright status should be confirmed before commercial redistribution.",
+  "catalogueNote": "LRPM English Hymn Pack. All collection numbers and LRPM-HYMN-EN identifiers are assigned by LRPM, independently of source hymn numbers. Source book: The Christian Hymn Book (1870), Project Gutenberg eBook #46041. The source's U.S. public-domain statement is not a guarantee of Ghana copyright status.",
   "hymns": [
     {
       "id": "en-0001",
@@ -540,6 +540,323 @@
         "LRPM-THEME-WORSHIP",
         "LRPM-THEME-ADORATION"
       ]
+    },
+    {
+      "id": "en-0031",
+      "number": "31",
+      "lrpmTag": "LRPM-HYMN-EN-0031",
+      "lrpmTags": [
+        "LRPM-THEME-ADORATION",
+        "LRPM-THEME-CREATION"
+      ],
+      "sourceHymnNumber": "31",
+      "title": "Unchangeable, All-Perfect Lord",
+      "firstLine": "Unchangeable, all-perfect Lord!",
+      "category": "Worship",
+      "meter": "L.M.",
+      "scripture": "Acts 17:28",
+      "lyrics": "Unchangeable, all-perfect Lord!\nEssential life’s unbounded sea!\nWhat lives and moves, lives by thy word;\nIt lives, and moves, and is, from thee!\n\n2. Whate’er in earth, or sea, or sky,\nOr shuns, or meets, the wandering thought,\nEscapes, or strikes, the searching eye,\nBy thee was to existence brought.\n\n3. High is thy power above all height;\nWhate’er thy will decrees is done:\nThy wisdom, holiness and might\nCan by no finite mind be known.\n\n4. What our dim eyes could never see,\nIs plain and naked in thy sight;\nWhat thickest darkness veils, to thee\nShines clearly as the morning light.\n\n5. Thine, Lord, is holiness alone:\nJustice and truth before thee stand;\nYet, nearer to thy sacred throne,\nLove ever dwells at thy right hand.\n\n6. And to thy love and ceaseless care,\nFather! this light, this breath, we owe;\nAnd all we have, and all we are,\nFrom thee, great source of life, doth flow.",
+      "tags": [
+        "LRPM-THEME-ADORATION",
+        "LRPM-THEME-CREATION"
+      ],
+      "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
+      "year": "1870 (source edition)",
+      "rightsStatus": "Historic 1870 text; Ghana copyright status should be checked before commercial redistribution."
+    },
+    {
+      "id": "en-0032",
+      "number": "32",
+      "lrpmTag": "LRPM-HYMN-EN-0032",
+      "lrpmTags": [
+        "LRPM-THEME-OMNISCIENCE",
+        "LRPM-THEME-WORSHIP"
+      ],
+      "sourceHymnNumber": "32",
+      "title": "The All-Seeing God",
+      "firstLine": "Lord, thou hast searched and seen me through;",
+      "category": "Worship",
+      "meter": "L.M.",
+      "scripture": "Psalm 139",
+      "lyrics": "Lord, thou hast searched and seen me through;\nThine eye commands with piercing view\nMy rising and my resting hours,\nMy heart and flesh with all their powers.\n\n2. My thoughts, before they are my own,\nAre to my God distinctly known;\nHe knows the words I mean to speak,\nEre from my opening lips they break.\n\n3. Within thy circling power I stand;\nOn every side I find thy hand:\nAwake, asleep, at home, abroad,\nI am surrounded still with God.\n\n4. Amazing knowledge, vast and great!\nWhat large extent! what lofty height!\nMy soul, with all the powers I boast,\nIs in the boundless prospect lost.",
+      "tags": [
+        "LRPM-THEME-OMNISCIENCE",
+        "LRPM-THEME-WORSHIP"
+      ],
+      "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
+      "year": "1870 (source edition)",
+      "rightsStatus": "Historic 1870 text; Ghana copyright status should be checked before commercial redistribution."
+    },
+    {
+      "id": "en-0033",
+      "number": "33",
+      "lrpmTag": "LRPM-HYMN-EN-0033",
+      "lrpmTags": [
+        "LRPM-THEME-OMNIPRESENCE",
+        "LRPM-THEME-CREATION"
+      ],
+      "sourceHymnNumber": "33",
+      "title": "Lord, Thou Hast Formed Mine Every Part",
+      "firstLine": "Lord, thou hast formed mine every part,",
+      "category": "Worship",
+      "meter": "L.M.",
+      "scripture": "Psalm 139",
+      "lyrics": "Lord, thou hast formed mine every part,\nMine inmost thought is known to thee;\nEach word, each feeling of my heart,\nThine ear doth hear, thine eye doth see.\n\n2. Though I should seek the shades of night,\nAnd hide myself in guilty fear,\nTo thee the darkness seems as light,\nThe midnight as the noonday clear.\n\n3. The heavens, the earth, the sea, the sky,\nAll own thee ever present there;\nWhere’er I turn, thou still art nigh,\nThy Spirit dwelling everywhere.\n\n4. O may that Spirit, ever blest,\nUpon my soul in radiance shine,\nTill welcomed to eternal rest,\nI taste thy presence, Lord, divine!",
+      "tags": [
+        "LRPM-THEME-OMNIPRESENCE",
+        "LRPM-THEME-CREATION"
+      ],
+      "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
+      "year": "1870 (source edition)",
+      "rightsStatus": "Historic 1870 text; Ghana copyright status should be checked before commercial redistribution."
+    },
+    {
+      "id": "en-0034",
+      "number": "34",
+      "lrpmTag": "LRPM-HYMN-EN-0034",
+      "lrpmTags": [
+        "LRPM-THEME-PRAISE",
+        "LRPM-THEME-CREATION"
+      ],
+      "sourceHymnNumber": "34",
+      "title": "Thou Art, O Lord, the Boundless Source",
+      "firstLine": "Thou art, O Lord, the boundless source,",
+      "category": "Praise",
+      "meter": "L.M. 6 lines",
+      "lyrics": "Thou art, O Lord, the boundless source,\nWhence all our thousand blessings flow;\nAnd nature, through her endless course,\nProclaims thy love to all below;\nWhile all above join in the strain\nOf ceaseless praises to thy name.\n\n2. The sun on golden chariot rides,\nAnd sends to earth his rays of light;\nWhile darkness from his brightness hides,\nAnd vanishes from human sight;\nThis sunlight, when it comes to earth,\nDeclares thy goodness gave it birth.\n\n3. The moon and stars, that rule at night,\nAnd smile upon this world of wrong,\nBear on each trembling chord of light\nThe notes of this sweet, sacred song:\nThou, Lord, didst make all things that move;\nAll are the creatures of thy love.\n\n4. Then help my poor, unworthy heart\nTo join aloud in nature’s praise;\nAnd may my song, in every part,\nProclaim the wonders of thy ways;\nAnd when I reach the heavenly plains,\nI’ll sing thy love in nobler strains.",
+      "tags": [
+        "LRPM-THEME-PRAISE",
+        "LRPM-THEME-CREATION"
+      ],
+      "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
+      "year": "1870 (source edition)",
+      "rightsStatus": "Historic 1870 text; Ghana copyright status should be checked before commercial redistribution."
+    },
+    {
+      "id": "en-0035",
+      "number": "35",
+      "lrpmTag": "LRPM-HYMN-EN-0035",
+      "lrpmTags": [
+        "LRPM-THEME-OMNISCIENCE",
+        "LRPM-THEME-FAITH"
+      ],
+      "sourceHymnNumber": "35",
+      "title": "Lord, All I Am Is Known to Thee",
+      "firstLine": "Lord, all I am is known to thee;",
+      "category": "Worship",
+      "meter": "C.M.",
+      "scripture": "Psalm 139:1",
+      "lyrics": "Lord, all I am is known to thee;\nIn vain my soul would try\nTo shun thy presence, or to flee\nThe notice of thine eye.\n\n2. Thy all-observing eye surveys\nMy rising and my rest,\nMy public walks, my private ways,\nThe secrets of my breast.\n\n3. My thoughts lie open to thee, Lord,\nBefore they’re formed within,\nAnd ere my lips pronounce the word,\nThou knowest all I mean.\n\n4. O let thine arms surround me still,\nAnd like a bulwark prove,\nTo guard my soul from every ill,\nSecured by sovereign love.",
+      "tags": [
+        "LRPM-THEME-OMNISCIENCE",
+        "LRPM-THEME-FAITH"
+      ],
+      "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
+      "year": "1870 (source edition)",
+      "rightsStatus": "Historic 1870 text; Ghana copyright status should be checked before commercial redistribution."
+    },
+    {
+      "id": "en-0036",
+      "number": "36",
+      "lrpmTag": "LRPM-HYMN-EN-0036",
+      "lrpmTags": [
+        "LRPM-THEME-ADORATION",
+        "LRPM-THEME-PRAISE"
+      ],
+      "sourceHymnNumber": "36",
+      "title": "O God, We Praise Thee and Confess",
+      "firstLine": "O God, we praise thee, and confess",
+      "category": "Praise",
+      "meter": "C.M.",
+      "lyrics": "O God, we praise thee, and confess\nThat thou the only Lord\nAnd everlasting Father art,\nBy all the earth adored.\n\n2. To thee all angels cry aloud,\nTo thee the powers on high,\nBoth cherubim and seraphim,\nContinually do cry:\n\n3. O holy, holy, holy Lord,\nWhom heavenly hosts obey;\nThe world is with thy glory filled\nAnd owns thy majestic sway.\n\n4. The apostles’ glorious company,\nThe prophets crowned with light,\nWith all the martyrs’ noble host,\nThy constant praise recite.\n\n5. The holy Church throughout the world,\nO Lord, confesses thee,\nThat thou th’ eternal Father art\nOf boundless majesty.",
+      "tags": [
+        "LRPM-THEME-ADORATION",
+        "LRPM-THEME-PRAISE"
+      ],
+      "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
+      "year": "1870 (source edition)",
+      "rightsStatus": "Historic 1870 text; Ghana copyright status should be checked before commercial redistribution."
+    },
+    {
+      "id": "en-0037",
+      "number": "37",
+      "lrpmTag": "LRPM-HYMN-EN-0037",
+      "lrpmTags": [
+        "LRPM-THEME-PRAISE",
+        "LRPM-THEME-THANKSGIVING"
+      ],
+      "sourceHymnNumber": "37",
+      "title": "Songs of Immortal Praise",
+      "firstLine": "Songs of immortal praise belong",
+      "category": "Praise",
+      "meter": "C.M.",
+      "scripture": "Psalm 111:10",
+      "lyrics": "Songs of immortal praise belong\nTo my Almighty God;\nHe has my heart, and he my tongue,\nTo spread his name abroad.\n\n2. How great the works his hand has wrought;\nHow glorious in our sight;\nAnd men in every age have sought\nHis wonders with delight.\n\n3. How most exact is nature’s frame,\nHow wise the Eternal mind;\nHis counsels never change the scheme\nThat his first thoughts designed.\n\n4. When he redeemed his chosen sons,\nHe fixed his covenant sure;\nThe orders that his lips pronounce\nTo endless years endure.",
+      "tags": [
+        "LRPM-THEME-PRAISE",
+        "LRPM-THEME-THANKSGIVING"
+      ],
+      "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
+      "year": "1870 (source edition)",
+      "rightsStatus": "Historic 1870 text; Ghana copyright status should be checked before commercial redistribution."
+    },
+    {
+      "id": "en-0038",
+      "number": "38",
+      "lrpmTag": "LRPM-HYMN-EN-0038",
+      "lrpmTags": [
+        "LRPM-THEME-PRAISE",
+        "LRPM-THEME-ADORATION"
+      ],
+      "sourceHymnNumber": "38",
+      "title": "O God, My Heart Is Fully Bent",
+      "firstLine": "O God! my heart is fully bent",
+      "category": "Praise",
+      "meter": "C.M.",
+      "scripture": "Psalm 57:7",
+      "lyrics": "O God! my heart is fully bent\nTo magnify thy name;\nMy tongue, with cheerful songs of praise,\nShall celebrate thy fame.\n\n2. Be thou, O God! exalted high\nAbove the starry frame;\nAnd let the world, with one consent\nConfess thy glorious name.",
+      "tags": [
+        "LRPM-THEME-PRAISE",
+        "LRPM-THEME-ADORATION"
+      ],
+      "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
+      "year": "1870 (source edition)",
+      "rightsStatus": "Historic 1870 text; Ghana copyright status should be checked before commercial redistribution."
+    },
+    {
+      "id": "en-0039",
+      "number": "39",
+      "lrpmTag": "LRPM-HYMN-EN-0039",
+      "lrpmTags": [
+        "LRPM-THEME-ADORATION",
+        "LRPM-THEME-ETERNITY"
+      ],
+      "sourceHymnNumber": "39",
+      "title": "Great God, How Infinite Art Thou",
+      "firstLine": "Great God! how infinite art thou,",
+      "category": "Worship",
+      "meter": "C.M.",
+      "lyrics": "Great God! how infinite art thou,\nWhat worthless worms are we;\nLet the whole race of creatures bow,\nAnd pay their praise to thee.\n\n2. Thy throne eternal ages stood,\nEre seas or stars were made:\nThou art the ever-living God,\nWere all the nations dead.\n\n3. Our lives through various scenes are drawn,\nAnd vexed with trifling cares;\nWhile thine eternal thoughts move on\nThine undisturbed affairs.\n\n4. Great God! how infinite art thou,\nWhat worthless worms are we;\nLet the whole race of creatures bow,\nAnd pay their praise to thee.",
+      "tags": [
+        "LRPM-THEME-ADORATION",
+        "LRPM-THEME-ETERNITY"
+      ],
+      "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
+      "year": "1870 (source edition)",
+      "rightsStatus": "Historic 1870 text; Ghana copyright status should be checked before commercial redistribution."
+    },
+    {
+      "id": "en-0040",
+      "number": "40",
+      "lrpmTag": "LRPM-HYMN-EN-0040",
+      "lrpmTags": [
+        "LRPM-THEME-OMNISCIENCE",
+        "LRPM-THEME-FAITH"
+      ],
+      "sourceHymnNumber": "40",
+      "title": "Great God, Thy Penetrating Eye",
+      "firstLine": "Great God! thy penetrating eye",
+      "category": "Worship",
+      "meter": "C.M.",
+      "scripture": "Psalm 7:9",
+      "lyrics": "Great God! thy penetrating eye\nPervades my inmost powers;\nWith awe profound my wondering soul\nFalls prostrate and adores.\n\n2. To be encompassed round with God,\nThe Holy and the Just,\nArmed with omnipotence to save,\nOr crush me to the dust—\n\n3. O how tremendous is the thought!\nDeep may it be impressed,\nAnd may thy Spirit firmly grave\nThis truth within my breast.\n\n4. Begirt with thee, my fearless soul\nThe gloomy vale shall tread;\nAnd thou wilt bind th’ immortal crown\nOf glory on my head.",
+      "tags": [
+        "LRPM-THEME-OMNISCIENCE",
+        "LRPM-THEME-FAITH"
+      ],
+      "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
+      "year": "1870 (source edition)",
+      "rightsStatus": "Historic 1870 text; Ghana copyright status should be checked before commercial redistribution."
+    },
+    {
+      "id": "en-0041",
+      "number": "41",
+      "lrpmTag": "LRPM-HYMN-EN-0041",
+      "lrpmTags": [
+        "LRPM-THEME-PRAISE",
+        "LRPM-THEME-KINGSHIP"
+      ],
+      "sourceHymnNumber": "41",
+      "title": "The Lord Is Great",
+      "firstLine": "The Lord is great! ye hosts of heaven adore him,",
+      "category": "Praise",
+      "meter": "11s & 8s",
+      "lyrics": "The Lord is great! ye hosts of heaven adore him,\nAnd ye who tread this earthly ball;\nIn holy songs rejoice aloud before him,\nAnd shout his praise who made you all.\n\n2. The Lord is great; his majesty how glorious!\nResound his praise from shore to shore;\nO’er sin, and death, and hell, now made victorious,\nHe rules and reigns for evermore.\n\n3. The Lord is great; his mercy how abounding!\nYe angels, strike your golden chords;\nO praise our God, with voice and harp resounding,\nThe King of kings and Lord of lords.",
+      "tags": [
+        "LRPM-THEME-PRAISE",
+        "LRPM-THEME-KINGSHIP"
+      ],
+      "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
+      "year": "1870 (source edition)",
+      "rightsStatus": "Historic 1870 text; Ghana copyright status should be checked before commercial redistribution."
+    },
+    {
+      "id": "en-0042",
+      "number": "42",
+      "lrpmTag": "LRPM-HYMN-EN-0042",
+      "lrpmTags": [
+        "LRPM-THEME-LOVE",
+        "LRPM-THEME-PRAISE"
+      ],
+      "sourceHymnNumber": "42",
+      "title": "My God, Thy Boundless Love I Praise",
+      "firstLine": "My God! thy boundless love I praise;",
+      "category": "Praise",
+      "meter": "C.P.M.",
+      "lyrics": "My God! thy boundless love I praise;\nHow bright on high its glories blaze!\nHow sweetly bloom below!\nIt streams from thine eternal throne;\nThrough heaven its joys for ever run,\nAnd o’er the earth they flow.\n\n2. ’Tis love that paints the purple morn,\nAnd bids the clouds, in air upborne,\nTheir genial drops distill;\nIn every vernal beam it glows,\nAnd breathes in every gale that blows,\nAnd glides in every rill.\n\n3. But in thy word I see it shine,\nWith grace and glories more divine,\nProclaiming sins forgiven;\nThere faith, bright cherub, points the way\nTo realms of everlasting day,\nAnd opens all her heaven.\n\n4. Then let the love that makes me blest,\nWith cheerful praise inspire my breast,\nAnd ardent gratitude;\nAnd all my thoughts and passions tend\nTo thee, my Father and my Friend,\nMy soul’s eternal good.",
+      "tags": [
+        "LRPM-THEME-LOVE",
+        "LRPM-THEME-PRAISE"
+      ],
+      "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
+      "year": "1870 (source edition)",
+      "rightsStatus": "Historic 1870 text; Ghana copyright status should be checked before commercial redistribution."
+    },
+    {
+      "id": "en-0043",
+      "number": "43",
+      "lrpmTag": "LRPM-HYMN-EN-0043",
+      "lrpmTags": [
+        "LRPM-THEME-CREATION",
+        "LRPM-THEME-PRAISE"
+      ],
+      "sourceHymnNumber": "43",
+      "title": "The Spacious Firmament on High",
+      "firstLine": "The spacious firmament on high,",
+      "category": "Creation",
+      "meter": "L.M.",
+      "scripture": "Psalm 19:1",
+      "lyrics": "The spacious firmament on high,\nWith all the blue ethereal sky,\nAnd spangled heavens, a shining frame,\nTheir great Original proclaim.\n\n2. The unwearied sun, from day to day,\nDoes his Creator’s power display,\nAnd publishes to every land\nThe work of an almighty hand.\n\n3. Soon as the evening shades prevail,\nThe moon takes up the wondrous tale,\nAnd nightly to the listening earth\nRepeats the story of her birth:\n\n4. While all the stars that round her burn,\nAnd all the planets in their turn,\nConfirm the tidings as they roll,\nAnd spread the truth from pole to pole,\n\n5. What though in solemn silence all\nMove round this dark terrestrial ball—\nWhat though no real voice nor sound\nAmid their radiant orbs be found—\n\n6. In reason’s ear they all rejoice,\nAnd utter forth a glorious voice;\nFor ever singing as they shine,\nThe hand that made us is divine!",
+      "tags": [
+        "LRPM-THEME-CREATION",
+        "LRPM-THEME-PRAISE"
+      ],
+      "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
+      "year": "1870 (source edition)",
+      "rightsStatus": "Historic 1870 text; Ghana copyright status should be checked before commercial redistribution."
+    },
+    {
+      "id": "en-0044",
+      "number": "44",
+      "lrpmTag": "LRPM-HYMN-EN-0044",
+      "lrpmTags": [
+        "LRPM-THEME-KINGSHIP",
+        "LRPM-THEME-ADORATION"
+      ],
+      "sourceHymnNumber": "44",
+      "title": "Jehovah Reigns, He Dwells in Light",
+      "firstLine": "Jehovah reigns: he dwells in light,",
+      "category": "Praise",
+      "meter": "L.M.",
+      "scripture": "Psalm 93:1",
+      "lyrics": "Jehovah reigns: he dwells in light,\nArrayed with majesty and might;\nThe world, created by his hands,\nStill on its firm foundation stands.\n\n2. But ere this spacious world was made,\nOr had its first foundation laid,\nHis throne eternal ages stood,\nHimself the ever-living God.\n\n3. For ever shall his throne endure;\nAll things are ordered, safe, and sure;\nHis sovereign power shall still maintain\nThe world's foundation firm remain.",
+      "tags": [
+        "LRPM-THEME-KINGSHIP",
+        "LRPM-THEME-ADORATION"
+      ],
+      "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
+      "year": "1870 (source edition)",
+      "rightsStatus": "Historic 1870 text; Ghana copyright status should be checked before commercial redistribution."
     }
   ]
 }
