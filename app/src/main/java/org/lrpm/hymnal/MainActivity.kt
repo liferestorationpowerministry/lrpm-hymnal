@@ -271,7 +271,7 @@ private fun LrpmHymnalApp(authCallbackVersion: Int) {
     ) {
         Box(Modifier.fillMaxSize().background(Ivory)) {
             if (showSplash) {
-                SplashScreen(message = splashMessage, displayName = accountName ?: if (guestId != null) "Guest worshipper" else null, variant = splashVariant)
+                SplashScreen(message = splashMessage, displayName = accountName ?: if (guestId != null) "Guest" else null, variant = splashVariant)
             } else when (screen) {
                 Screen.SETTINGS -> SettingsScreen(
                     selectedLanguage, pendingLanguage,
@@ -508,21 +508,15 @@ private fun HomeScreen(onHymns: () -> Unit, onFavorites: () -> Unit, onSelectLan
         "Serve the LORD with gladness: come before his presence with singing. — Psalm 100:2 (KJV)",
         "Great is the LORD, and greatly to be praised. — Psalm 48:1 (KJV)"
     )
-    var scriptureTick by remember { mutableLongStateOf(System.currentTimeMillis() / 1_800_000L) }
-    LaunchedEffect(Unit) {
-        while (true) {
-            delay(60_000L)
-            scriptureTick = System.currentTimeMillis() / 1_800_000L
-        }
-    }
-    val dailyReading = dailyReadings[Math.floorMod((java.time.LocalDate.now().dayOfYear + scriptureTick).toInt(), dailyReadings.size)]
+    // The Scripture of the day stays the same until the next local calendar day.
+    val dailyReading = dailyReadings[Math.floorMod(java.time.LocalDate.now().dayOfYear, dailyReadings.size)]
     LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         item {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text("LIFE RESTORATION POWER MINISTRY", color = Muted, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
                     Text("LRPM HYMNAL", color = Navy, fontSize = 26.sp, fontWeight = FontWeight.ExtraBold)
-                    Text("$greeting${accountName?.takeIf { it.isNotBlank() }?.let { ", $it" } ?: if (guestId != null) ", Guest worshipper" else ", welcome"}", color = Muted, fontSize = 12.sp)
+                    Text("$greeting${accountName?.takeIf { it.isNotBlank() }?.let { ", $it" } ?: if (guestId != null) ", Guest" else ", welcome"}", color = Muted, fontSize = 12.sp)
                 }
                 IconButton(onClick = onSettings) { Icon(Icons.Filled.Settings, "Settings", tint = Navy) }
             }
@@ -581,7 +575,7 @@ private fun HomeScreen(onHymns: () -> Unit, onFavorites: () -> Unit, onSelectLan
             }
         }
         item {
-            SectionHeading("Choose your hymn language", "Open a collection directly. Each language has its own catalogue.")
+            SectionHeading("Choose your hymn language", "Open a collection. Offline texts appear as each language is verified.")
         }
         item {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -602,7 +596,7 @@ private fun HomeScreen(onHymns: () -> Unit, onFavorites: () -> Unit, onSelectLan
                                     Spacer(Modifier.width(8.dp))
                                     Column(Modifier.weight(1f)) {
                                         Text(language, color = Navy, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
-                                        Text("${hymnCounts[language] ?: 0} hymns · offline", color = Muted, fontSize = 10.sp)
+                                        Text(if ((hymnCounts[language] ?: 0) > 0) "${hymnCounts[language]} hymns · offline" else "Texts being verified", color = Muted, fontSize = 10.sp)
                                     }
                                     Spacer(Modifier.weight(1f))
                                     Icon(Icons.Filled.ChevronRight, null, tint = Muted, modifier = Modifier.size(17.dp))
@@ -772,7 +766,7 @@ private fun HymnsLanding(onBrowse: (String) -> Unit, hymnCounts: Map<String, Int
                     Spacer(Modifier.width(14.dp))
                     Column(Modifier.weight(1f)) {
                         Text(language, color = Navy, fontWeight = FontWeight.SemiBold)
-                        Text("${hymnCounts[language] ?: 0} hymns available offline", color = Muted, fontSize = 10.sp)
+                        Text(if ((hymnCounts[language] ?: 0) > 0) "${hymnCounts[language]} hymns available offline" else "Collection being prepared", color = Muted, fontSize = 10.sp)
                     }
                     Icon(Icons.Filled.ChevronRight, null, tint = Muted)
                 }
@@ -807,7 +801,7 @@ private fun HymnsScreen(
         (category == "Favorites" || it.language == language) && (category == "All" || (category == "Favorites" && favorites.contains(it.id)) || it.category == category) &&
             (matchesQuery(it.title) || matchesQuery(it.firstLine) || matchesQuery(it.number) || matchesQuery(it.author) ||
                 matchesQuery(it.composer) || matchesQuery(it.tune) || matchesQuery(it.scriptureReference) ||
-                matchesQuery(it.translator) || matchesQuery(it.source) || matchesQuery(it.year) || matchesQuery(it.category) || matchesQuery(it.lyrics)) &&
+                matchesQuery(it.translator) || matchesQuery(it.source) || matchesQuery(it.year) || matchesQuery(it.history) || matchesQuery(it.category) || matchesQuery(it.lyrics)) &&
             when (metadataFilter) {
                 "Has lyrics" -> it.lyrics.isNotBlank()
                 "Has author" -> !it.author.isNullOrBlank()
@@ -816,6 +810,7 @@ private fun HymnsScreen(
                 "Has Scripture" -> !it.scriptureReference.isNullOrBlank()
                 "Has history" -> !it.history.isNullOrBlank()
                 "Has source" -> !it.source.isNullOrBlank()
+                "Has year" -> !it.year.isNullOrBlank()
                 "Has number" -> !it.number.isNullOrBlank()
                 "Has translator" -> !it.translator.isNullOrBlank()
                 else -> true
@@ -862,7 +857,7 @@ private fun HymnsScreen(
         }
         Spacer(Modifier.height(8.dp))
         androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-            items(listOf("Any hymn", "Has lyrics", "Has author", "Has composer", "Has tune", "Has Scripture", "Has history", "Has source", "Has number", "Has translator")) { filter ->
+            items(listOf("Any hymn", "Has lyrics", "Has author", "Has composer", "Has tune", "Has Scripture", "Has history", "Has source", "Has year", "Has number", "Has translator")) { filter ->
                 FilterChip(selected = metadataFilter == filter, onClick = { metadataFilter = filter }, label = { Text(filter, fontSize = 10.sp) })
             }
         }
@@ -894,8 +889,18 @@ private fun HymnsScreen(
             Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Icon(Icons.Filled.LibraryMusic, null, tint = Gold, modifier = Modifier.size(48.dp))
-                    Text("Your $language collection is being prepared", color = Navy, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
-                    Text(if (search.isNotBlank()) "No hymns match \"$search\". Try another title, line or composer." else "This collection is ready for ministry-approved hymn texts. No unverified words will be displayed.", color = Muted, textAlign = TextAlign.Center, fontSize = 13.sp)
+                    val emptyTitle = when {
+                        search.isNotBlank() -> "No matching hymns"
+                        category == "Favorites" -> "No favourite hymns saved yet"
+                        else -> "The $language collection is being prepared"
+                    }
+                    val emptyMessage = when {
+                        search.isNotBlank() -> "No hymns match \"$search\". Try another title, lyric, author, translator or source."
+                        category == "Favorites" -> "Tap the heart beside any hymn to save it here. Favourites can include every language."
+                        else -> "Only ministry-approved texts with a checked source and usage status will appear here."
+                    }
+                    Text(emptyTitle, color = Navy, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+                    Text(emptyMessage, color = Muted, textAlign = TextAlign.Center, fontSize = 13.sp)
                 }
             }
         } else {
@@ -1267,7 +1272,7 @@ private fun ProfileScreen(
                 }
                 Spacer(Modifier.width(14.dp))
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(accountName ?: if (isSignedIn) "LRPM member" else "Guest worshipper", color = Color.White, fontWeight = FontWeight.Bold)
+                    Text(accountName ?: if (isSignedIn) "LRPM member" else "Guest", color = Color.White, fontWeight = FontWeight.Bold)
                     Text(if (isSignedIn) (memberId ?: "Member ID loading…") else (guestId ?: "Guest profile"), color = GoldLight, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
                     if (isSignedIn && !accountEmail.isNullOrBlank()) Text(accountEmail, color = Color.White.copy(alpha = .75f), fontSize = 11.sp)
                     Text(if (isSignedIn) "Your account is active on this phone." else "Guest profile saved on this phone.", color = Color.White.copy(alpha = .78f), fontSize = 11.sp)
