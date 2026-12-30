@@ -1547,9 +1547,22 @@ private fun HymnDetailScreen(hymn: Hymn, favorite: Boolean, canPrevious: Boolean
         Spacer(Modifier.height(24.dp))
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text("Hymn text", color = Navy, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-            Text("${lyricFontSize.toInt()} sp", color = Muted, fontSize = 10.sp)
+            Surface(color = Color(0xFFF4EBD8), shape = RoundedCornerShape(12.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp)) {
+                    TextButton(
+                        onClick = { lyricFontSize = (lyricFontSize - 1f).coerceAtLeast(14f); notePrefs.edit().putFloat("lyric_font_size", lyricFontSize).apply() },
+                        enabled = lyricFontSize > 14f,
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp)
+                    ) { Text("A−", color = Navy, fontWeight = FontWeight.Bold) }
+                    Text("${lyricFontSize.toInt()}", color = Navy, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    TextButton(
+                        onClick = { lyricFontSize = (lyricFontSize + 1f).coerceAtMost(28f); notePrefs.edit().putFloat("lyric_font_size", lyricFontSize).apply() },
+                        enabled = lyricFontSize < 28f,
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp)
+                    ) { Text("A+", color = Navy, fontWeight = FontWeight.Bold) }
+                }
+            }
         }
-        Slider(value = lyricFontSize, onValueChange = { lyricFontSize = it; notePrefs.edit().putFloat("lyric_font_size", it).apply() }, valueRange = 14f..28f, modifier = Modifier.fillMaxWidth())
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text("Line spacing", color = Muted, fontSize = 12.sp, modifier = Modifier.weight(1f))
             Text(String.format(java.util.Locale.US, "%.1fx", lyricLineSpacing), color = Muted, fontSize = 11.sp)
@@ -1675,7 +1688,7 @@ private fun HymnDetailScreen(hymn: Hymn, favorite: Boolean, canPrevious: Boolean
             Spacer(Modifier.width(5.dp)); Text(if (favorite) "Favourited" else "Add to favourites")
         }
         Button(onClick = onInstrumentalListen, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = Navy)) {
-            Icon(Icons.Filled.MusicNote, null); Spacer(Modifier.width(8.dp)); Text("Listen · Instrumental")
+            Icon(Icons.Filled.MusicNote, null); Spacer(Modifier.width(8.dp)); Text("Listen")
         }
     }
 }
