@@ -33,7 +33,7 @@ object LrpmAccountService {
         }
     }
 
-    suspend fun register(fullName: String, username: String, phoneNumber: String, email: String, password: String) {
+    suspend fun register(fullName: String, username: String, email: String, password: String) {
         require(fullName.isNotBlank()) { "Enter your full name." }
         require(username.matches(Regex("^[A-Za-z0-9_]{3,24}$"))) {
             "Username must be 3–24 characters and use letters, numbers or underscores."
@@ -47,7 +47,6 @@ object LrpmAccountService {
             data = buildJsonObject {
                 put("full_name", fullName.trim())
                 put("username", username.trim())
-                if (phoneNumber.isNotBlank()) put("phone_number", phoneNumber.trim())
             }
         }
     }
@@ -75,8 +74,6 @@ object LrpmAccountService {
     fun currentUserId(): String? = client.auth.currentUserOrNull()?.id
     fun currentFullName(): String? =
         client.auth.currentUserOrNull()?.userMetadata?.get("full_name")?.toString()?.trim('"')
-    fun currentPhoneNumber(): String? =
-        client.auth.currentUserOrNull()?.userMetadata?.get("phone_number")?.toString()?.trim('"')
 
     suspend fun currentMemberNumber(): Long? {
         val uid = currentUserId() ?: return null
