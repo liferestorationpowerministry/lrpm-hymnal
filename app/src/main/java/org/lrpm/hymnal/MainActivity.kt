@@ -391,6 +391,7 @@ private fun LrpmHymnalApp(authCallbackVersion: Int, passwordRecoveryLink: Boolea
                     onSelectHymnLanguage = { selectedHymnLanguage = it; selectedCategory = "All"; search = ""; screen = Screen.HYMNS_LIST },
                     onOpenSignIn = { screen = Screen.ACCOUNT },
                     hasPlayer = hasOpenedPlayer,
+                    playerTitle = selectedHymn?.title,
                     isPlaying = playing,
                     onPlayer = { screen = Screen.PLAYER },
                     onClearPlayer = { playing = false; hasOpenedPlayer = false },
@@ -473,7 +474,7 @@ private fun SplashScreen(message: String, displayName: String?, variant: Int) {
 private fun MainShell(
     selectedTab: Tab, onTab: (Tab) -> Unit, onOpenSettings: () -> Unit,
     onOpenHymns: () -> Unit, onOpenFavorites: () -> Unit, onSelectHymnLanguage: (String) -> Unit, onOpenSignIn: () -> Unit,
-    hasPlayer: Boolean, isPlaying: Boolean, onPlayer: () -> Unit, onClearPlayer: () -> Unit, favoritesCount: Int,
+    hasPlayer: Boolean, playerTitle: String?, isPlaying: Boolean, onPlayer: () -> Unit, onClearPlayer: () -> Unit, favoritesCount: Int,
     recentHymns: List<Hymn>, onOpenRecentHymn: (Hymn) -> Unit, featuredHymn: Hymn?,
     hymnCounts: Map<String, Int>, hymnsTotal: Int, announcements: List<HymnalAnnouncement>,
     isSignedIn: Boolean, memberId: String?, accountName: String?, accountEmail: String?,
@@ -660,8 +661,8 @@ private fun MainShell(
                             Icon(Icons.Filled.MusicNote, null, tint = Gold)
                             Spacer(Modifier.width(10.dp))
                             Column(Modifier.weight(1f)) {
-                                Text("HYMN READ-ALOUD", color = GoldLight, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
-                                Text(if (isPlaying) "Reading lyrics aloud" else "Read-aloud paused", color = Color.White, fontSize = 11.sp)
+                                Text(playerTitle ?: "HYMN READ-ALOUD", color = GoldLight, fontWeight = FontWeight.SemiBold, fontSize = 12.sp, maxLines = 1)
+                                Text(if (isPlaying) "Reading lyrics aloud" else "Read-aloud paused · Tap to open", color = Color.White, fontSize = 11.sp)
                             }
                             Icon(Icons.Filled.PlayArrow, "Open read-aloud player", tint = Gold)
                             IconButton(onClick = onClearPlayer, modifier = Modifier.size(34.dp)) {
@@ -1547,9 +1548,15 @@ private fun PlayerScreen(hymn: Hymn?, playing: Boolean, onToggle: () -> Unit, on
                 "Ga" -> Locale("gaa")
                 else -> Locale.US
             }
-            if (speechEngine.isLanguageAvailable(locale) >= TextToSpeech.LANG_AVAILABLE) speechEngine.language = locale
-            speechEngine.setSpeechRate(speechRate)
-            speechEngine.speak(hymn?.lyrics.orEmpty(), TextToSpeech.QUEUE_FLUSH, null, "lrpm-hymn-${hymn?.id}")
+            val languageSupport = speechEngine.isLanguageAvailable(locale)
+            if (languageSupport < TextToSpeech.LANG_AVAILABLE) {
+                speechEngine.stop()
+                android.widget.Toast.makeText(context, "Your phone does not currently have a read-aloud voice for ${hymn?.language}. You can install a compatible voice in Android text-to-speech settings.", android.widget.Toast.LENGTH_LONG).show()
+            } else {
+                speechEngine.language = locale
+                speechEngine.setSpeechRate(speechRate)
+                speechEngine.speak(hymn?.lyrics.orEmpty(), TextToSpeech.QUEUE_FLUSH, null, "lrpm-hymn-${hymn?.id}")
+            }
         } else speechEngine.stop()
     }
     Column(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Navy, NavyLight))).padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
