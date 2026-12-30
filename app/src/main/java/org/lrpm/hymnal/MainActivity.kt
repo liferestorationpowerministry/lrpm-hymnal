@@ -79,7 +79,11 @@ private data class Hymn(
     val category: String,
     val author: String? = null,
     val composer: String? = null,
-    val year: String? = null
+    val translator: String? = null,
+    val year: String? = null,
+    val source: String? = null,
+    val lyrics: String = "",
+    val history: String? = null
 )
 
 // The list intentionally starts empty: no unverified or third-party hymn lyrics are bundled.
@@ -473,7 +477,9 @@ private fun HymnsScreen(
     val filtered = hymns.filter {
         it.language == language && (category == "All" || it.category == category) &&
             (search.isBlank() || it.title.contains(search, true) || it.firstLine.contains(search, true) ||
-                it.author.orEmpty().contains(search, true) || it.composer.orEmpty().contains(search, true))
+                it.author.orEmpty().contains(search, true) || it.composer.orEmpty().contains(search, true) ||
+                it.translator.orEmpty().contains(search, true) || it.source.orEmpty().contains(search, true) ||
+                it.lyrics.contains(search, true))
     }
     Column(Modifier.fillMaxSize().padding(horizontal = 18.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -495,7 +501,9 @@ private fun HymnsScreen(
                 FilterChip(selected = category == item, onClick = { onCategory(item) }, label = { Text(item) })
             }
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(8.dp))
+        Text("${filtered.size} verified hymns in this view", color = Muted, fontSize = 11.sp)
+        Spacer(Modifier.height(8.dp))
         if (filtered.isEmpty()) {
             Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -534,12 +542,19 @@ private fun HymnDetailScreen(hymn: Hymn, favorite: Boolean, onFavorite: () -> Un
         Text(hymn.category, color = Muted)
         Spacer(Modifier.height(24.dp))
         Text("Hymn text", color = Navy, fontWeight = FontWeight.Bold)
-        Text("Approved lyrics will appear here when the ministry's source text has been supplied and verified.", color = Muted, modifier = Modifier.padding(top = 8.dp))
+        Text(hymn.lyrics.ifBlank { "Approved lyrics will appear here when the ministry's source text has been supplied and verified." }, color = if (hymn.lyrics.isBlank()) Muted else Ink, modifier = Modifier.padding(top = 8.dp), lineHeight = 25.sp)
+        if (!hymn.history.isNullOrBlank()) {
+            Spacer(Modifier.height(14.dp))
+            Text("About this hymn", color = Navy, fontWeight = FontWeight.Bold)
+            Text(hymn.history!!, color = Ink, fontSize = 13.sp, modifier = Modifier.padding(top = 6.dp))
+        }
         Spacer(Modifier.weight(1f))
         Text("Hymn details", color = Navy, fontWeight = FontWeight.Bold)
         MetadataLine("Author", hymn.author)
         MetadataLine("Composer", hymn.composer)
+        MetadataLine("Translator", hymn.translator)
         MetadataLine("Year", hymn.year)
+        MetadataLine("Source", hymn.source)
         Spacer(Modifier.height(18.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             OutlinedButton(onClick = onFavorite, modifier = Modifier.weight(1f)) {
