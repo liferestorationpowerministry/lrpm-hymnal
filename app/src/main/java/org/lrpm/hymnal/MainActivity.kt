@@ -1462,9 +1462,12 @@ private fun HymnsScreen(
         } else {
             LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 items(ordered, key = { it.id }) { hymn ->
-                    Surface(Modifier.fillMaxWidth().combinedClickable(onClick = { onOpen(hymn) }, onLongClick = {
+                    val shareModifier = Modifier.fillMaxWidth().combinedClickable(
+                        onClick = { onOpen(hymn) },
+                        onLongClick = {
                             val shareText = buildString {
-                                append(hymn.number?.let { "Hymn $it · " }.orEmpty()).append(hymn.title).append("\n\n").append(hymn.lyrics)
+                                append(hymn.number?.let { "Hymn $it · " }.orEmpty())
+                                append(hymn.title).append("\n\n").append(hymn.lyrics)
                                 hymn.author?.let { append("\n\nAuthor: ").append(it) }
                                 hymn.composer?.let { append("\nComposer: ").append(it) }
                                 hymn.year?.let { append("\nYear: ").append(it) }
@@ -1472,20 +1475,40 @@ private fun HymnsScreen(
                                 hymn.scriptureReference?.let { append("\nScripture: ").append(it) }
                                 append("\n\nLRPM HYMNAL · LIFE RESTORATION POWER MINISTRY")
                             }
-                            context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_TEXT, shareText) }, "Share hymn"))
-                        }), color = Color.White, shape = RoundedCornerShape(16.dp))
+                            context.startActivity(
+                                Intent.createChooser(
+                                    Intent(Intent.ACTION_SEND).apply {
+                                        type = "text/plain"
+                                        putExtra(Intent.EXTRA_TEXT, shareText)
+                                    },
+                                    "Share hymn"
+                                )
+                            )
+                        }
+                    )
+                    Surface(
+                        modifier = shareModifier,
+                        shape = RoundedCornerShape(16.dp),
+                        color = Color.White
+                    ) {
                         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Filled.MusicNote, null, tint = Gold)
                             Spacer(Modifier.width(12.dp))
                             Column(Modifier.weight(1f)) {
-                                Text(listOfNotNull(hymn.number?.let { "$it." }, hymn.title).joinToString(" "), color = Navy, fontWeight = FontWeight.SemiBold)
+                                Text(
+                                    listOfNotNull(hymn.number?.let { "$it." }, hymn.title).joinToString(" "),
+                                    color = Navy,
+                                    fontWeight = FontWeight.SemiBold
+                                )
                                 Text(hymn.firstLine, color = Muted, fontSize = 12.sp, maxLines = 1)
                                 Text(hymn.category, color = Muted.copy(alpha = .85f), fontSize = 10.sp, maxLines = 1)
                             }
                             IconButton(onClick = { onToggleFavorite(hymn.id) }) {
-                                Icon(if (favorites.contains(hymn.id)) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
+                                Icon(
+                                    if (favorites.contains(hymn.id)) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
                                     if (favorites.contains(hymn.id)) "Remove from favourites" else "Add to favourites",
-                                    tint = if (favorites.contains(hymn.id)) Color(0xFFB34C55) else Muted)
+                                    tint = if (favorites.contains(hymn.id)) Color(0xFFB34C55) else Muted
+                                )
                             }
                         }
                     }
