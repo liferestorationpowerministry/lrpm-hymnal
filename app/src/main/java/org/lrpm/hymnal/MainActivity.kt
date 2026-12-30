@@ -1842,7 +1842,7 @@ private fun MinistryScreen() {
                 Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
                     Text("SUPPORT THE WORK OF THE MINISTRY", color = GoldLight, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                     Text("MTN Mobile Money", color = Color.White.copy(alpha = .82f), fontSize = 11.sp)
-                    Text(momoNumber.chunked(3).joinToString(" "), color = Color.White, fontSize = 23.sp, fontWeight = FontWeight.Bold)
+                    Text("054 688 8663", color = Color.White, fontSize = 23.sp, fontWeight = FontWeight.Bold)
                     Text("Account name: $momoRecipient", color = GoldLight, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                     Text("Copy the details and verify the recipient name before confirming a transfer.", color = Color.White.copy(alpha = .72f), fontSize = 10.sp)
                     OutlinedButton(onClick = { copyText("MoMo number", momoNumber) }, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.outlinedButtonColors(contentColor = GoldLight)) {
