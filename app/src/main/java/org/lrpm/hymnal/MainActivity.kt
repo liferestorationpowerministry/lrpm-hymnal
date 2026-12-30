@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -65,6 +66,7 @@ private data class Hymn(
 // The list intentionally starts empty: no unverified or third-party hymn lyrics are bundled.
 @Composable
 private fun LrpmHymnalApp() {
+    val context = LocalContext.current
     var selectedTab by remember { mutableStateOf(Tab.HOME) }
     var screen by remember { mutableStateOf(Screen.MAIN) }
     var selectedLanguage by remember { mutableStateOf("English") }
@@ -117,8 +119,28 @@ private fun LrpmHymnalApp() {
                     email, { email = it }, password, { password = it },
                     authMessage, busy,
                     onBack = { screen = Screen.MAIN },
-                    onSubmit = {
-                        val appConfigured = FirebaseApp.getApps(this@LrpmHymnalAppContext()).isNotEmpty()
+                    onSubmit = { createAccount ->
+                        if (FirebaseApp.getApps(context).isEmpty()) {
+                            authMessage = "Firebase is not linked to this Android app yet. The Firebase project connection and Android configuration are still required."
+                            busy = false
+                        } else {
+                            busy = true
+                            val auth = FirebaseAuth.getInstance()
+                            val operation = if (createAccount) {
+                                auth.createUserWithEmailAndPassword(email.trim(), password)
+                            } else {
+                                auth.signInWithEmailAndPassword(email.trim(), password)
+                            }
+                            operation.addOnCompleteListener { result ->
+                                busy = false
+                                if (result.isSuccessful) {
+                                    authMessage = "Your account is ready."
+                                    screen = Screen.MAIN
+                                } else {
+                                    authMessage = result.exception?.localizedMessage ?: "We could not complete sign-in. Please check your details and try again."
+                                }
+                            }
+                        }
                     }
                 )
                 Screen.MAIN -> MainShell(
@@ -228,8 +250,7 @@ private fun HomeScreen(onHymns: () -> Unit, onSettings: () -> Unit, favorites: I
             ).padding(24.dp)) {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text("SING WITH FAITH. WORSHIP WITH JOY.", color = GoldLight, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
-                    Text("A home for the songs
-of our faith.", color = Color.White, fontSize = 27.sp, fontWeight = FontWeight.Bold, lineHeight = 33.sp)
+                    Text("A home for the songs\\nof our faith.", color = Color.White, fontSize = 27.sp, fontWeight = FontWeight.Bold, lineHeight = 33.sp)
                     Text("Explore ministry-approved hymns in English, Twi, Ewe and Ga.", color = Color.White.copy(alpha = .82f), fontSize = 14.sp)
                     Button(onClick = onHymns, colors = ButtonDefaults.buttonColors(containerColor = Gold, contentColor = Navy)) {
                         Text("Explore hymns", fontWeight = FontWeight.Bold)
@@ -463,7 +484,7 @@ private fun ProfileScreen(onSignIn: () -> Unit, onSettings: () -> Unit) {
 @Composable
 private fun SignInScreen(
     email: String, onEmail: (String) -> Unit, password: String, onPassword: (String) -> Unit,
-    message: String, busy: Boolean, onBack: () -> Unit, onSubmit: () -> Unit
+    message: String, busy: Boolean, onBack: () -> Unit, onSubmit: (Boolean) -> Unit
 ) {
     Column(Modifier.fillMaxSize().padding(22.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         IconButton(onClick = onBack) { Icon(Icons.Filled.ArrowBack, "Back") }
@@ -472,8 +493,17 @@ private fun SignInScreen(
         OutlinedTextField(email, onEmail, modifier = Modifier.fillMaxWidth(), label = { Text("Email address") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email))
         OutlinedTextField(password, onPassword, modifier = Modifier.fillMaxWidth(), label = { Text("Password") }, singleLine = true, visualTransformation = PasswordVisualTransformation())
         if (message.isNotBlank()) Text(message, color = Color(0xFF9B3D3D), fontSize = 12.sp)
-        Button(onClick = onSubmit, enabled = !busy && email.contains("@") && password.length >= 6, modifier = Modifier.fillMaxWidth().height(52.dp)) {
-            Text(if (busy) "Please wait…" else "Sign in / Create account")
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            OutlinedButton(
+                onClick = { onSubmit(false) },
+                enabled = !busy && email.contains("@") && password.length >= 6,
+                modifier = Modifier.weight(1f).height(52.dp)
+            ) { Text("Sign in") }
+            Button(
+                onClick = { onSubmit(true) },
+                enabled = !busy && email.contains("@") && password.length >= 6,
+                modifier = Modifier.weight(1f).height(52.dp)
+            ) { Text(if (busy) "Please wait…" else "Create account") }
         }
         Text("Firebase Authentication will be activated once the LRPM HYMNAL Firebase Android app is linked to this project.", color = Muted, fontSize = 12.sp)
     }
