@@ -767,6 +767,8 @@ private fun HomeWorshipTools() {
                 Text("Focus: $focus · Private to this device", color = Muted, fontSize = 10.sp)
             }
         }
+        WorshipFocusTimer()
+        LocalPrayerList()
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             WorshipMiniCard("Daily focus", "Praise & thanksgiving", Icons.Filled.Celebration, Modifier.weight(1f))
             WorshipMiniCard("Worship reminder", "Make time to sing", Icons.Filled.NotificationsActive, Modifier.weight(1f))
