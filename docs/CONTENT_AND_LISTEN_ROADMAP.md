@@ -9,9 +9,9 @@ See `content/hymn-repositories.json` for source counts and rights status, and `a
 ## LRPM hymn pack identifiers and tags
 
 - Each hymn receives an LRPM collection number, starting at 1 independently within each language.
-- The stable identifier format is `LRPM-HYMN-{LANG}-{FOUR_DIGIT_NUMBER}`; examples: `LRPM-HYMN-EN-0001`, `LRPM-HYMN-TW-0001`.
+- The stable identifier format is `LRPM.HYMN.{LANG}.{NUMBER}`; examples: `LRPM.HYMN.EN.001`, `LRPM.HYMN.TW.001`.
 - The identifier is assigned by LRPM and is never copied from the source hymnal's number, code, or repository ID.
-- The `lrpmTags` array contains LRPM-controlled theme tags in the form `LRPM-THEME-{THEME}`. Source-book classifications are not reused as LRPM tags.
+- The `lrpmTags` array contains LRPM-controlled theme tags in the form `LRPM.THEME.{THEME}`. Source-book classifications are not reused as LRPM tags.
 - Original source hymn numbers, when useful, are stored separately as provenance metadata and are not the LRPM hymn number.
 - Author, composer, tune, year, meter, Scripture, translator, and history are metadata for the bottom of the opened hymn; they must not be mixed into the title or lyric body.
 
@@ -50,3 +50,10 @@ See `content/hymn-repositories.json` for source counts and rights status, and `a
 - 518 additional catalogue entries are labelled public domain in the United States only. That label is not Ghana clearance, so they are not bulk imported until rights are checked.
 - 49 WorshipCommons License entries grant defined Worship Use, not a blanket licence for unrestricted public QR-page or app redistribution; they are not included in this import.
 - LRPM does not claim ownership of third-party hymn texts, translations, music or arrangements. Per-hymn attribution and licence information must remain visible.
+
+
+## English bulk import and rights
+
+The English offline pack now contains 120 entries. 47 additional entries were imported from WorshipCommonsContent only where the source record grants the WorshipCommons free-for-worship licence or a Creative Commons BY/BY-SA licence. Writer, source record and licence details are retained on each entry. The 518 entries marked PD by WorshipCommons are public domain in the United States on a best-effort basis only; that label is not treated as proof of public-domain status in Ghana, so their lyrics were not bulk copied. A short rights and attribution notice is available in Settings > Hymn Credits & Rights.
+
+All tags are uppercase. English, Twi, Ewe and Ga use separate numbering sequences. The displayed number is language-local (Hymn No. 001), while the machine-readable tag includes the language (for example, LRPM.HYMN.EN.001).

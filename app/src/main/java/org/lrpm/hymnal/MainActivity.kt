@@ -98,7 +98,7 @@ private enum class Tab(val label: String) {
     HOME("Home"), HYMNS("Hymns"), GIDEON_AI("GIDEON AI"), PROFILE("Profile"), MINISTRY("Ministry")
 }
 
-private enum class Screen { MAIN, SCRIPTURE, SETTINGS, LISTENING_SETTINGS, HYMNS_LIST, HYMN_DETAIL, PLAYER, INSTRUMENTAL_LISTEN, ACCOUNT }
+private enum class Screen { MAIN, SCRIPTURE, SETTINGS, HYMN_CREDITS, LISTENING_SETTINGS, HYMNS_LIST, HYMN_DETAIL, PLAYER, INSTRUMENTAL_LISTEN, ACCOUNT }
 
 private data class Hymn(
     val id: String,
@@ -327,8 +327,10 @@ private fun LrpmHymnalApp(authCallbackVersion: Int, passwordRecoveryLink: Boolea
                     selectedLanguage, pendingLanguage,
                     onPending = { pendingLanguage = it },
                     onConfirm = { selectedLanguage = pendingLanguage; prefs.edit().putString("app_language", pendingLanguage).apply(); screen = Screen.MAIN },
+                    onHymnCredits = { screen = Screen.HYMN_CREDITS },
                     onBack = { screen = Screen.MAIN }
                 )
+                Screen.HYMN_CREDITS -> HymnCreditsScreen(onBack = { screen = Screen.SETTINGS })
                 Screen.LISTENING_SETTINGS -> ListeningSettingsScreen(onBack = { screen = Screen.MAIN })
                 Screen.HYMNS_LIST -> HymnsScreen(
                     language = selectedHymnLanguage, search = search, onSearch = { search = it },
@@ -2401,7 +2403,7 @@ private fun ProfileScreen(
 }
 
 @Composable
-private fun SettingsScreen(current: String, pending: String, onPending: (String) -> Unit, onConfirm: () -> Unit, onBack: () -> Unit) {
+private fun SettingsScreen(current: String, pending: String, onPending: (String) -> Unit, onConfirm: () -> Unit, onHymnCredits: () -> Unit, onBack: () -> Unit) {
     var confirmLanguageChange by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().padding(22.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -2419,6 +2421,7 @@ private fun SettingsScreen(current: String, pending: String, onPending: (String)
         Text("Current interface language: $current", color = Muted, fontSize = 12.sp)
         Button(onClick = { confirmLanguageChange = true }, enabled = pending != current, modifier = Modifier.fillMaxWidth()) { Text("Review language change") }
         Text("Hymn collection language is selected separately while browsing hymns.", color = Muted, fontSize = 12.sp)
+        OutlinedButton(onClick = onHymnCredits, modifier = Modifier.fillMaxWidth()) { Text("Hymn Credits & Rights") }
     }
     if (confirmLanguageChange) {
         AlertDialog(
@@ -2434,6 +2437,36 @@ private fun SettingsScreen(current: String, pending: String, onPending: (String)
             dismissButton = {
                 TextButton(onClick = { confirmLanguageChange = false }) { Text("Keep current language") }
             }
+        )
+    }
+}
+
+
+@Composable
+private fun HymnCreditsScreen(onBack: () -> Unit) {
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(22.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = onBack) { Icon(Icons.Filled.ArrowBack, "Back") }
+            Text("Hymn Credits & Rights", color = Navy, fontSize = 23.sp, fontWeight = FontWeight.Bold)
+        }
+        Text(
+            "The hymns and songs in LRPM HYMNAL are the works of their respective writers, translators, composers and copyright holders. They are not claimed as original property of LIFE RESTORATION POWER MINISTRY.",
+            color = Navy, fontSize = 14.sp, lineHeight = 21.sp
+        )
+        Text(
+            "Selected texts are included under their stated Creative Commons licences or WorshipCommons free-for-worship grant. Each hymn retains its writer and source credit. Rights and licence terms remain with the respective owners.",
+            color = Muted, fontSize = 13.sp, lineHeight = 19.sp
+        )
+        Text(
+            "Source: ChurchApps WorshipCommonsContent — https://github.com/ChurchApps/WorshipCommonsContent",
+            color = Muted, fontSize = 12.sp, lineHeight = 17.sp
+        )
+        Text(
+            "LRPM assigns its own hymn numbers and uppercase catalogue tags for identification only; these do not transfer copyright ownership.",
+            color = Muted, fontSize = 12.sp, lineHeight = 17.sp
         )
     }
 }

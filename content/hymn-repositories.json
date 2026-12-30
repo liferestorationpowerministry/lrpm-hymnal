@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "generatedAt": "2026-12-30",
-  "note": "The four collections are separate offline JSON assets. LRPM assigns all app hymn numbers and identifiers; source hymn numbers and repository IDs never become LRPM tags. Source discovery is not the same as permission to redistribute.",
+  "note": "All LRPM hymn numbers and tags are assigned by LRPM. Display numbers are language-local and formatted 001, 002, 003 ... 1000+. Tags are uppercase, e.g. LRPM.HYMN.EN.001. Source identifiers and source numbering are provenance only. A source's US public-domain label is not assumed to apply in Ghana.",
   "collections": [
     {
       "language": "English",
       "appAsset": "app/src/main/assets/hymns/en.json",
-      "currentlyBundled": 73,
+      "currentlyBundled": 120,
       "discovered": {
         "source": "ChurchApps WorshipCommonsContent",
         "url": "https://github.com/ChurchApps/WorshipCommonsContent",
@@ -14,9 +14,10 @@
         "publicDomainLabelledInUS": 518,
         "ccByAndCcBySaImported": 29,
         "worshipCommonsLicenseOnly": 49,
-        "publicDomainMidiFiles": 507
+        "publicDomainMidiFiles": 507,
+        "globallyLicensedImported": 47
       },
-      "status": "73 offline English hymns bundled: 44 previous LRPM entries plus 29 explicit CC-BY / CC-BY-SA entries. Every English hymn has an uppercase LRPM.HYMN.EN.NNN tag. The 518 US-labelled public-domain entries and 49 WorshipCommons License entries are not bulk imported here because Ghana clearance and app redistribution scope require separate review."
+      "status": "120 English hymns/songs are bundled offline, including 47 additional works imported under WorshipCommons/Creative Commons grants with writer and licence credits. The 518 US-labelled public-domain entries are not bulk copied into Ghana distribution because that US designation does not establish Ghana public-domain status."
     },
     {
       "language": "Twi",

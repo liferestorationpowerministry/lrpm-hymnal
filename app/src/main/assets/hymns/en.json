@@ -1,6 +1,6 @@
 {
   "language": "English",
-  "catalogueNote": "LRPM English Hymn Pack. Independent English sequence and uppercase LRPM.HYMN.EN.NNN tags. Third-party texts remain the property of their authors and rights holders. New WorshipCommonsContent entries in this batch are included under explicit CC-BY or CC-BY-SA terms; US-only public-domain labels are not treated as Ghana clearance.",
+  "catalogueNote": "LRPM English Hymn Pack. Display numbers are language-local (Hymn No. 001, etc.). All LRPM tags are uppercase and assigned by LRPM. Third-party works retain their credited writers and source licences; LRPM does not claim authorship or ownership. See Settings > Hymn Credits & Rights.",
   "hymns": [
     {
       "id": "en-0001",
@@ -14,7 +14,7 @@
       "number": "001",
       "lrpmTag": "LRPM.HYMN.EN.001",
       "lrpmTags": [
-        "LRPM-THEME-PRAISE"
+        "LRPM.THEME.PRAISE"
       ],
       "tags": [
         "LRPM-THEME-PRAISE"
@@ -32,7 +32,7 @@
       "number": "002",
       "lrpmTag": "LRPM.HYMN.EN.002",
       "lrpmTags": [
-        "LRPM-THEME-THANKSGIVING"
+        "LRPM.THEME.THANKSGIVING"
       ],
       "tags": [
         "LRPM-THEME-THANKSGIVING"
@@ -50,7 +50,7 @@
       "number": "003",
       "lrpmTag": "LRPM.HYMN.EN.003",
       "lrpmTags": [
-        "LRPM-THEME-FAITH"
+        "LRPM.THEME.FAITH"
       ],
       "tags": [
         "LRPM-THEME-FAITH"
@@ -68,7 +68,7 @@
       "number": "004",
       "lrpmTag": "LRPM.HYMN.EN.004",
       "lrpmTags": [
-        "LRPM-THEME-HOPE"
+        "LRPM.THEME.HOPE"
       ],
       "tags": [
         "LRPM-THEME-HOPE"
@@ -86,7 +86,7 @@
       "number": "005",
       "lrpmTag": "LRPM.HYMN.EN.005",
       "lrpmTags": [
-        "LRPM-THEME-WORSHIP"
+        "LRPM.THEME.WORSHIP"
       ],
       "tags": [
         "LRPM-THEME-WORSHIP"
@@ -104,7 +104,7 @@
       "number": "006",
       "lrpmTag": "LRPM.HYMN.EN.006",
       "lrpmTags": [
-        "LRPM-THEME-GUIDANCE"
+        "LRPM.THEME.GUIDANCE"
       ],
       "tags": [
         "LRPM-THEME-GUIDANCE"
@@ -122,7 +122,7 @@
       "number": "007",
       "lrpmTag": "LRPM.HYMN.EN.007",
       "lrpmTags": [
-        "LRPM-THEME-GENERAL"
+        "LRPM.THEME.GENERAL"
       ],
       "tags": [
         "LRPM-THEME-GENERAL"
@@ -140,7 +140,7 @@
       "number": "008",
       "lrpmTag": "LRPM.HYMN.EN.008",
       "lrpmTags": [
-        "LRPM-THEME-COMFORT"
+        "LRPM.THEME.COMFORT"
       ],
       "tags": [
         "LRPM-THEME-COMFORT"
@@ -162,7 +162,7 @@
       "arranger": "Lowell Mason",
       "lrpmTag": "LRPM.HYMN.EN.009",
       "lrpmTags": [
-        "LRPM-THEME-SCRIPTURE"
+        "LRPM.THEME.SCRIPTURE"
       ],
       "tags": [
         "LRPM-THEME-SCRIPTURE"
@@ -181,7 +181,7 @@
       "year": "1774",
       "lrpmTag": "LRPM.HYMN.EN.010",
       "lrpmTags": [
-        "LRPM-THEME-SCRIPTURE"
+        "LRPM.THEME.SCRIPTURE"
       ],
       "tags": [
         "LRPM-THEME-SCRIPTURE"
@@ -202,7 +202,7 @@
       "tune": "GILEAD",
       "lrpmTag": "LRPM.HYMN.EN.011",
       "lrpmTags": [
-        "LRPM-THEME-PRAISE"
+        "LRPM.THEME.PRAISE"
       ],
       "tags": [
         "LRPM-THEME-PRAISE"
@@ -223,7 +223,7 @@
       "year": "1784 (text)",
       "lrpmTag": "LRPM.HYMN.EN.012",
       "lrpmTags": [
-        "LRPM-THEME-WORSHIP"
+        "LRPM.THEME.WORSHIP"
       ],
       "tags": [
         "LRPM-THEME-WORSHIP"
@@ -245,8 +245,8 @@
       "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
       "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution.",
       "lrpmTags": [
-        "LRPM-THEME-THANKSGIVING",
-        "LRPM-THEME-WORSHIP"
+        "LRPM.THEME.THANKSGIVING",
+        "LRPM.THEME.WORSHIP"
       ],
       "tags": [
         "LRPM-THEME-THANKSGIVING",
@@ -269,8 +269,8 @@
       "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
       "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution.",
       "lrpmTags": [
-        "LRPM-THEME-SCRIPTURE",
-        "LRPM-THEME-CREATION"
+        "LRPM.THEME.SCRIPTURE",
+        "LRPM.THEME.CREATION"
       ],
       "tags": [
         "LRPM-THEME-SCRIPTURE",
@@ -293,8 +293,8 @@
       "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
       "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution.",
       "lrpmTags": [
-        "LRPM-THEME-GUIDANCE",
-        "LRPM-THEME-SCRIPTURE"
+        "LRPM.THEME.GUIDANCE",
+        "LRPM.THEME.SCRIPTURE"
       ],
       "tags": [
         "LRPM-THEME-GUIDANCE",
@@ -317,8 +317,8 @@
       "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
       "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution.",
       "lrpmTags": [
-        "LRPM-THEME-SCRIPTURE",
-        "LRPM-THEME-HOPE"
+        "LRPM.THEME.SCRIPTURE",
+        "LRPM.THEME.HOPE"
       ],
       "tags": [
         "LRPM-THEME-SCRIPTURE",
@@ -341,8 +341,8 @@
       "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
       "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution.",
       "lrpmTags": [
-        "LRPM-THEME-FAITH",
-        "LRPM-THEME-SCRIPTURE"
+        "LRPM.THEME.FAITH",
+        "LRPM.THEME.SCRIPTURE"
       ],
       "tags": [
         "LRPM-THEME-FAITH",
@@ -365,8 +365,8 @@
       "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
       "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution.",
       "lrpmTags": [
-        "LRPM-THEME-SCRIPTURE",
-        "LRPM-THEME-GUIDANCE"
+        "LRPM.THEME.SCRIPTURE",
+        "LRPM.THEME.GUIDANCE"
       ],
       "tags": [
         "LRPM-THEME-SCRIPTURE",
@@ -387,8 +387,8 @@
       "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
       "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution.",
       "lrpmTags": [
-        "LRPM-THEME-SCRIPTURE",
-        "LRPM-THEME-HOPE"
+        "LRPM.THEME.SCRIPTURE",
+        "LRPM.THEME.HOPE"
       ],
       "tags": [
         "LRPM-THEME-SCRIPTURE",
@@ -411,8 +411,8 @@
       "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
       "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution.",
       "lrpmTags": [
-        "LRPM-THEME-GUIDANCE",
-        "LRPM-THEME-FAITH"
+        "LRPM.THEME.GUIDANCE",
+        "LRPM.THEME.FAITH"
       ],
       "tags": [
         "LRPM-THEME-GUIDANCE",
@@ -434,8 +434,8 @@
       "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
       "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution.",
       "lrpmTags": [
-        "LRPM-THEME-CREATION",
-        "LRPM-THEME-PRAISE"
+        "LRPM.THEME.CREATION",
+        "LRPM.THEME.PRAISE"
       ],
       "tags": [
         "LRPM-THEME-CREATION",
@@ -456,8 +456,8 @@
       "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
       "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution.",
       "lrpmTags": [
-        "LRPM-THEME-SCRIPTURE",
-        "LRPM-THEME-FAITH"
+        "LRPM.THEME.SCRIPTURE",
+        "LRPM.THEME.FAITH"
       ],
       "tags": [
         "LRPM-THEME-SCRIPTURE",
@@ -478,8 +478,8 @@
       "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
       "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution.",
       "lrpmTags": [
-        "LRPM-THEME-HOPE",
-        "LRPM-THEME-SCRIPTURE"
+        "LRPM.THEME.HOPE",
+        "LRPM.THEME.SCRIPTURE"
       ],
       "tags": [
         "LRPM-THEME-HOPE",
@@ -500,8 +500,8 @@
       "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
       "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution.",
       "lrpmTags": [
-        "LRPM-THEME-FAMILY",
-        "LRPM-THEME-SCRIPTURE"
+        "LRPM.THEME.FAMILY",
+        "LRPM.THEME.SCRIPTURE"
       ],
       "tags": [
         "LRPM-THEME-FAMILY",
@@ -523,8 +523,8 @@
       "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
       "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution.",
       "lrpmTags": [
-        "LRPM-THEME-PRAISE",
-        "LRPM-THEME-ADORATION"
+        "LRPM.THEME.PRAISE",
+        "LRPM.THEME.ADORATION"
       ],
       "tags": [
         "LRPM-THEME-PRAISE",
@@ -547,8 +547,8 @@
       "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
       "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution.",
       "lrpmTags": [
-        "LRPM-THEME-ADORATION",
-        "LRPM-THEME-ETERNITY"
+        "LRPM.THEME.ADORATION",
+        "LRPM.THEME.ETERNITY"
       ],
       "tags": [
         "LRPM-THEME-ADORATION",
@@ -569,8 +569,8 @@
       "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
       "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution.",
       "lrpmTags": [
-        "LRPM-THEME-WORSHIP",
-        "LRPM-THEME-OMNIPRESENCE"
+        "LRPM.THEME.WORSHIP",
+        "LRPM.THEME.OMNIPRESENCE"
       ],
       "tags": [
         "LRPM-THEME-WORSHIP",
@@ -593,8 +593,8 @@
       "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
       "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution.",
       "lrpmTags": [
-        "LRPM-THEME-PRAISE",
-        "LRPM-THEME-KINGSHIP"
+        "LRPM.THEME.PRAISE",
+        "LRPM.THEME.KINGSHIP"
       ],
       "tags": [
         "LRPM-THEME-PRAISE",
@@ -617,8 +617,8 @@
       "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
       "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution.",
       "lrpmTags": [
-        "LRPM-THEME-PRAISE",
-        "LRPM-THEME-THANKSGIVING"
+        "LRPM.THEME.PRAISE",
+        "LRPM.THEME.THANKSGIVING"
       ],
       "tags": [
         "LRPM-THEME-PRAISE",
@@ -641,8 +641,8 @@
       "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
       "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution.",
       "lrpmTags": [
-        "LRPM-THEME-WORSHIP",
-        "LRPM-THEME-ADORATION"
+        "LRPM.THEME.WORSHIP",
+        "LRPM.THEME.ADORATION"
       ],
       "tags": [
         "LRPM-THEME-WORSHIP",
@@ -654,8 +654,8 @@
       "number": "031",
       "lrpmTag": "LRPM.HYMN.EN.031",
       "lrpmTags": [
-        "LRPM-THEME-ADORATION",
-        "LRPM-THEME-CREATION"
+        "LRPM.THEME.ADORATION",
+        "LRPM.THEME.CREATION"
       ],
       "sourceHymnNumber": "31",
       "title": "Unchangeable, All-Perfect Lord",
@@ -677,8 +677,8 @@
       "number": "032",
       "lrpmTag": "LRPM.HYMN.EN.032",
       "lrpmTags": [
-        "LRPM-THEME-OMNISCIENCE",
-        "LRPM-THEME-WORSHIP"
+        "LRPM.THEME.OMNISCIENCE",
+        "LRPM.THEME.WORSHIP"
       ],
       "sourceHymnNumber": "32",
       "title": "The All-Seeing God",
@@ -700,8 +700,8 @@
       "number": "033",
       "lrpmTag": "LRPM.HYMN.EN.033",
       "lrpmTags": [
-        "LRPM-THEME-OMNIPRESENCE",
-        "LRPM-THEME-CREATION"
+        "LRPM.THEME.OMNIPRESENCE",
+        "LRPM.THEME.CREATION"
       ],
       "sourceHymnNumber": "33",
       "title": "Lord, Thou Hast Formed Mine Every Part",
@@ -723,8 +723,8 @@
       "number": "034",
       "lrpmTag": "LRPM.HYMN.EN.034",
       "lrpmTags": [
-        "LRPM-THEME-PRAISE",
-        "LRPM-THEME-CREATION"
+        "LRPM.THEME.PRAISE",
+        "LRPM.THEME.CREATION"
       ],
       "sourceHymnNumber": "34",
       "title": "Thou Art, O Lord, the Boundless Source",
@@ -745,8 +745,8 @@
       "number": "035",
       "lrpmTag": "LRPM.HYMN.EN.035",
       "lrpmTags": [
-        "LRPM-THEME-OMNISCIENCE",
-        "LRPM-THEME-FAITH"
+        "LRPM.THEME.OMNISCIENCE",
+        "LRPM.THEME.FAITH"
       ],
       "sourceHymnNumber": "35",
       "title": "Lord, All I Am Is Known to Thee",
@@ -768,8 +768,8 @@
       "number": "036",
       "lrpmTag": "LRPM.HYMN.EN.036",
       "lrpmTags": [
-        "LRPM-THEME-ADORATION",
-        "LRPM-THEME-PRAISE"
+        "LRPM.THEME.ADORATION",
+        "LRPM.THEME.PRAISE"
       ],
       "sourceHymnNumber": "36",
       "title": "O God, We Praise Thee and Confess",
@@ -790,8 +790,8 @@
       "number": "037",
       "lrpmTag": "LRPM.HYMN.EN.037",
       "lrpmTags": [
-        "LRPM-THEME-PRAISE",
-        "LRPM-THEME-THANKSGIVING"
+        "LRPM.THEME.PRAISE",
+        "LRPM.THEME.THANKSGIVING"
       ],
       "sourceHymnNumber": "37",
       "title": "Songs of Immortal Praise",
@@ -813,8 +813,8 @@
       "number": "038",
       "lrpmTag": "LRPM.HYMN.EN.038",
       "lrpmTags": [
-        "LRPM-THEME-PRAISE",
-        "LRPM-THEME-ADORATION"
+        "LRPM.THEME.PRAISE",
+        "LRPM.THEME.ADORATION"
       ],
       "sourceHymnNumber": "38",
       "title": "O God, My Heart Is Fully Bent",
@@ -836,8 +836,8 @@
       "number": "039",
       "lrpmTag": "LRPM.HYMN.EN.039",
       "lrpmTags": [
-        "LRPM-THEME-ADORATION",
-        "LRPM-THEME-ETERNITY"
+        "LRPM.THEME.ADORATION",
+        "LRPM.THEME.ETERNITY"
       ],
       "sourceHymnNumber": "39",
       "title": "Great God, How Infinite Art Thou",
@@ -858,8 +858,8 @@
       "number": "040",
       "lrpmTag": "LRPM.HYMN.EN.040",
       "lrpmTags": [
-        "LRPM-THEME-OMNISCIENCE",
-        "LRPM-THEME-FAITH"
+        "LRPM.THEME.OMNISCIENCE",
+        "LRPM.THEME.FAITH"
       ],
       "sourceHymnNumber": "40",
       "title": "Great God, Thy Penetrating Eye",
@@ -881,8 +881,8 @@
       "number": "041",
       "lrpmTag": "LRPM.HYMN.EN.041",
       "lrpmTags": [
-        "LRPM-THEME-PRAISE",
-        "LRPM-THEME-KINGSHIP"
+        "LRPM.THEME.PRAISE",
+        "LRPM.THEME.KINGSHIP"
       ],
       "sourceHymnNumber": "41",
       "title": "The Lord Is Great",
@@ -903,8 +903,8 @@
       "number": "042",
       "lrpmTag": "LRPM.HYMN.EN.042",
       "lrpmTags": [
-        "LRPM-THEME-LOVE",
-        "LRPM-THEME-PRAISE"
+        "LRPM.THEME.LOVE",
+        "LRPM.THEME.PRAISE"
       ],
       "sourceHymnNumber": "42",
       "title": "My God, Thy Boundless Love I Praise",
@@ -925,8 +925,8 @@
       "number": "043",
       "lrpmTag": "LRPM.HYMN.EN.043",
       "lrpmTags": [
-        "LRPM-THEME-CREATION",
-        "LRPM-THEME-PRAISE"
+        "LRPM.THEME.CREATION",
+        "LRPM.THEME.PRAISE"
       ],
       "sourceHymnNumber": "43",
       "title": "The Spacious Firmament on High",
@@ -948,8 +948,8 @@
       "number": "044",
       "lrpmTag": "LRPM.HYMN.EN.044",
       "lrpmTags": [
-        "LRPM-THEME-KINGSHIP",
-        "LRPM-THEME-ADORATION"
+        "LRPM.THEME.KINGSHIP",
+        "LRPM.THEME.ADORATION"
       ],
       "sourceHymnNumber": "44",
       "title": "Jehovah Reigns, He Dwells in Light",
@@ -990,7 +990,7 @@
       "rightsStatus": "CC-BY 3.0; author credit, licence version and licence link required.",
       "history": "Credited to Vincent Uher, Kenneth L. Knott. WorshipCommonsContent source record SR48m9ODErn.",
       "lrpmTags": [
-        "LRPM-THEME-CHRISTMAS"
+        "LRPM.THEME.CHRISTMAS"
       ],
       "tags": [
         "LRPM-THEME-CHRISTMAS"
@@ -1020,7 +1020,7 @@
       "rightsStatus": "CC-BY 3.0; author credit, licence version and licence link required.",
       "history": "Credited to Kathy Pluth. WorshipCommonsContent source record fth-aSO1X0R.",
       "lrpmTags": [
-        "LRPM-THEME-WORSHIP"
+        "LRPM.THEME.WORSHIP"
       ],
       "tags": [
         "LRPM-THEME-WORSHIP"
@@ -1050,7 +1050,7 @@
       "rightsStatus": "CC-BY 3.0; author credit, licence version and licence link required.",
       "history": "Credited to Gavin M. Pilato. WorshipCommonsContent source record Bxj8aFRItg9.",
       "lrpmTags": [
-        "LRPM-THEME-WORSHIP"
+        "LRPM.THEME.WORSHIP"
       ],
       "tags": [
         "LRPM-THEME-WORSHIP"
@@ -1080,7 +1080,7 @@
       "rightsStatus": "CC-BY 3.0; author credit, licence version and licence link required.",
       "history": "Credited to Vincent Uher, Noel Jones. WorshipCommonsContent source record l0wojUDSJiM.",
       "lrpmTags": [
-        "LRPM-THEME-WORSHIP"
+        "LRPM.THEME.WORSHIP"
       ],
       "tags": [
         "LRPM-THEME-WORSHIP"
@@ -1110,7 +1110,7 @@
       "rightsStatus": "CC-BY 3.0; author credit, licence version and licence link required.",
       "history": "Credited to C. Michael Pilato. WorshipCommonsContent source record UWOoNIQLmvh.",
       "lrpmTags": [
-        "LRPM-THEME-WORSHIP"
+        "LRPM.THEME.WORSHIP"
       ],
       "tags": [
         "LRPM-THEME-WORSHIP"
@@ -1140,7 +1140,7 @@
       "rightsStatus": "CC-BY 3.0; author credit, licence version and licence link required.",
       "history": "Credited to C. Michael Pilato, Charles Wesley. WorshipCommonsContent source record peqrgkxsXBi.",
       "lrpmTags": [
-        "LRPM-THEME-WORSHIP"
+        "LRPM.THEME.WORSHIP"
       ],
       "tags": [
         "LRPM-THEME-WORSHIP"
@@ -1170,7 +1170,7 @@
       "rightsStatus": "CC-BY-SA 2.0; author credit, licence version and licence link required; adaptations must be shared alike.",
       "history": "Credited to R. Keen · arr. Peter Chubb. WorshipCommonsContent source record hhShOgKk_qX.",
       "lrpmTags": [
-        "LRPM-THEME-ASSURANCE"
+        "LRPM.THEME.ASSURANCE"
       ],
       "tags": [
         "LRPM-THEME-ASSURANCE"
@@ -1200,7 +1200,7 @@
       "rightsStatus": "CC-BY 3.0; author credit, licence version and licence link required.",
       "history": "Credited to C. Michael Pilato. WorshipCommonsContent source record TjIz11q42mR.",
       "lrpmTags": [
-        "LRPM-THEME-WORSHIP"
+        "LRPM.THEME.WORSHIP"
       ],
       "tags": [
         "LRPM-THEME-WORSHIP"
@@ -1230,7 +1230,7 @@
       "rightsStatus": "CC-BY 3.0; author credit, licence version and licence link required.",
       "history": "Credited to Vincent Uher, Noel Jones. WorshipCommonsContent source record Re544cnoR-D.",
       "lrpmTags": [
-        "LRPM-THEME-EASTER"
+        "LRPM.THEME.EASTER"
       ],
       "tags": [
         "LRPM-THEME-EASTER"
@@ -1260,7 +1260,7 @@
       "rightsStatus": "CC-BY 3.0; author credit, licence version and licence link required.",
       "history": "Credited to C. Michael Pilato. WorshipCommonsContent source record RXrZMgUvJko.",
       "lrpmTags": [
-        "LRPM-THEME-WORSHIP"
+        "LRPM.THEME.WORSHIP"
       ],
       "tags": [
         "LRPM-THEME-WORSHIP"
@@ -1290,7 +1290,7 @@
       "rightsStatus": "CC-BY 3.0; author credit, licence version and licence link required.",
       "history": "Credited to Kathleen Pluth, Colin Brumby. WorshipCommonsContent source record 27jDbxvY3Lh.",
       "lrpmTags": [
-        "LRPM-THEME-RETURN"
+        "LRPM.THEME.RETURN"
       ],
       "tags": [
         "LRPM-THEME-RETURN"
@@ -1320,8 +1320,8 @@
       "rightsStatus": "CC-BY 4.0; author credit, licence version and licence link required.",
       "history": "Credited to Keith T Hopkins. WorshipCommonsContent source record A-wDXmIW9VI.",
       "lrpmTags": [
-        "LRPM-THEME-ADORATION",
-        "LRPM-THEME-PRAYER"
+        "LRPM.THEME.ADORATION",
+        "LRPM.THEME.PRAYER"
       ],
       "tags": [
         "LRPM-THEME-ADORATION",
@@ -1352,7 +1352,7 @@
       "rightsStatus": "CC-BY 3.0; author credit, licence version and licence link required.",
       "history": "Credited to C. Michael Pilato. WorshipCommonsContent source record OGxl0upv2Nj.",
       "lrpmTags": [
-        "LRPM-THEME-WORSHIP"
+        "LRPM.THEME.WORSHIP"
       ],
       "tags": [
         "LRPM-THEME-WORSHIP"
@@ -1382,7 +1382,7 @@
       "rightsStatus": "CC-BY 3.0; author credit, licence version and licence link required.",
       "history": "Credited to The Psalmist, C. Michael Pilato. WorshipCommonsContent source record h_cry3KpGSG.",
       "lrpmTags": [
-        "LRPM-THEME-WORSHIP"
+        "LRPM.THEME.WORSHIP"
       ],
       "tags": [
         "LRPM-THEME-WORSHIP"
@@ -1412,7 +1412,7 @@
       "rightsStatus": "CC-BY 3.0; author credit, licence version and licence link required.",
       "history": "Credited to C. Michael Pilato. WorshipCommonsContent source record gp1J-ef7x4f.",
       "lrpmTags": [
-        "LRPM-THEME-PROVIDENCE"
+        "LRPM.THEME.PROVIDENCE"
       ],
       "tags": [
         "LRPM-THEME-PROVIDENCE"
@@ -1442,7 +1442,7 @@
       "rightsStatus": "CC-BY 3.0; author credit, licence version and licence link required.",
       "history": "Credited to Kathleen Pluth, Colin Brumby. WorshipCommonsContent source record jlCJkS_FCdx.",
       "lrpmTags": [
-        "LRPM-THEME-WORSHIP"
+        "LRPM.THEME.WORSHIP"
       ],
       "tags": [
         "LRPM-THEME-WORSHIP"
@@ -1472,7 +1472,7 @@
       "rightsStatus": "CC-BY 3.0; author credit, licence version and licence link required.",
       "history": "Credited to C. Michael Pilato. WorshipCommonsContent source record 6eAgjJVaMIG.",
       "lrpmTags": [
-        "LRPM-THEME-PRAISE"
+        "LRPM.THEME.PRAISE"
       ],
       "tags": [
         "LRPM-THEME-PRAISE"
@@ -1502,7 +1502,7 @@
       "rightsStatus": "CC-BY 3.0; author credit, licence version and licence link required.",
       "history": "Credited to C. Michael Pilato. WorshipCommonsContent source record oxibKwTujc5.",
       "lrpmTags": [
-        "LRPM-THEME-PRAISE"
+        "LRPM.THEME.PRAISE"
       ],
       "tags": [
         "LRPM-THEME-PRAISE"
@@ -1532,7 +1532,7 @@
       "rightsStatus": "CC-BY 3.0; author credit, licence version and licence link required.",
       "history": "Credited to Kathleen Pluth, Colin Brumby. WorshipCommonsContent source record 6SURqbv68vp.",
       "lrpmTags": [
-        "LRPM-THEME-COMMUNION"
+        "LRPM.THEME.COMMUNION"
       ],
       "tags": [
         "LRPM-THEME-COMMUNION"
@@ -1562,7 +1562,7 @@
       "rightsStatus": "CC-BY 3.0; author credit, licence version and licence link required.",
       "history": "Credited to C. Michael Pilato. WorshipCommonsContent source record sJOJ3UAPVzy.",
       "lrpmTags": [
-        "LRPM-THEME-PRAISE"
+        "LRPM.THEME.PRAISE"
       ],
       "tags": [
         "LRPM-THEME-PRAISE"
@@ -1592,7 +1592,7 @@
       "rightsStatus": "CC-BY 3.0; author credit, licence version and licence link required.",
       "history": "Credited to C. Michael Pilato. WorshipCommonsContent source record 9-Q9_Zy0du8.",
       "lrpmTags": [
-        "LRPM-THEME-WORSHIP"
+        "LRPM.THEME.WORSHIP"
       ],
       "tags": [
         "LRPM-THEME-WORSHIP"
@@ -1622,7 +1622,7 @@
       "rightsStatus": "CC-BY 3.0; author credit, licence version and licence link required.",
       "history": "Credited to C. Michael Pilato. WorshipCommonsContent source record xNf9YOlU_7_.",
       "lrpmTags": [
-        "LRPM-THEME-PRAYER"
+        "LRPM.THEME.PRAYER"
       ],
       "tags": [
         "LRPM-THEME-PRAYER"
@@ -1652,7 +1652,7 @@
       "rightsStatus": "CC-BY 3.0; author credit, licence version and licence link required.",
       "history": "Credited to C. Michael Pilato. WorshipCommonsContent source record pesuWzYxzCE.",
       "lrpmTags": [
-        "LRPM-THEME-EASTER"
+        "LRPM.THEME.EASTER"
       ],
       "tags": [
         "LRPM-THEME-EASTER"
@@ -1682,7 +1682,7 @@
       "rightsStatus": "CC-BY 3.0; author credit, licence version and licence link required.",
       "history": "Credited to C. Michael Pilato. WorshipCommonsContent source record ubw7ld3ZUym.",
       "lrpmTags": [
-        "LRPM-THEME-WORSHIP"
+        "LRPM.THEME.WORSHIP"
       ],
       "tags": [
         "LRPM-THEME-WORSHIP"
@@ -1712,7 +1712,7 @@
       "rightsStatus": "CC-BY 3.0; author credit, licence version and licence link required.",
       "history": "Credited to Isaac Watts, Craig Klampe. WorshipCommonsContent source record BnGn-e2JcoO.",
       "lrpmTags": [
-        "LRPM-THEME-PRAISE"
+        "LRPM.THEME.PRAISE"
       ],
       "tags": [
         "LRPM-THEME-PRAISE"
@@ -1742,7 +1742,7 @@
       "rightsStatus": "CC-BY 3.0; author credit, licence version and licence link required.",
       "history": "Credited to Kathleen Pluth, Colin Brumby. WorshipCommonsContent source record _v1qt8gOMV5.",
       "lrpmTags": [
-        "LRPM-THEME-COMMUNION"
+        "LRPM.THEME.COMMUNION"
       ],
       "tags": [
         "LRPM-THEME-COMMUNION"
@@ -1772,7 +1772,7 @@
       "rightsStatus": "CC-BY 3.0; author credit, licence version and licence link required.",
       "history": "Credited to C. Michael Pilato. WorshipCommonsContent source record CSYCRmB9ZiU.",
       "lrpmTags": [
-        "LRPM-THEME-CHRISTMAS"
+        "LRPM.THEME.CHRISTMAS"
       ],
       "tags": [
         "LRPM-THEME-CHRISTMAS"
@@ -1802,7 +1802,7 @@
       "rightsStatus": "CC-BY 3.0; author credit, licence version and licence link required.",
       "history": "Credited to C. Michael Pilato. WorshipCommonsContent source record 1lYugcMlpfg.",
       "lrpmTags": [
-        "LRPM-THEME-WORSHIP"
+        "LRPM.THEME.WORSHIP"
       ],
       "tags": [
         "LRPM-THEME-WORSHIP"
@@ -1832,11 +1832,1245 @@
       "rightsStatus": "CC-BY 3.0; author credit, licence version and licence link required.",
       "history": "Credited to C. Michael Pilato. WorshipCommonsContent source record ggCY04vGtip.",
       "lrpmTags": [
-        "LRPM-THEME-WORSHIP"
+        "LRPM.THEME.WORSHIP"
       ],
       "tags": [
         "LRPM-THEME-WORSHIP"
       ]
+    },
+    {
+      "id": "en-0074",
+      "title": "Adonai",
+      "firstLine": "Father look down upon Your  servants",
+      "category": "Adoration",
+      "author": "Amy Denson",
+      "year": "2008",
+      "lyrics": "Father look down upon Your  servants\nMay we find favor in Your  eyes\nHelp us to comprehend Your  holiness\nAnd Your  nature, Most High  God\n\nTake from us all of our  complacency\nConsume us with zeal for Your  house\nHelp us to love the things that  You love\nAnd to  hate what is against Your  heart\n\nMay Your  holiness  consume us\nYour  righteousness, may it  reign in us\nCome and bring Your fire  into our very hearts\nTake out every part of us that  isn’t  just like You  are\nFather, just like You  are\n\nAdo  nai              Reign in my  heart\nOh, Ado  nai      My  ruler and my  God\nAdo  nai         I  bow before Your  throne\nOh, Ado  nai    My  heart is all Your  own\n\nNo one can look upon Your  face and live\nSo  let us see Your face and  die\nYour  lovingkindness will  raise us up\nInto  everlasting  life\n\nMay Your  holiness  consume us\nYour  righteousness, may it  reign in us\nCome and bring Your fire  into our very hearts\nTake out every part of us that  isn’t  just like You  are\nFather, just like You  are\n\nAdo  nai              Reign in my  heart\nOh, Ado  nai      My  ruler and my  God\nAdo  nai         I  bow before Your  throne\nOh, Ado  nai    My  heart is all Your  own\n\nAdonai, reign in my heart\nOh Adonai, my ruler and my God\nAdonai, I bow before Your throne\nOh Adonai, my heart is all Your own",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to Amy Denson; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "074",
+      "lrpmTag": "LRPM.HYMN.EN.074",
+      "lrpmTags": [
+        "LRPM.THEME.ADORATION",
+        "LRPM.THEME.FAITH",
+        "LRPM.THEME.HOLY.SPIRIT",
+        "LRPM.THEME.PRAYER",
+        "LRPM.THEME.SALVATION",
+        "LRPM.THEME.GRACE",
+        "LRPM.THEME.CROSS"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "bQThg8R1Grk",
+      "sourceWriter": "Amy Denson",
+      "sourceYear": 2008,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0075",
+      "title": "All Is Well",
+      "firstLine": "Ron Friesen",
+      "category": "Hope",
+      "author": "Ron Friesen",
+      "year": "2025",
+      "lyrics": "Ron Friesen\nKey - D / Tempo - 86  / Time – 4/4\n\n//:  D/F#      G2       /  Bm          A         ://\n\nVerse 1\nYou are here, I am not alone. I’ll reach out to you, for all is well\nD                                   Em7  \t\t                    Bm                       A                     G2\t          /\t               /\nYou are good, I can be at ease. I will trust in you, all is well\n\nChorus\nAll is well, all is well\nI am yours and you are mine, all is  well\nAll is well, all is well \t\t\t\t                                              (Last X, repeat chorus from here)\nEm7                                    Em7/A          D/F#     G2      // Bm          A\nI am yours and you are mine, all is well\n\nVerse 2\nYou are love, I have been embraced. I’ll lean into you, for all is well\nYou are wise, I can trust your ways. I will follow you, all is well\n\nVerse 3\nYou are strong, I’m completely safe. I’ll be bold in you, for all is well\nYou are just, I don’t need to rage. I’ll forgive like you, all is well\n\nEnding\nEm7                                     Em7/A           D/F#     G2     /  Bm         A\nI am yours and you are mine, all is well\nI am yours___ and you are mine___, all___ is___ well\n\n© 2025 by Ronald J. Friesen",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to Ron Friesen; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "075",
+      "lrpmTag": "LRPM.HYMN.EN.075",
+      "lrpmTags": [
+        "LRPM.THEME.HOPE",
+        "LRPM.THEME.PEACE",
+        "LRPM.THEME.TRUST"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "tp4JWIsCJZB",
+      "sourceWriter": "Ron Friesen",
+      "sourceYear": 2025,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0076",
+      "title": "Be Careful",
+      "firstLine": "(The recording is in the key of Eb, but I now sing it in E)",
+      "category": "Praise",
+      "author": "Doug Gregan",
+      "year": "2000",
+      "lyrics": "(The recording is in the key of Eb, but I now sing it in E)\n\nBe careful what you let your eyes see.\nBe careful what you let your eyes see,\n‘Cause the Father up above is looking down in love.\nBe careful what you let your eyes see.\n\nBe careful what you let your mouth say.\nBe careful what you let your mouth say,\n‘Cause the Father up above is looking down in love.\nBe careful what you let your mouth say.\n\nWith my eyes,\nI will obey You.\nIn ev’rything, I will obey.\nWith my mouth\nI will obey You.\nIn ev’rything, I will obey.\n\nBe careful what you let your hands do.\nBe careful what you let your hands do,\n‘Cause the Father up above is looking down in love.\nBe careful what you let your hands do\n\nBe careful where you let your feet go.\nBe careful where you let your feet go.,\n‘Cause the Father up above is looking down in love.\nBe careful where you let your feet go.\n\nWith my hands,\nI will obey You.\nIn ev’rything, I will obey.\nWith my feet\nI will obey You.\nIn ev’rything, I will obey.\n\nJesus said if your eye cause you to sin,\nYou should take it out and throw it away.\nJesus said if your hand cause you to sin,\nYou should cut if off and throw it away.\nWell, I’d rather get to heaven without a hand or an eye,\nThan to never get to heaven at all!",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to Doug Gregan; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "076",
+      "lrpmTag": "LRPM.HYMN.EN.076",
+      "lrpmTags": [
+        "LRPM.THEME.PRAISE",
+        "LRPM.THEME.HOLY.SPIRIT",
+        "LRPM.THEME.CONFESSION",
+        "LRPM.THEME.PRAYER",
+        "LRPM.THEME.SALVATION",
+        "LRPM.THEME.SCRIPTURE"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "CscdEsbsYl2",
+      "sourceWriter": "Doug Gregan",
+      "sourceYear": 2000,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0077",
+      "title": "By Our Side",
+      "firstLine": "(Intro)",
+      "category": "Adoration",
+      "author": "Dustin Kleinschmidt",
+      "year": "2025",
+      "lyrics": "(Intro)\n\n(Verse 1)\nWe won't  go, if You're not  with  us,   Oh  God, how we  need You\nYou've been our  refuge, the one  we  trust,   Oh  God, how we  believe You\nWe're learning to rest in You,  In all that You say is true\n\n(Chorus)\nYour love is constant   Forever faithful  You provide\nYou're always with us   By our side,   By our side\n\n(Turnaround)\n\n(Verse 2)\nYour love will lead us day by day   Oh God, we long to see You\nThrough every season, in every way,   Oh God, we know we need You\nWe've seen the work of Your hand,  In Your grace our rock we stand\n\n(Chorus x2)\nYour love is constant   Forever faithful  You provide\nYou're always with us   By our side,   By our side\n\n(Bridge)\n\nWhen the music fades   Still by our side\nWhen we lose our way   Still by our side\nYou delight to be   By our side   By our side\nWhen we've lost our song   Still by our side\nWhen our strength is gone   Still by our side\nYou are always faithful   By our side   By our side\n\n(Chorus x2)\nYour love is constant   Forever faithful  You provide\nYou're always with us   By our side,   By our side",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to Dustin Kleinschmidt; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "077",
+      "lrpmTag": "LRPM.HYMN.EN.077",
+      "lrpmTags": [
+        "LRPM.THEME.ADORATION",
+        "LRPM.THEME.PRAISE",
+        "LRPM.THEME.SENDING"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "6YNGyBUZ6cX",
+      "sourceWriter": "Dustin Kleinschmidt",
+      "sourceYear": 2025,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0078",
+      "title": "Child of God",
+      "firstLine": "God He is greater than the trials we face",
+      "category": "Kids",
+      "author": "Melinda Fletcher",
+      "year": "2019",
+      "lyrics": "God He is greater than the trials we face\nFor we are redeemed by the power of His grace\nI will climb every mountain\nI will see Him part the sea\nI will walk on the water\nWith Christ in me\n\nI am a child of the most high God\nHighly favoured and deeply loved\nBlessed beyond all measure\nI am His treasure\nMade in His image\nAnd redeemed by His blood\n\nGod He is greater than the giants we face\nFor we are redeemed by the power of His grace\nI will saw like an eagle\nI will scale every wall\nAs I sing hallelujah\nI will see the giants fall\n\nI am a child of the most high God\nHighly favoured and deeply loved\nBlessed beyond all measure\nI am His treasure\nMade in His image\nAnd redeemed by His blood\n\nI am seated with Christ in heaven\nSin and Satan are underneath my feet\nI am born of God and filled by His Spirit\nJesus Christ is alive and well in me\n\nI am a child of the most high God\nHighly favoured and deeply loved\nBlessed beyond all measure\nI am His treasure\nMade in His image\nAnd redeemed by His blood\n\nGod He is worthy of all praises we bring\nFor He is Almighty The King above all kings\nI will tell of His goodness\nI will sing about His love\nI will shout from the rooftops there is power in His blood\n\nI am a child of the most high God\nHighly favoured and deeply loved\nBlessed beyond all measure\nI am His treasure\nMade in His image\nAnd redeemed by His blood\n\nI have hope and a future\nI have love and a purpose\nI am living for Jesus\nI am a child of God!",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to Melinda Fletcher; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "078",
+      "lrpmTag": "LRPM.HYMN.EN.078",
+      "lrpmTags": [
+        "LRPM.THEME.KIDS"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "nNp_Exeky_J",
+      "sourceWriter": "Melinda Fletcher",
+      "sourceYear": 2019,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0079",
+      "title": "Communion Song",
+      "firstLine": "Take eat this is my body given for you",
+      "category": "Communion",
+      "author": "Melinda Fletcher",
+      "year": "2017",
+      "lyrics": "Take eat this is my body given for you\nHe said, Take drink this is my blood I offered for you\nAnd as we eat remember Him\nHis body broken so we'd be made whole\nAnd as we drink we think on him\nHis blood poured out so that we'd be white as snow\nNo more sin no more guilt washed away\n\nHe took our curse so that we'd be blessed\nIt's all in Him our righteousness\nIt's all by grace And It's all for love\nHis life laid down in one great exchange\n\nHe is the lord of all\nHe is the son of God\nAnd He’s the only way to the Father's arms\nWith all our hearts we sing\nAll praises to our King\nJesus' life in place of ours in one great exchange",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to Melinda Fletcher; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "079",
+      "lrpmTag": "LRPM.HYMN.EN.079",
+      "lrpmTags": [
+        "LRPM.THEME.COMMUNION"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "xeN31PagP5Y",
+      "sourceWriter": "Melinda Fletcher",
+      "sourceYear": 2017,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0080",
+      "title": "Current",
+      "firstLine": "(Intro/Instrumental)",
+      "category": "Assurance",
+      "author": "EZTHER J",
+      "year": "2025",
+      "lyrics": "(Intro/Instrumental)\n\n(Verse 1)\nYour call,  your voice\nRippling through this body like a  current\nYour Word,  so close\nWhen waves take over like a  torrent\n\n(Pre-Chorus 1)\nSheltered under mighty wings\nFeathers, shaded covering\nRespite from the brooding, burning  swelter\nSheltered under mighty wings\nFeathers, grounded covering\nRespite from the brooding, burning  swelter\n\n(Chorus)\nYou are steady, always  here\nAlways current, always  near\nReady, I don’t have to  fear\nAlways current, always  here\nYou are steady, always  here\nAlways current, always  near\nReady, I don’t have to  fear\nAlways current, drawing  near\n\n(Instrumental)\n\n(Verse 2)\nYour soft  still voice\nSurging through my spirit when it’s  storming\n\n(Pre-Chorus 2)\nShallow waters, wading in\nFollow as we trust in Him\nOut into the deep, take a  breather\nShallow waters, wading in\nFollow as we trust in Him\nConquering the deep, take a  breather\n\n(Chorus)\nYou are steady, always  here\nAlways current, always  near\nReady, I don’t have to  fear\nAlways current, always  here\nYou are steady, always  here\nAlways current, always  near\nReady, I don’t have to  fear\nAlways current, drawing  near\n\n(Bridge)\nOh Jesus, Jesus,  Jesus\nOur almighty  Jesus\nSavior God, the  only Jesus\nOh Jesus, Jesus,  Jesus\nOur almighty  Jesus\nSavior God our  only Jesus\n\n(Instrumental Outro)",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to EZTHER J; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "080",
+      "lrpmTag": "LRPM.HYMN.EN.080",
+      "lrpmTags": [
+        "LRPM.THEME.ASSURANCE",
+        "LRPM.THEME.COMFORT",
+        "LRPM.THEME.HOPE",
+        "LRPM.THEME.RETURN",
+        "LRPM.THEME.TRUST",
+        "LRPM.THEME.SCRIPTURE",
+        "LRPM.THEME.SALVATION",
+        "LRPM.THEME.PRAISE",
+        "LRPM.THEME.PROVIDENCE",
+        "LRPM.THEME.FAITH",
+        "LRPM.THEME.PEACE"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "pEDCgbBehcH",
+      "sourceWriter": "EZTHER J",
+      "sourceYear": 2025,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0081",
+      "title": "Do a New Work",
+      "firstLine": "Father of lights  Ancient of  days, we  long to be  here in Your  presence",
+      "category": "Praise",
+      "author": "David Costello",
+      "year": "2007",
+      "lyrics": "Verse:\n\nFather of lights  Ancient of  days, we  long to be  here in Your  presence\nYour perfect  love,  casting out  fear,  keeping us  close to Your  heart\n\nChorus:\n\nWorthy are You  Lord, we  give You all our  praises\nWe welcome all the  changes, You’ve  made within our hearts\nOld  man is slowly  dying a  new man is  rising\nDo a new  work in our  hearts\n\nBridge:\nFather of  wisdom,  Father of  life\nFather of  mercy,  Father of Love,  Father of Light\nFather of  wisdom,  Father of  life\nFather of  mercy,  Father of Love,  Father of Light,  Father of Love\n\nChorus:\nWorthy are You  Lord we  give You all our  praises\nWe  welcome all the  changes You’ve  made within our  hearts\nOld  man is slowly  dying,  new man is  rising\n\nDo a new  work in our  hearts\nDo a new  work in our  hearts\nDo a new  work in our  hearts",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to David Costello; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "081",
+      "lrpmTag": "LRPM.HYMN.EN.081",
+      "lrpmTags": [
+        "LRPM.THEME.PRAISE"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "1_To58etmdS",
+      "sourceWriter": "David Costello",
+      "sourceYear": 2007,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0082",
+      "title": "Doxology",
+      "firstLine": "Praise God from whom all  bless-ings  flow",
+      "category": "Adoration",
+      "author": "Thomas Ken, Jonathan Allen Wright",
+      "year": "2020",
+      "lyrics": "Intro\n\nVerse 1\nPraise God from whom all  bless-ings  flow\nPraise Him all creatures here below\nPraise Him above ye heavenly  hosts\nPraise Father, Son and Holy Ghost\nInstrumental\n\nVerse 2\nPraise God who made the earth and sky\nPraise Him in the day and night\nPraise Him for our heavenly home\nOh praise Him for the gifts below\n\nInstrumental\n\nVerse 3\nArise oh sleeper oh arise\nChrist has bought you with a price\nPraise Him for He has come and died\nTo resurrect and bring new life\n\nVerse 1\n\nTag\nPraise Father, Son and Holy Ghost\nA-men",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to Thomas Ken, Jonathan Allen Wright; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "082",
+      "lrpmTag": "LRPM.HYMN.EN.082",
+      "lrpmTags": [
+        "LRPM.THEME.ADORATION",
+        "LRPM.THEME.COMMUNION",
+        "LRPM.THEME.PRAISE"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "RP9CdLBwpa1",
+      "sourceWriter": "Thomas Ken, Jonathan Allen Wright",
+      "sourceYear": 2020,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0083",
+      "title": "Epiphany",
+      "firstLine": "You share my grief, You know my hardship",
+      "category": "Hope",
+      "author": "Rich Lang",
+      "year": "2017",
+      "lyrics": "Verse 1,\nYou share my grief, You know my hardship\nYou came to liftmy load\nYou spoke of love, You offer friendship\nCompanions on the road\n\nChorus\nDidn't our hearts burn in us\nEpiphany while...\nYou spoke of your suffering\nSpoke of your Father\nAnd of the coming power\n\nVerse 2\nYou change my heart, You cleanse my lips\nYou came to right my  wrongs\nYour voice is sweet, Your words are flawless\nYou circle me with songs\n\nChorus\nDidn't our hearts burn in us\nEpiphany while...\nYou spoke of your suffering\nSpoke of your Father\nAnd of the coming power\n\nBridge\nAnd the walls have ears and you sing with me\nAnd the clouds drop tears as you grieve with me\nWanna I hear foot steps as you dance with me\nWindow panes have scenes when you dream with me\n\nYou make me clean\nYou make me clean\nYou make me clean\nYou make me clean\n\nDidn't our hearts burn in us Epiphany",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to Rich Lang; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "083",
+      "lrpmTag": "LRPM.HYMN.EN.083",
+      "lrpmTags": [
+        "LRPM.THEME.HOPE",
+        "LRPM.THEME.EPIPHANY",
+        "LRPM.THEME.EASTER",
+        "LRPM.THEME.SENDING"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "IPAp1b6b3Wl",
+      "sourceWriter": "Rich Lang",
+      "sourceYear": 2017,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0084",
+      "title": "Every Morning",
+      "firstLine": "Every morning, it’s just the same",
+      "category": "Hope",
+      "author": "Daniel Sullivan",
+      "year": "2015",
+      "lyrics": "Verse 1\nEvery morning, it’s just the same\nI bow my head in Jesus name\nAnd when I’m done thanking you\nI always ask for a favor or two\nAnd then I go about my day\n\nVerse 2\nAnd then I go wandering away\nNow by the time I go to bed\nI’ve gone back on what I said\nAll those things, about lovin’ you\nCould you tell by what I say and do\nOh wicked man that I am\nWho will save me from sin\n\nChorus\nJesus, you deliver me from all my shame\nI love you Lord, and I surrender to you\nI confess, and you are faithful to forgive my sins\nNow I rejoice, that your mercies are new\nEvery morning\n\nVerse 3\nNow my conscience, is clean and new\nMy desire is set on you\nAnd I will walk in the light you give\nAnd I will die, so that you may live\n\nChorus\nJesus, you deliver me from all my shame\nI love you Lord, and I surrender to you\nI confess, and you are faithful to forgive my sins\nNow I rejoice, that your mercies are new\nEvery morning\n\nVerse 4\nEvery morning, it's just the same\nI'm alive in Jesus name",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to Daniel Sullivan; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "084",
+      "lrpmTag": "LRPM.HYMN.EN.084",
+      "lrpmTags": [
+        "LRPM.THEME.HOPE",
+        "LRPM.THEME.CONFESSION",
+        "LRPM.THEME.TRUST",
+        "LRPM.THEME.SCRIPTURE",
+        "LRPM.THEME.FAITH",
+        "LRPM.THEME.SALVATION",
+        "LRPM.THEME.COMFORT",
+        "LRPM.THEME.ASSURANCE",
+        "LRPM.THEME.CROSS"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "G6Uqihw1Sl2",
+      "sourceWriter": "Daniel Sullivan",
+      "sourceYear": 2015,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0085",
+      "title": "God of Peace",
+      "firstLine": "God of  Peace,   breathe on me",
+      "category": "Adoration",
+      "author": "Wendell Paul Angeles Salumbides, Jessa Mury Bonita, Jairah Mercado & Joycey de Leon",
+      "year": "2024",
+      "lyrics": "Chorus 1:\nGod of  Peace,   breathe on me\nLord Your touch,  It comforts me\nOver - come,  All my fears\n‘Cause I  know, I know\nYou are here\n\nVerse 1:\nSeated upon the throne\nYou dwell in Majesty\nAll glory is Yours alone\nYou rule eternity\n\nVerse 2:\nShield and Defen    -    der\nMy Help in time of need\nThis world You have over  -  come\nYou  crushed the enemy\n\nPre-Chorus 1:\nAt the cross, You have made peace\nBled and died,  You’re mercy revealed\nYou’re my ...\n\nChorus 2:\nGod of  Peace,   breathe on me\nLord Your touch,  It comforts me\nOver - come,  All my fears\n‘Cause I  know, I know\nYou are here\n\nVerse 3:\nWhen troubles surround me\nYour strength I have found\nWhen my weakness consume me\nYour grace abound\n\nPre-Chorus 2:\nThrough the storm, Your power revealed\nWalked on water, my faith You release\nThat You're the ...\n\nChorus3:\nGod of  Peace,   breathe on me\nLord Your touch,  It comforts me\nOver - come,  All my fears\n‘Cause I  know, I know\nYou are  here\nYou are  here\n\nBridge:\nYou are my Savior,       You are my Friend\nYou will be with me,  Until the      end    (You are here)\nYou are my Father,        You hear my pray'r    (You are here)\nJehovah Shalom,\t\tYou will be  there …\n\nChorus 4:\nGod of Peace, breathe on me\nLord Your touch,  It comforts me\nOver - come,  All my fears\n‘Cause I  know, I know\nThat You're the\n\nChorus 5:\nGod of Peace, breathe on me\nLord Your touch,  It comforts me\nOver - come,  All my fears\n‘Cause I  know,     (You are my Savior)\nI know                           (You are my Friend)\n‘Cause I  know,     (You will be with me)\nI know                           (Until the end)\nOh I  know, I know\nYou are here.",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to Wendell Paul Angeles Salumbides, Jessa Mury Bonita, Jairah Mercado & Joycey de Leon; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "085",
+      "lrpmTag": "LRPM.HYMN.EN.085",
+      "lrpmTags": [
+        "LRPM.THEME.ADORATION",
+        "LRPM.THEME.CROSS",
+        "LRPM.THEME.FAITH",
+        "LRPM.THEME.GRACE",
+        "LRPM.THEME.HOPE",
+        "LRPM.THEME.TRUST",
+        "LRPM.THEME.COMFORT"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "9khjIM7UQZr",
+      "sourceWriter": "Wendell Paul Angeles Salumbides, Jessa Mury Bonita, Jairah Mercado & Joycey de Leon",
+      "sourceYear": 2024,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0086",
+      "title": "Good Morning, Holy Spirit",
+      "firstLine": "Well, good morning, Holy Spirit.",
+      "category": "Praise",
+      "author": "Doug Gregan",
+      "year": "1998",
+      "lyrics": "Well, good morning, Holy Spirit.\nLord, I thank You for another day.\nWon’t You guide me and keep my paths straight?\nI need You, Lord, to establish me and give me strength!\n(Repeat Verse as Led)\n\n(Pre-Chorus)\nAll throughout the day I want my mind to stay on You.\nLet Your Spirit lead me and I’ll fol-low.\nOh Lord, I only want to be walking in Your will,\nSo I will remember these words:\n\n(Chorus )\nI’m going to pray without ceasing;\nI will rejoice forever - more.\nI’ll in ev’rything give thanks, for this is the will of God.\nNo, I won’t quench the Spirit; I won’t de-spise prophe-cy.\nI’m gonna test all things, hold fast to what is good;\nI will ab-stain from ev’-ry ev-il.\nSo that the God of peace Him-self\nWill sancti-fy me com-pletely.\nSo my spirit, soul, and body be saved blameless\nTo the coming of our Lord!\nTo the coming of our Lord!\nTo the coming of our Lord!\n(To the Top)",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to Doug Gregan; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "086",
+      "lrpmTag": "LRPM.HYMN.EN.086",
+      "lrpmTags": [
+        "LRPM.THEME.PRAISE",
+        "LRPM.THEME.FAITH",
+        "LRPM.THEME.PRAYER",
+        "LRPM.THEME.SCRIPTURE",
+        "LRPM.THEME.TRUST",
+        "LRPM.THEME.HOLY.SPIRIT"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "p9ZuzQDsCLD",
+      "sourceWriter": "Doug Gregan",
+      "sourceYear": 1998,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0087",
+      "title": "Heavenly Places",
+      "firstLine": "(Verse 1)",
+      "category": "WORSHIP",
+      "author": "Michael Erhart",
+      "year": "2017",
+      "lyrics": "(Verse 1)\nYou traded nails for my destiny\nYour great sacrifice has set me free\nAnd in my weakness You carried me\nYou pulled me out of my bed of complacency\n\n(Chorus 1)\nYou set me in heavenly places\nSet me in heavenly places\nHere in Your kindness and in Your love\nYou set me in heavenly places\nSet me in heavenly places\nI'm finally home now and I see that God You are enough\n\n(Verse 2)\nNow I'm standing before the throne\nI behold You and see I'm not my own\nHere in Your glory and in Your grace\nI'm overcome by the love that's on Your face\n\n(Chorus 1)\nYou set me in heavenly places\nSet me in heavenly places\nHere in Your kindness and in Your love\nYou set me in heavenly places\nSet me in heavenly places\nI'm finally home now and I see that God You are enough\n\n(Bridge 1)\n\nYou raised me up\n4x\n\n(Chorus 2)\nYou set me in heavenly places\nSet me in heavenly places\nHere in Your kindness and in Your love\n\nYou set me in heavenly places\nSet me in heavenly places\nHere in Your kindness and in Your love\n\nYou set me in heavenly places\nSet me in heavenly places\nI'm finally home now and I see that God You are enough\n\n(Bridge 2)\n\nYou raised me up\n2x",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to Michael Erhart; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "087",
+      "lrpmTag": "LRPM.HYMN.EN.087",
+      "lrpmTags": [
+        "LRPM.THEME.WORSHIP"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "fQHOwzKwjr2",
+      "sourceWriter": "Michael Erhart",
+      "sourceYear": 2017,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0088",
+      "title": "Heavenly Places (Nowhere else)",
+      "firstLine": "I want to stay here, here in your presence",
+      "category": "Adoration",
+      "author": "Daniel Sullivan and Nathan Champlin",
+      "year": "2013",
+      "lyrics": "Verse 1\nI want to stay here, here in your presence\nIn heavenly places, to abide in the vine\n\nVerse 2\nI want to breathe in, your heavenly fragrance\nTo sit at your table, to drink the new wine\n\nChorus\nFor there is nowhere else I'd rather be\nThan in your anointing Lord, where I am made free\nOpen my eyes Jesus to the things I don't see\nOh my savoir I love you\n\nVerse 3\nI want to clearly hear, your righteous thunder\nTo be being filled, with your Holy fire\n\nVerse 4\nMake me to know and walk, in the way of your judgments\nFor to keep your commandments, is my soul's desire\n\nChorus\nFor there is nowhere else I'd rather be\nThan in your anointing Lord, where I am made free\nOpen my eyes Jesus to the things I don't see\nOh my savoir I love you\n\nChorus\nFor there is nowhere else I'd rather be\nThan in your anointing Lord, where I am made free\nOpen my eyes Jesus to the things I don't see\nOh my savoir I love you",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to Daniel Sullivan and Nathan Champlin; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "088",
+      "lrpmTag": "LRPM.HYMN.EN.088",
+      "lrpmTags": [
+        "LRPM.THEME.ADORATION",
+        "LRPM.THEME.COMMUNION",
+        "LRPM.THEME.HOLY.SPIRIT",
+        "LRPM.THEME.PRAISE",
+        "LRPM.THEME.PRAYER"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "mkHM1sfvcaC",
+      "sourceWriter": "Daniel Sullivan and Nathan Champlin",
+      "sourceYear": 2013,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0089",
+      "title": "Hiding Place (Hear my Prayer)",
+      "firstLine": "(Verse 1)",
+      "category": "Confession",
+      "author": "Josiah Poh",
+      "year": "2026",
+      "lyrics": "(Verse 1)\nAs I lay in silence and in pain,\nAll my strength was drained away.\nFor Your hand was heavy on my soul,\nThrough the day and night.\nThere is nothing hidden from Your eyes,\nFor You know my sin and shame\nHear my prayer, O Lord, O hear my cry,\nCome and pardon this weary soul.\n\n(Refrain)\nYou are my hiding place, O God,\nMy shelter from all trouble.\nMy lips shall sing of Your salvation,\nYou are my hiding place, O God.\n\n(Verse 2)\nAs I fix my gaze upon the cross,\nWhere the Son of God was slain.\nPierced for all my sins, yes all my sins\nSuch a price divine\nNow on bended knee I cry to You\nLord have mercy on my soul\nHear my prayer, O Lord, O hear my cry,\nStir my heart to delight in You.\n\n(Refrain)\n\n(Bridge)\nTeach me Your wisdom\nHelp me understand.\nGive me Your counsel,\nAll my days.\nFix Your eye on me,\nSurround me with Your grace—\nMy anchor, my hope, my delight!\n\nTeach me Your wisdom\nHelp me understand.\nGive me Your counsel,\nAll my days.\nFix Your eye on me,\nSurround me with Your love—\nMy anchor, my hope, my delight!\n\n(Refrain)\n\n(Outro)\nHear my prayer O Lord O hear my cry...\nHear my prayer O Lord O hear my cry…\nHear my prayer O Lord O hear my cry…",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to Josiah Poh; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "089",
+      "lrpmTag": "LRPM.HYMN.EN.089",
+      "lrpmTags": [
+        "LRPM.THEME.CONFESSION",
+        "LRPM.THEME.CROSS",
+        "LRPM.THEME.LENT",
+        "LRPM.THEME.PRAYER"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "vxKovMtX3-h",
+      "sourceWriter": "Josiah Poh",
+      "sourceYear": 2026,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0090",
+      "title": "I Am Amazed",
+      "firstLine": "Holy are you Lord, holy are you Lord",
+      "category": "Grace",
+      "author": "Matt Voss",
+      "year": "2002",
+      "lyrics": "VERSE 1\nHoly are you Lord, holy are you Lord\nYou are Holy\nWhen I can't see or feel You\nYou remain the same\nHoly are you Lord, holy are you Lord\nYou are Holy\nWhen I can't see or feel You\nYou remain the same\n\nCHORUS\nI am amazed by Your grace\nYour mercies are new everyday\nYou fill my life with the goodness of Your love\nCome and pour down through me\nUse me in ways I cannot see\n\nTAG 1\nOh\nYou are holy\nOh\nLord, You are holy\n\nVERSE 2\nAwesome are Your ways\nAwesome are Your ways\nYou are awesome\nMy words can't contain\nThe wonders of Your ways\nYou are awesome\n\nCHORUS\nI am amazed by Your grace\nYour mercies are new everyday\nYou fill my life with the goodness of Your love\nCome and pour down through me\nUse me in ways I cannot see\n\nTAG 2\nOh\nYou are awesome\nOh\nLord, You are awesome\n\nINSTRUMENTAL\n\nCHORUS\nI am amazed by Your grace\nYour mercies are new everyday\nYou fill my life with the goodness of Your love\nCome and pour down through me\nUse me in ways I cannot see\n\nTAG 2\nOh\nYou are awesome\nOh\nLord, You are awesome",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to Matt Voss; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "090",
+      "lrpmTag": "LRPM.HYMN.EN.090",
+      "lrpmTags": [
+        "LRPM.THEME.GRACE",
+        "LRPM.THEME.TRUST",
+        "LRPM.THEME.ADORATION",
+        "LRPM.THEME.FAITH"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "qLTcu_d0BF_",
+      "sourceWriter": "Matt Voss",
+      "sourceYear": 2002,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0091",
+      "title": "I'm Going To Praise You",
+      "firstLine": "I’m gonna praise You,",
+      "category": "Praise",
+      "author": "Doug Gregan",
+      "year": "1994",
+      "lyrics": "I’m gonna praise You,\nI’m gonna praise You,\nI’m gonna praise You with all of my heart.\nI’m gonna praise You,\nI’m gonna praise You,\nI’m gonna praise You with all of my heart.\nI’m gonna praise You,\nI’m gonna praise You,\nI’m gonna praise You with all of my heart.\nI’m gonna praise You,\nI’m gonna praise You,\nI’m gonna praise You with all of my heart.\n\nYou know the God of glory thunders,\nHe’s the Lord of many waters.\nThe voice of the Lord is powerful and full of majesty.\nThe Lord sits as King forever,\nTo His people He gives strength,\nAnd in His temple ev’ryone says glory!\n\nSo, I’m gonna praise You,\nI’m gonna praise You,\nI’m gonna praise You with all of my heart.\nI’m gonna praise You,\nI’m gonna praise You,\nI’m gonna praise You with all of my heart.\n\nYou know the God of glory thunders,\nHe’s the Lord of many waters.\nThe voice of the Lord is powerful and full of majesty.\nThe Lord sits as King forever,\nTo His people He gives strength,\nAnd in His temple ev’ryone says glory!\n\nSo, I’m gonna praise You,\nI’m gonna praise You,\nI’m gonna praise You with all of my heart.\nI’m gonna praise You,\nI’m gonna praise You,\nI’m gonna praise You with all of my...\nPraise You with all of my...\nPraise You with all of my heart.",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to Doug Gregan; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "091",
+      "lrpmTag": "LRPM.HYMN.EN.091",
+      "lrpmTags": [
+        "LRPM.THEME.PRAISE",
+        "LRPM.THEME.CROSS"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "uisFZtyY4Ai",
+      "sourceWriter": "Doug Gregan",
+      "sourceYear": 1994,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0092",
+      "title": "I'm Making Melodies",
+      "firstLine": "I'm  making  melodies simply unto  You  this day x3",
+      "category": "Praise",
+      "author": "Tori Revoir",
+      "year": "2026",
+      "lyrics": "Chorus\nI'm  making  melodies simply unto  You  this day x3\n\nVerse 1\nI sing of Hope because His love  has won\nI shout for   joy in what God  has done\nI bow in  awe  at  the crimson blood\nThe Words  of Life\nJesus Christ has  set me free  ee  ee\n\nChorus\nI'm making melodies simply unto You this day x3\n\nVerse 2\nHe redeems from all our sin\nHe radiates when life grows dim\nBelieve in Him--to be born again\nLet streams of living waters rise and flow\n\nChorus\nI make melodies simply unto You this day x3",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to Tori Revoir; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "092",
+      "lrpmTag": "LRPM.HYMN.EN.092",
+      "lrpmTags": [
+        "LRPM.THEME.PRAISE",
+        "LRPM.THEME.SALVATION"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "or1DJwIXbGH",
+      "sourceWriter": "Tori Revoir",
+      "sourceYear": 2026,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0093",
+      "title": "In the Silent Night",
+      "firstLine": "Ron Friesen (Based on an anonymous 15th-century poem)",
+      "category": "Christmas",
+      "author": "Ron Friesen",
+      "year": "2019",
+      "lyrics": "Ron Friesen (Based on an anonymous 15th-century poem)\nKey – D / Tempo – 70 / Time – 4/4\n\n/  D                /  Gmaj7  \t    /  D           \t/  Gmaj7       \t/\n\nVerse 1\nIn the silent night___ the Child of God is born\nReaching out in love___ to all who’re lost, for-lorn\n\nChorus\nSilent  night,                holy night\nChrist be born in me\nSilent  night,                holy night\n1.  G2                   A                       D             /  Gmaj7  \t      /  D              / Gmaj7  \t     /\nChrist be formed in me\n2, 3.  G2                  A                      D          (Repeat chorus, then to ending)\nChrist be formed in me\n\nVerse 2\nMay my soul, O Christ___ join that silent night\nChrist be born in me___ to heal and make things right\n\nEnding\nChrist be formed in me\nG2                             A                           D               /  Gmaj7  \t   /  D              / Gmaj7  \t    /  D\nChrist___ be born___ in me",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to Ron Friesen; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "093",
+      "lrpmTag": "LRPM.HYMN.EN.093",
+      "lrpmTags": [
+        "LRPM.THEME.CHRISTMAS"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "f9y27zaI9Ks",
+      "sourceWriter": "Ron Friesen",
+      "sourceYear": 2019,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0094",
+      "title": "In the Stillness",
+      "firstLine": "Ron Friesen (Psalm 46:10)",
+      "category": "Hope",
+      "author": "Ron Friesen",
+      "year": "2025",
+      "lyrics": "Ron Friesen (Psalm 46:10)\nKey – C / Tempo – 82 / Time – 4/4\n\nChorus\n//:  C\t\t                                   /  C2\t     C\nIn the stillness\nBb\t\t\t                    /  Bb2          Bb\nLord, I know\nF2\t\t F\t        /  F2           F\nI know\t\t\t         that you are\nC2             C           /  C2\t       C\t         ://\nGod\n\nVerse 1\nAm\t\t\t     \t                                /  Em/A\t        Am\nSo I slow my anxious living\nF\t\t\t                              /  C/F              F\nTo calm down so I can see\nDm7\t\t\t\t                               /  C/D\t           Dm\nMore of who you are\nBb\t\t         \t                            /  Bb2            Bb\nAnd the love you have for me\n\nVerse 2\nAm\t\t\t                            \t         /  Em/A\t        Am\nSo I slow my anxious living\nF\t\t\t                                   /  C/F            F\nTo calm down so I can see\nDm7\t\t\t\t                          /  C/D\t       Dm\nMore of who you are\nBb\t\t                                             /  Bb2\t           Bb\nAnd what you mean to me\n\nEnding\n\n//:  F2\t F         /  F2            F\nI know\t\t         that you are\nC2            C          /  C2          C         ://\nGod\nBb2          Bb       /   Bb2       Bb         /  C\n\n© 2025 by Ronald J. Friesen",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to Ron Friesen; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "094",
+      "lrpmTag": "LRPM.HYMN.EN.094",
+      "lrpmTags": [
+        "LRPM.THEME.HOPE",
+        "LRPM.THEME.TRUST",
+        "LRPM.THEME.FAITH",
+        "LRPM.THEME.PEACE"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "06RbeeJAnGc",
+      "sourceWriter": "Ron Friesen",
+      "sourceYear": 2025,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0095",
+      "title": "Jesus Prayer",
+      "firstLine": "Ron Friesen (Mark 10:47)",
+      "category": "Communion",
+      "author": "Ron Friesen",
+      "year": "2025",
+      "lyrics": "Ron Friesen (Mark 10:47)\nKey – Dm / Tempo – 120 / Time - 6/4\n\n//:  Dm    C/D    /  Dm    C/D    /  Dm    C/D    /  Dm\t        \t://\n\nVerse 1\nLord Jesus Christ, Son of God\nHave mercy on me, a sinner    (Repeat 2  lines)\n*             Gm7\t          A7\t                                       Dm\nHave mercy on me, have mercy on me\nHave mercy on me, a sinner    (Repeat 2 lines*, then back to intro)\n\nVerse 2\nLord Jesus Christ, Son of God\nI humbly re–ceive your mercy    (Repeat 2 lines)\n* Gm7\t             A7\t                                         Dm\nI  humbly re-ceive, I humbly re-ceive\nI humbly re-ceive your mercy    (Repeat 2 lines*, then back to intro)\n\nVerse 3\nLord Jesus Christ,  Son of God\nI’ll gratefully live for-given    (Repeat 2 lines)\n*   Gm7\t             A7\t                                   Dm\nI’ll gratefully live, I’ll gratefully live\nI’ll gratefully live for-given    (Repeat 2 lines*)\n\nEnding\nDm    C/D     /  Dm    C/D     /  Dm     C/D     /  Dm\t           /\nDm    C/D     /  Dm    C/D     /  Gm7           A7 (Hold)   /  Dm\nI’ll gratefully live,      for – given\n\n© Copyright 2025 by Ronald J. Friesen",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to Ron Friesen; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "095",
+      "lrpmTag": "LRPM.HYMN.EN.095",
+      "lrpmTags": [
+        "LRPM.THEME.COMMUNION",
+        "LRPM.THEME.CONFESSION",
+        "LRPM.THEME.TRUST"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "3zqI9wwPXfh",
+      "sourceWriter": "Ron Friesen",
+      "sourceYear": 2025,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0096",
+      "title": "Let It Be Me",
+      "firstLine": "Who’ll bring the happy news?",
+      "category": "Church",
+      "author": "Dave Simpfendorfer",
+      "year": "2019",
+      "lyrics": "Verse 1\nWho’ll bring the happy news?\nTheir warfare is now ended\nAnd their debt of sin is fully paid\nWho’ll bring the happy news?\n\nVerse 2\nWhose voice is calling out?\nPrepare the way, now, for the Lord!\nMake straight the highway for our God\nWhose voice is calling out?\n\nChorus\nLet it be me\nLet it be me, my Lord\nLet it be me\nLet it be me, my Lord\n\nVerse 3\nAnd who’ll prepare His way?\nTo raise up every valley and\nMake crooked straight and rough place smooth\nAnd who’ll prepare His way?\n\nChorus\nLet it be me\nLet it be me, my Lord\nLet it be me\nLet it be me, my Lord\nLet it be me\nLet it be me, my Lord\nLet it be me\nLet it be me, my Lord\n\nBridge\nMay the Glory of the Lord be revealed\nMay the Glory of the Lord be revealed\nMay the Glory of the Lord\nBe made known in all my life\nMay His will be ever done\nFor God has spoken\nMay the Glory of the Lord be revealed\nMay the Glory of the Lord be revealed\nMay the Glory of the Lord\nBe made known in all my life\nFor the Word of the Lord\nEndures forever\n\nVerse 4\nWho’ll shout it from on high?\nWho’ll lift their voice up clear and loud?\nAnd say, “Here comes our mighty God!”\nWho’ll shout it from on high?\n\nChorus\nLet it be me\nLet it be me, my Lord\nLet it be me\nLet it be me, my Lord\nLet it be me\nLet it be me, my Lord\nLet it be me\nLet it be me, my Lord\nLet it be me\nLet it be me, my Lord\nLet it be me\nLet it be me, my Lord\nLet it be me",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to Dave Simpfendorfer; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "096",
+      "lrpmTag": "LRPM.HYMN.EN.096",
+      "lrpmTags": [
+        "LRPM.THEME.CHURCH",
+        "LRPM.THEME.SENDING",
+        "LRPM.THEME.PRAYER"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "3hqqAp6ppwH",
+      "sourceWriter": "Dave Simpfendorfer",
+      "sourceYear": 2019,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0097",
+      "title": "Let Your Heart Revive",
+      "firstLine": "May  Your sal  vation oh  God set us    securely   on  high",
+      "category": "Adoration",
+      "author": "Amy Denson",
+      "year": "1995",
+      "lyrics": "May  Your sal  vation oh  God set us    securely   on  high\nFor  You have  heard the  needy, You have heard our  cry\n\nYou who seek the  Lord,  let your heart  revive    (Echo: Let your heart revive)\nAnd praise the   name of  Jesus with  song\n\nFor  God will  save   Zion and build the  cities  of   Judah\nAnd   those who   love Your  name will dwell in  it\n\nYou who seek the  Lord,  let your heart  revive    (Echo: Let your heart revive)\nAnd praise the   name of  Jesus with  song\n\nFor  God has said,  This is my resting  place  forever\nHere I will dwell, for  I have desired  it\n\nWe will  magnify Him with thanks  giving\nAnd  it will  please the   Lord more than sacri  fice\n\nYou who seek the  Lord,  let your heart  revive    (Echo: Let your heart revive)\nAnd praise the   name of  Jesus with  song\n\nYou who seek the  Lord,  let your heart  revive    (Echo: Let your heart revive)\nAnd praise the   name of  Jesus with  song\n(Ends on A Major)",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to Amy Denson; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "097",
+      "lrpmTag": "LRPM.HYMN.EN.097",
+      "lrpmTags": [
+        "LRPM.THEME.ADORATION",
+        "LRPM.THEME.COMFORT",
+        "LRPM.THEME.COMMUNION",
+        "LRPM.THEME.FAITH",
+        "LRPM.THEME.GRACE",
+        "LRPM.THEME.PEACE",
+        "LRPM.THEME.HOPE",
+        "LRPM.THEME.HOLY.SPIRIT",
+        "LRPM.THEME.PRAYER",
+        "LRPM.THEME.SCRIPTURE",
+        "LRPM.THEME.THANKSGIVING",
+        "LRPM.THEME.TRUST"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "oON17MbCOyV",
+      "sourceWriter": "Amy Denson",
+      "sourceYear": 1995,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0098",
+      "title": "Living Water",
+      "firstLine": "Ooh,      ooh",
+      "category": "Holy Spirit",
+      "author": "Heidi Robertson, Aaron Robertson",
+      "year": "2025",
+      "lyrics": "INTRO\nOoh,      ooh\nOoh,    ooh\n\nVERSE 1\nRestore my soul\nAnd take control\nLiving Water,  Living Water\nCome lift me up\nAnd fill my cup\nLiving Water,  Living Water\n\nVERSE 2\nYou drown my fears\nAnd wash my tears\nLiving Water,  Living Water  You give sweet rest\nThat floods my chest\nLiving Water,  Living Water\n\nCHORUS\nFlow through  me  as the  sea\nLive in   me  pure and   free\nOverflow my  soul\nTill my spirit is  full\nAnd my  heart is  whole in  You\nLiving  Water\n\nBRIDGE\nAll other  springs are dry\nI  long for You (long for You)\nOnly You  satisfy\nI  thirst for You (thirst for you)",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to Heidi Robertson, Aaron Robertson; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "098",
+      "lrpmTag": "LRPM.HYMN.EN.098",
+      "lrpmTags": [
+        "LRPM.THEME.HOLY.SPIRIT",
+        "LRPM.THEME.HOPE"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "zFPJfgHkmVu",
+      "sourceWriter": "Heidi Robertson, Aaron Robertson",
+      "sourceYear": 2025,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0099",
+      "title": "Lord on High",
+      "firstLine": "Whom have  I but  you oh Lord, to  carry  me through  every storm",
+      "category": "Praise",
+      "author": "David Costello",
+      "year": "2002",
+      "lyrics": "VERSE 1:\n\nWhom have  I but  you oh Lord, to  carry  me through  every storm\nTo  hold me  close and  not let go, to  rescue  me in my  hour of need\n\nI proclaim my  love\nI proclaim my  love for you\nI will  sing it  over and  over\n\nCHORUS: (2x)\n\nLord on  high You are  ever –  lasting,  ever –  lasting  Lord on  high\nLord on  high You are  ever –  lasting,  ever –  lasting  Lord on  high\n\nVERSE 2:\n\nYou will  lead me and  guide my path,  keeping  me on  level ground\nWatching  every  step I take,  until I’m  in the  Promised Land\n\nI proclaim my  love\nI proclaim my  love for you\nI will  sing it  over and  over\n\nCHORUS: (2x)\n\nLord on  high You are  ever –  lasting,  ever –  lasting  Lord on  high\nLord on  high You are  ever –  lasting,  ever –  lasting  Lord on  high\n\nBRIDGE:\n\nAll the earth declares Your  glory\nAll creation shouts Your  praise\nEvery  knee shall bow – every  tongue confess\n\nCHORUS: (2x)",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to David Costello; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "099",
+      "lrpmTag": "LRPM.HYMN.EN.099",
+      "lrpmTags": [
+        "LRPM.THEME.PRAISE"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "VaQpLp0rAsQ",
+      "sourceWriter": "David Costello",
+      "sourceYear": 2002,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0100",
+      "title": "My Father My Friend",
+      "firstLine": "(Verse 1)",
+      "category": "Adoration",
+      "author": "Dustin Kleinschmidt",
+      "year": "1995",
+      "lyrics": "(Verse 1)\nIn the still of the night,  I know you're holding me tight.\nSo I can rest in your arms.  For you protect me from harm\nYour love has carried me through.  When pain was all that I knew\nI do rejoice in your grace.  For we will see face to face.\n\n(Chorus)\nAnd I will sing this song of love\nTo my Savior on high   I could not praise you enough\nAnd I will lift my voice again\nYou’ve given yourself for me   You are my Father, my friend\n\n(Verse 2)\nIn the warmth of the day,  I see you leading my way;\nSo I will trust you to guide.  As I learn each day to abide.\nYou go before every step.  And in your presence I'm kept\nWherever you choose to lead  You are everything I need.\n\n(Chorus)\nAnd I will sing this song of love\nTo my Savior on high   I could not praise you enough\nAnd I will lift my voice again\nYou’ve given yourself for me   You are my Father, my friend\n\n(Bridge x2)\nWhen I’m weak, you are strong   You’ve been faithful all along\nI will trust, I will not fear  For you are close, for you are here",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to Dustin Kleinschmidt; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "100",
+      "lrpmTag": "LRPM.HYMN.EN.100",
+      "lrpmTags": [
+        "LRPM.THEME.ADORATION",
+        "LRPM.THEME.PEACE",
+        "LRPM.THEME.GRACE",
+        "LRPM.THEME.ASSURANCE",
+        "LRPM.THEME.PRAISE",
+        "LRPM.THEME.PRAYER"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "-fU10ve-8Xm",
+      "sourceWriter": "Dustin Kleinschmidt",
+      "sourceYear": 1995,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0101",
+      "title": "My Heart Sings",
+      "firstLine": "(Intro)",
+      "category": "Adoration",
+      "author": "Dustin Kleinschmidt",
+      "year": "2009",
+      "lyrics": "(Intro)\n\n(Verse 1)\nHow could I sit here in silence, Knowing the love that you've given me\nMy heart sings\nYour mercies made new every morning Your grace brings to me\noverflowing peace   My heart sings\n\n(PreChorus)\nYou've given everything I need,  The least I can do is to offer me\n\n(Chorus)\nTake my heart, show me the way\nTo follow you each day   Take my life and let it be\nTo you an offering\n\n(Verse 3)\nHow could I question your power   When your creation shouts to me\nMy heart sings\nThe heavens whisper of your wonder   Your voice is thundering in me\nMy heart sings\n\n(PreChorus)\nYou've given everything I need,  The least I can do is to offer me\n\n(Chorus)\nTake my heart, show me the way\nTo follow you each day   Take my life and let it be\nTo you an offering\n\n(Bridge)\nTake my life and let it be, Consecrated, Lord, to thee\nTake my moments and my days,   Let them flow in ceaseless praise\n\n(Chorus x2)\nTake my heart, show me the way\nTo follow you each day   Take my life and let it be\nTo you an offering",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to Dustin Kleinschmidt; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "101",
+      "lrpmTag": "LRPM.HYMN.EN.101",
+      "lrpmTags": [
+        "LRPM.THEME.ADORATION",
+        "LRPM.THEME.PRAISE",
+        "LRPM.THEME.CREATION",
+        "LRPM.THEME.PEACE"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "qaNnHnR5TsC",
+      "sourceWriter": "Dustin Kleinschmidt",
+      "sourceYear": 2009,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0102",
+      "title": "Oh Emmanuel",
+      "firstLine": "(2x)",
+      "category": "Adoration",
+      "author": "Michael Angelo Encarnacion",
+      "year": "2023",
+      "lyrics": "(2x)\n\nHe was conceived by the spirit\nA miraculous birth\nHe came down from heaven\nTo live amongst us\nHe knew His faith\nWhen He prayed on that hill\nAs His sweat turned to blood\nFacing death He was still\n\nOh Emmanuel\nOh Emmanuel\nThe Prince of peace\nThe King of kings\nThe Great I Am (2x)\nOh Emmanuel\n\nIn the beginning was the Word\nAnd the word was our God\nThe triumphant King\nWho reigns over all\nHe knew no sin\nYet He laid down His life\nAs He hung on the cross\nWe are healed by His stripes\n\nOh Emmanuel\nOh Emmanuel\nThe Prince of peace\nThe King of kings\nThe Great I Am (2x)\nOh Emmanuel\n\nJesus sits on His throne\nEvery eye will behold\nWhen He comes amongst the clouds\nEvery tongue will confess\nEvery knee will bow down\nTo the glory of His name\nTo the glory of His name\n\nOh Emmanuel\nOh Emmanuel\nThe Prince of peace\nThe King of kings\nThe Great I Am (2x)\nOh Emmanuel\n\nOh Emmanuel\n\nOh Emmanuel",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to Michael Angelo Encarnacion; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "102",
+      "lrpmTag": "LRPM.HYMN.EN.102",
+      "lrpmTags": [
+        "LRPM.THEME.ADORATION",
+        "LRPM.THEME.CHRISTMAS",
+        "LRPM.THEME.CROSS",
+        "LRPM.THEME.FAITH",
+        "LRPM.THEME.HOPE",
+        "LRPM.THEME.PRAISE"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "-1-iu4W6hZK",
+      "sourceWriter": "Michael Angelo Encarnacion",
+      "sourceYear": 2023,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0103",
+      "title": "Open My Eyes",
+      "firstLine": "Open my eyes, help me see  open my eyes, help me see",
+      "category": "WORSHIP",
+      "author": "Matt Burmeister, Braylen Burmeister",
+      "year": "2026",
+      "lyrics": "Verse 1\nOpen my eyes, help me see  open my eyes, help me see\nAll of the things, the beautiful things you have planned for me\n\nOpen up my heart, show me love.  Open up my heart, show me love\n\nPure  innocence, calm gentleness like the beautiful dove\n\nGonna need you beside me, I wanna feel your love surround\nGonna need you to guide me, I wanna hold your hand through the up and downs\nGonna need you beside me, I wanna feel your love surround\nGonna need you to guide me, I wanna hold your hand through the up and downs\n\nOpen up my eyes, help me see  open up my eyes, help me see\nAll of the things, the beautiful things you have planned for me\n\nGonna need you beside me, I wanna feel your love surround\nGonna need you to guide me, I wanna hold your hand through the up and downs\nGonna need you beside me, I wanna feel your love surround\nGonna need you to guide me, I wanna hold your hand through the up and downs",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to Matt Burmeister, Braylen Burmeister; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "103",
+      "lrpmTag": "LRPM.HYMN.EN.103",
+      "lrpmTags": [
+        "LRPM.THEME.WORSHIP"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "H_MVlWPQqXc",
+      "sourceWriter": "Matt Burmeister, Braylen Burmeister",
+      "sourceYear": 2026,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0104",
+      "title": "Reign in Our Hearts",
+      "firstLine": "Oh  Lord our Lord how  majestic is Your  name in all the  earth",
+      "category": "Adoration",
+      "author": "Amy Denson",
+      "year": "2008",
+      "lyrics": "Oh  Lord our Lord how  majestic is Your  name in all the  earth\nOh  Lord our Lord how  majestic is Your  name in all the  earth\n\nYour  kingdom come, Your  will be done, in  us as it is in\nhea  ven\n\nThere’s  just one  reason we draw  breath\nTo be Your  kingdom in the  earth\nAnd  we will  give our very  lives\nTo see it  come\nYou  brought us  together in this  place\nThere is no  sacrifice too  great\nAnd  we will  give our very  lives\nTo see You  come\nReign  in our  hearts,  reign in our  hearts\nReign in our  hearts,  reign in our  hearts\n\nOh  Lord our Lord how  majestic is Your  name in all the  earth\nOh  Lord our Lord how  majestic is Your  name in all the  earth\n\nYour  kingdom come, Your  will be done, in  us as it is in\nhea  ven\n\nThere’s  just one  reason we draw  breath\nTo be Your  kingdom in the  earth\nAnd  we will  give our very  lives\nTo see it  come\nYou  brought us  together in this  place\nThere is no  sacrifice too  great\nAnd  we will  give our very  lives\nTo see You  come\nReign  in our  hearts,  reign in our  hearts\nReign in our  hearts,  reign in our  hearts\n\nYour  kingdom come, Your  will be done, in  us as it is in  heaven\nYour  kingdom come, Your  will be done, in  us as it is in  heaven\nYour  kingdom come, Your  will be done, in  us as it is in  heaven\nYour  kingdom come, Your  will be done, in  us as it is in  heaven\n\nReign in our  hearts,  reign in our  hearts\nReign in our  hearts,  reign in our  hearts",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to Amy Denson; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "104",
+      "lrpmTag": "LRPM.HYMN.EN.104",
+      "lrpmTags": [
+        "LRPM.THEME.ADORATION",
+        "LRPM.THEME.CHURCH",
+        "LRPM.THEME.COMMUNION",
+        "LRPM.THEME.FAITH",
+        "LRPM.THEME.GATHERING",
+        "LRPM.THEME.HOLY.SPIRIT",
+        "LRPM.THEME.MISSION",
+        "LRPM.THEME.PRAISE",
+        "LRPM.THEME.PRAYER",
+        "LRPM.THEME.SCRIPTURE",
+        "LRPM.THEME.SENDING"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "eRCVzXiOY_U",
+      "sourceWriter": "Amy Denson",
+      "sourceYear": 2008,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0105",
+      "title": "Right in the Nick of Time",
+      "firstLine": "I want to thank you lord",
+      "category": "Praise",
+      "author": "Thomas Russell DeWolfe",
+      "year": "2024",
+      "lyrics": "I want to thank you lord\nFor staying with me\nWhen I had my doubts\nAnd I wanted to be free\nThe ways of the world\nPulled you away\nBut you stayed strong\nAnd never gave up on me\nI was searching for so many years\nThe pain and the hunger\nAnd all the tears\n\nYou were right in front of me\nHow could I be so blind\nWhat was i thinking\nThen Jesus was revealed to me\nright in the nick of time\n\nWondering the earth\nTrying to find my way\nYou were there beside me\nAs I would pray\nTo the false gods of man\nand all their evil ways\nYeah the devil had me but I knew I couldn't stay\n\nYou were right in front of me\nHow could I be so blind\nWhat was i thinking\nThen Jesus was revealed to me\nright in the nick of time\n\nSearching my soul on that cold morning\nReady to give up\nReady to give in\nThat old man with a Bible in his hand\nCame to me and made my life begin\nShowed me something that I already knew\nTook my hand and prayed with me\nHelped me start my life anew\n\nYou were right in front of me\nHow could I be so blind\nWhat was i thinking\nThen Jesus was revealed to me\nright in the nick of time",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to Thomas Russell DeWolfe; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "105",
+      "lrpmTag": "LRPM.HYMN.EN.105",
+      "lrpmTags": [
+        "LRPM.THEME.PRAISE"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "VWKJYKqHCKZ",
+      "sourceWriter": "Thomas Russell DeWolfe",
+      "sourceYear": 2024,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0106",
+      "title": "Saved",
+      "firstLine": "Saved from  death, saved from  Hell, saved from  sin",
+      "category": "Salvation",
+      "author": "David J. Ferguson",
+      "year": "2005",
+      "lyrics": "Verse 1\nSaved from  death, saved from  Hell, saved from  sin\nOne day  saved from the  troubles I’m  in\nSaved to  serve, saved to  love, saved to  give\nSaved to  follow the  Christ, saved to  live\n\n(Link to chorus)\nHallelujah,  hallelujah,  hallelujah  (x2)\n\nChorus\nI am  saved, yes I’m  saved, I am  saved\nI am  saved, yes I’m  saved, I am  saved\n\nVerse 2\nSaved from enemies dragging me down\nHe saved me for honour and a crown\nSaved to know deepest peace, saved to see\nSaved to be everything I should be\n\nVerse 3\nSaved to know satisfaction and joy\nThat no-one can steal or destroy\nThough each day may bring tears till I die\nOne day He’ll wipe every tear from my eye",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to David J. Ferguson; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "106",
+      "lrpmTag": "LRPM.HYMN.EN.106",
+      "lrpmTags": [
+        "LRPM.THEME.SALVATION",
+        "LRPM.THEME.FAITH",
+        "LRPM.THEME.GRACE"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "UdgokiGOzH7",
+      "sourceWriter": "David J. Ferguson",
+      "sourceYear": 2005,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0107",
+      "title": "Seated In The Heavens",
+      "firstLine": "I stand amazed at the love of Christ",
+      "category": "Hope",
+      "author": "Oswald Quek",
+      "year": "2025",
+      "lyrics": "VERSE\nI stand amazed at the love of Christ\nHow in my place he bore the cross and died\nFlowed the crimson for my freedom\nNow I have been baptised into his death\nAnd by His glory I've been raised afresh\nA new creation in this union\n\nPRE\nIn Him I've finally found my home\nForever he’s my cornerstone\n\nCHORUS\nIn Christ I'm seated in the heavens\nI find joy and peace here in His presence\nIn Christ my hope cannot be taken\nThough the earth may quake I won't be shaken\nIn Christ I'm seated in the heavens\n\nVERSE\nWhen circumstances try to get me down\nAnd fighting battles run me to the ground\nIn Your mercy You will raise me\n\nPRE\nAnd I will rise upon Your wings\nYou'll carry me through thick and thin\n\nBRIDGE\nIf I'm blessed\nIf I'm righteous\nIf I'm anything at all\nIt's because I am in Christ\nIt's because I am in Christ\nIf I'm healed, protected\nIf I'm anything at all\nIt's because I am in Christ\nIt's because I am in Christ\nIf I'm loved\nHave His favour\nIf I'm anything at all\nIt's because I am in Christ\nIt's because I am in Christ\nIf I'm strong\nIf I've conquered\nIf I'm anything at all\nIt's because I am in Christ\nIt's because I am in Christ",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to Oswald Quek; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "107",
+      "lrpmTag": "LRPM.HYMN.EN.107",
+      "lrpmTags": [
+        "LRPM.THEME.HOPE",
+        "LRPM.THEME.CONFESSION"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "-y6Qf_j6kqW",
+      "sourceWriter": "Oswald Quek",
+      "sourceYear": 2025,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0108",
+      "title": "Sing Hosanna",
+      "firstLine": "Let not the wise man take pride in his knowing",
+      "category": "Adoration",
+      "author": "David J. Ferguson",
+      "year": "2016",
+      "lyrics": "Verse 1\nLet not the wise man take pride in his knowing\nAll the world’s wisdom won’t change where he’s going\nRich men and strong men might boast of their kingdom\nBut His praises matter, and we all must sing them, so\nGet yourself ready, stand up and proclaim Him\nDon’t be afraid to just speak out and name Him\nGo to your post and the task He will send you\nDon’t be afraid for the Lord will defend you\n\n(Chorus x4 - harmonies build with each repeat)\nAh-ah, sing hosanna to the King\nAh-ah, sing to our eternal King\n\nVerse 2\nNo place at the banquet for stubborn self-righteous\nInvited instead, all the poor, lame and sightless\nThe last will be first and the first will be last\nAnd one day we’ll find that when all else has passed\nBlessed are the meek, to a new home he sends them\nBlessed are the hurting, he comforts and mends them\nTrusting in Jesus, they’ve gained everything, so\nThey shout out his praises, they dance and they sing to God\n\nChorus\n\n(Break  x4 - building with each repeat)\nSing hosanna, sing hosanna,\nSing hosanna to the King\n\nChorus",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to David J. Ferguson; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "108",
+      "lrpmTag": "LRPM.HYMN.EN.108",
+      "lrpmTags": [
+        "LRPM.THEME.ADORATION",
+        "LRPM.THEME.GRACE"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "zpathVC9tIr",
+      "sourceWriter": "David J. Ferguson",
+      "sourceYear": 2016,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0109",
+      "title": "Sing To The Lord",
+      "firstLine": "One   faith, One   love",
+      "category": "Praise",
+      "author": "George Hillman",
+      "year": "2014",
+      "lyrics": "Verse 1:\nOne   faith, One   love\nOne   God we’re thinking of\nOne   Life, One   Lord\nWe lift our voices in one accord\n\nChorus:\n(Singing) Praise the Lord for His mighty deeds!\nPraise the Lord that He lives in me!\nPraise the Lord! Jesus is His Name\nSing to The Lord with thanksgiving  (x2)\n\nVerse 2:\n\nOne   mind, One   heart,\nOh    Lord to us impart\nYour  will, Your  ways,\nSo    we’ll follow all our  days\n\n© 2014 George Hillman / Uniquitous Music LLC. All rights reserved",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to George Hillman; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "109",
+      "lrpmTag": "LRPM.HYMN.EN.109",
+      "lrpmTags": [
+        "LRPM.THEME.PRAISE",
+        "LRPM.THEME.GATHERING",
+        "LRPM.THEME.THANKSGIVING",
+        "LRPM.THEME.CHURCH"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "ez-ENbkOBif",
+      "sourceWriter": "George Hillman",
+      "sourceYear": 2014,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0110",
+      "title": "Smile",
+      "firstLine": "Everything that, I will ever do",
+      "category": "Adoration",
+      "author": "Daniel Sullivan",
+      "year": "2015",
+      "lyrics": "Verse 1\nEverything that, I will ever do\nI will strive that it would honor you\nEverything that, I will ever say\nI will strive that it would praise your name\nPraise your name\n\nSo my countenance will not fall\nAnd your glory will be seen by all\n\nVerse 2\nOne of many of your sons am I\nSo I pray my life will testify\nI have nothing, you are all I am\nSo I will let my light shine before men\n\nThese are things you’ve said to do\nThat my words and thoughts might please you\n\nChorus\nI will turn the other cheek\nI will walk the extra mile\nI will always call out your name\nJust so I can see you smile\nAnd when I am on my knees\nI will stand up in the trail\nI will lose my life to find you\nJust so I can see you smile\n\nVerse 3\nIf I forsake, the lusts of my youth\nI can call on you with a heart of truth\nI’ll be a vessel, fit for my Masters hands\nI will guard my heart with your commands\n\nChorus\nI will turn the other cheek\nI will walk the extra mile\nI will always call out your name\nJust so I can see you smile\nAnd when I am on my knees\nI will stand up in the trail\nI will lose my life to find you\nJust so I can see you smile",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to Daniel Sullivan; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "110",
+      "lrpmTag": "LRPM.HYMN.EN.110",
+      "lrpmTags": [
+        "LRPM.THEME.ADORATION",
+        "LRPM.THEME.TRUST",
+        "LRPM.THEME.THANKSGIVING",
+        "LRPM.THEME.PRAISE",
+        "LRPM.THEME.PRAYER",
+        "LRPM.THEME.SCRIPTURE",
+        "LRPM.THEME.COMMUNION",
+        "LRPM.THEME.CONFESSION",
+        "LRPM.THEME.FAITH"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "T_1TXaQyMdY",
+      "sourceWriter": "Daniel Sullivan",
+      "sourceYear": 2015,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0111",
+      "title": "Taste and See",
+      "firstLine": "Taste and see that the Lord is good",
+      "category": "Adoration",
+      "author": "Dave Simpfendorfer",
+      "year": "2021",
+      "lyrics": "Chorus\nTaste and see that the Lord is good\nTaste and see that the Lord is good\nTaste and see that the Lord is good\nBlessed are those who take refuge in Him\n\nVerse 1\nI sought the Lord, He answered me\nDelivered me from all my fears\nThe Lord is near the broken hearted\nThe righteous cry, He always hears\n\nChorus\nTaste and see that the Lord is good\nTaste and see that the Lord is good\nTaste and see that the Lord is good\nBlessed are those who take refuge in Him\n\nVerse 2\nWe praise the Lord, exalt His name\nHis praise is always on my lips\nThe humble hear it with rejoicing\nWe praise Him now, bow and submit\n\nChorus\nTaste and see that the Lord is good\nTaste and see that the Lord is good\nTaste and see that the Lord is good\nBlessed are those who take refuge in Him\n\nBridge\nI’ll keep my tongue from evil – I’ll not do it\nI’ll do what’s good, seek peace, pursuit it\n\nChorus\nTaste and see that the Lord is good\nTaste and see that the Lord is good\nTaste and see that the Lord is good\nBlessed are those who take refuge in Him\nTaste and see that the Lord is good\nTaste and see that the Lord is good\nTaste and see that the Lord is good\nBlessed are those who take refuge in Him",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to Dave Simpfendorfer; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "111",
+      "lrpmTag": "LRPM.HYMN.EN.111",
+      "lrpmTags": [
+        "LRPM.THEME.ADORATION",
+        "LRPM.THEME.THANKSGIVING",
+        "LRPM.THEME.TRUST",
+        "LRPM.THEME.PRAISE",
+        "LRPM.THEME.COMFORT"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "H6LOa1nbQtR",
+      "sourceWriter": "Dave Simpfendorfer",
+      "sourceYear": 2021,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0112",
+      "title": "The Bride Song",
+      "firstLine": "We received a  wedding  invitation to our  hearts",
+      "category": "Adoration",
+      "author": "Amy Denson",
+      "year": "1993",
+      "lyrics": "We received a  wedding  invitation to our  hearts\n\nA wedding we’d not  heard of, but of  which we’d be a  part\n\nThe Lord called us all by  name\nto be a woman standing without  shame\n\nThe Father draws  near\n\nOur lamps are burning  brightly and we’re  waiting for Your  call\n\nThe wedding feast is  reserved for those who have  given You their  all\n\nLord, the time is drawing  near\nWe bow down with holy  fear\n\nFather, call us  home\n\nLord, we’re Your  bride\nWe give our lives to You, a pure and holy  sacrifice\nLord, You’re our  prize\nWe want to be presented blameless in Your  sight\n\nLord, we’re Your  bride\nWe give our lives to You, a pure and holy  sacrifice\nLord, You’re our  prize\nWe want to be presented blameless in Your  sight\n\nYou are holy,  Lord\nYou are holy, Lord, so we’ll only worship  You\n\nYou are worthy,  Lord\nYou are worthy, Lord, so we’ll only worship  You\n\nHalleluiah, Halleluiah\nHalleluiah, Halleluiah",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to Amy Denson; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "112",
+      "lrpmTag": "LRPM.HYMN.EN.112",
+      "lrpmTags": [
+        "LRPM.THEME.ADORATION",
+        "LRPM.THEME.CHURCH",
+        "LRPM.THEME.CROSS",
+        "LRPM.THEME.FAITH",
+        "LRPM.THEME.GRACE",
+        "LRPM.THEME.HOLY.SPIRIT",
+        "LRPM.THEME.HOPE",
+        "LRPM.THEME.INVITATION",
+        "LRPM.THEME.PRAYER",
+        "LRPM.THEME.RETURN",
+        "LRPM.THEME.SALVATION",
+        "LRPM.THEME.SCRIPTURE",
+        "LRPM.THEME.WEDDING"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "uN6NiMQymEV",
+      "sourceWriter": "Amy Denson",
+      "sourceYear": 1993,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0113",
+      "title": "Unworthy",
+      "firstLine": "Lord, I did it again I committed the same freaking sin",
+      "category": "Faith",
+      "author": "Imposter Syndrome",
+      "year": "2026",
+      "lyrics": "Lord, I did it again I committed the same freaking sin\n\nThe one I told you I would stop is the one I can't seem to drop\n\nI hate my flesh and its desires It destroys us and makes me tired\n\nWhy can't I be like you\n\nAfter all this time I never grew\n\nThis always has me feeling so unworthy\n\nHow could you clean something this dirty\n\nWhat's wrong with me\n\nDo you still love me\n\nI can't imagine you do\n\nAfter all the times I can't follow through\n\nIf sin separates I must be light years away\n\nI can't imagine\n\nYou are here wiping my tears away\n\nYet I know you do\n\nI know your words are true\n\nI just don't know what to do\n\nI need you to make me new\n\nTell me I'm loved\n\nDescend on me like a dove\n\nMy son, my delight\n\nDon't you know my words\n\nHas it been that long since you heard\n\nIf you say you are without sin\n\nThen there is nothing there to mend\n\nThose that think they are clean\n\nWill never be clean without me\n\nBut if you confess to me\n\nI am faithful and you are free\n\nThat's not a license to sin\n\nMy law will never bend\n\nIt's about the posture of your heart\n\nThat's what determines if we're apart\n\nYou are my son, grafted in\n\nYou are clean and I call you friend\n\nYou struggle because I am in you\n\nYou grieve because I grieve too\n\nFlesh and spirit do not mix\n\nThat's why I came, it had to be fixed\n\nChild, don't you know\n\nThis pain helps you grow\n\nPlease know that you are loved\n\nMy love for you is in my blood\n\nMy child, my son\n\nI hold no sin against you\n\nNot even one\n\nYou approach me in humility\n\nYou're not doing this in vain\n\nIt's not futility\n\nNo one knows the limits of my love\n\nFor as high as the heavens are above\n\nSo great is my steadfast love\n\nRun the race and finish well\n\nRemember my love in the cross and nails\n\nI knit you in the womb\n\nYou really think I'm not here in this room\n\nMy child, my son\n\nYour story has just begun\n\nMy child, my son\n\nYou are covered in my blood\n\nMy father only sees me when he sees you\n\nThis blood begins with the back row pew\n\nNo one holds a stone anymore\n\nGo and sin no more\n\nI know you're not perfect\n\nI know you don't deserve it\n\nI don't expect perfection\n\nIn order to receive my affection\n\nMy son, this is why I've come\n\nYou can't do what I have done\n\nMy child, rest in that, rest in me\n\nYou're doing right by falling to your knees\n\nLeave this sin behind\n\nJust follow me, you are mine\n\nJust like a shepherd with a lost sheep\n\nI'll save you from the valley deep\n\nI'll leave the 99 every time\n\nI'll leave the 99 every time\n\nI know you're not perfect\n\nI know you don't deserve it\n\nYou and I know the verdict\n\nNo need to be nervous\n\nBecause I paid it all, I PAID IT ALL!\n\nWhen I said it is finished\n\nJust know that I meant it\n\nSin separates, that part is true\n\nBut this humble repentance makes you new\n\nYou are precious to me\n\nIt's okay, just follow me\n\nMy child, my son\n\nYou are loved",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to Imposter Syndrome; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "113",
+      "lrpmTag": "LRPM.HYMN.EN.113",
+      "lrpmTags": [
+        "LRPM.THEME.FAITH",
+        "LRPM.THEME.HOPE",
+        "LRPM.THEME.GRACE",
+        "LRPM.THEME.SALVATION",
+        "LRPM.THEME.TRUST"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "WIdAwQV3_1y",
+      "sourceWriter": "Imposter Syndrome",
+      "sourceYear": 2026,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0114",
+      "title": "We Remember",
+      "firstLine": "Ron Friesen (From the Greek Orthodox Liturgy)",
+      "category": "Easter",
+      "author": "Ron Friesen",
+      "year": null,
+      "lyrics": "Ron Friesen (From the Greek Orthodox Liturgy)\nKey – Dm / Tempo – 86 / Time – 4/4\n\n//:  Bb      C      /  C/D  Dm  \t        /  Bb      C      /  Dm\t           ://\n\nChorus\nWe re-member, O merciful Je   -   sus\nThat we are the cause of your journ – ey\nWe re-member, O merciful Je   -   sus\nThat we are the cause of your journ – ey\n\nVerse 1\nFrom heaven to earth, life into death\nDeity into  hu-man-i-ty\nAll that is right into all that is wrong\nBb             C                              C/D   Dsus    \t     /  D\nInfinite strength into frail - ty\n\nVerse 2\nBe-trayed on the earth, sentenced to death\nDeity scorned by  hu-man-i-ty\nAll that is right swallowed up by all wrong\nBb            C                                     C/D     Dsus              /  D\n‘Till infinite strength rose in vic-to-ry\n\nEnding\n//:  Bb       C       / C/D  Dm  \t   / Bb       C       /  Dm\t           ://\n//:             Bb           C                 C/D         Dm\nWe re–mem - ber,  re-mem  –  ber\nBb                   C                        C/D     Dm \t            ://\nWe re-mem-ber your great mer  -  cy\n\n//:\t            Bb                   C                        C/D      Dm \t      ://\nWe re-mem-ber your great mer  -  cy\n\nAdditional words and music © 2012 by Ronald J. Friesen",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to Ron Friesen; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "114",
+      "lrpmTag": "LRPM.HYMN.EN.114",
+      "lrpmTags": [
+        "LRPM.THEME.EASTER",
+        "LRPM.THEME.CROSS"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "iFgpBK-toKV",
+      "sourceWriter": "Ron Friesen",
+      "sourceYear": null,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0115",
+      "title": "What I'm Called to Be",
+      "firstLine": "Who am I to be called",
+      "category": "Adoration",
+      "author": "Daniel Sullivan",
+      "year": "2002",
+      "lyrics": "Verse 1\nWho am I to be called\na precious son of God\nAnd what have I ever done\nto share a place with God's Son\n\nVerse 2\nFor you saved me from the fall\nand have for me a higher call\nA higher walk a higher life\nTo be a member of Christ\n\nChorus\nSo I submit to you\nhelp me to see what I am\nwho I am and what I'm called to be\n'cause Lord I need you\nhelp me to be what I am\nwho I am and what I'm called to be\n\nVerse 3\nSo put me on the front line\nput me there in your time\nI'd be glad washing feet\nand I'd be glad planting seeds\n\nVerse 4\nFor this life is not my own\nand this ol' world is not my home\nI could run and I could fly\nbut to walk with you, there's my prize\n\nChorus\nSo I submit to you\nhelp me to see what I am\nwho I am and what I'm called to be\n'cause Lord I need you\nhelp me to be what I am\nwho I am and what I'm called to be",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to Daniel Sullivan; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "115",
+      "lrpmTag": "LRPM.HYMN.EN.115",
+      "lrpmTags": [
+        "LRPM.THEME.ADORATION",
+        "LRPM.THEME.FAITH",
+        "LRPM.THEME.HOPE",
+        "LRPM.THEME.MISSION",
+        "LRPM.THEME.PRAISE",
+        "LRPM.THEME.PRAYER",
+        "LRPM.THEME.ASSURANCE"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "flcdZ8560LY",
+      "sourceWriter": "Daniel Sullivan",
+      "sourceYear": 2002,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0116",
+      "title": "When From the East",
+      "firstLine": "When from the East the wise men came,",
+      "category": "Christmas",
+      "author": "Paul Lytle, Dan Gelok, and John H. Hopkins",
+      "year": null,
+      "lyrics": "Verse 1\nWhen from the East the wise men came,\nLed by the Star of Bethlehem,\nThe gifts they bro't to Jesus were\nOf gold, and frankincense, and myrrh.\n\nVerse 2\nBright gold of Ophir, passing fine,\nProclaims a King of royal line;\nFor David's son in David's town,\nIs born the heir of David's crown.\n\nChorus\nOur gold upon Thine altar lies;\nOur prayers to Thee, as incense, rise;\nAccept as myrrh our tears and sighs:\nO King, O God, O Sacrifice!\n\nVerse 3\nThe incense-clouds, with fragrance rare,\nThe presence of a God declare;\nLo! kings in adoration fall,\nFor Mary's son is Lord of all.\n\nVerse 4\nThe myrrh, with bitter taste, foreshows\nA life of sorrows, wounds and woes.\nThe deadly cup, that overran\nWith anguish for the Son of Man.\n\nChorus\nOur gold upon Thine altar lies;\nOur prayers to Thee, as incense, rise;\nAccept as myrrh our tears and sighs:\nO King, O God, O Sacrifice!",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to Paul Lytle, Dan Gelok, and John H. Hopkins; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "116",
+      "lrpmTag": "LRPM.HYMN.EN.116",
+      "lrpmTags": [
+        "LRPM.THEME.CHRISTMAS",
+        "LRPM.THEME.EPIPHANY"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "Z5veYmcCIzB",
+      "sourceWriter": "Paul Lytle, Dan Gelok, and John H. Hopkins",
+      "sourceYear": null,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0117",
+      "title": "When You Speak",
+      "firstLine": "Lord speak over our lives",
+      "category": "Holy Spirit",
+      "author": "Evan Jonathan Bryant",
+      "year": "2024",
+      "lyrics": "Verse 1\nLord speak over our lives\nTurn darkness into     light\nSeparate the waters\nForm Your sons and daughters\nBreathe in us Your life\n\nVerse 2\nLord speak over our lives\nYour glory              multiplied\nCall Your image bearers\nTo be image bearers\nGod release Your holy fire\n\nChorus\nWhen You speak     chaos is ordered\nAll creation bows to it’s knees\nWhen You speak  demons they shutter\nEvil has    nowhere to    flee\n\nTag 1\nEven when   we are     weak\nYou speak\n\nVerse 1\nLord speak over our lives\nTurn darkness into     light\nSeparate the waters\nForm Your sons and daughters\nBreathe in us Your life\n\nVerse 2\nLord speak over our lives\nYour glory              multiplied\nCall Your image bearers\nTo be image bearers\nGod release Your holy fire\n\nChorus\nWhen You speak     chaos is ordered\nAll creation bows to it’s knees\nWhen You speak  demons they shutter\nEvil has    nowhere to    flee\n\nTag 2\nEven when   we are     weak\nYou speak\n\nInstrumental\nI  - - - - - - - I -  - - -  - - II:\n\nBridge 1\nWith one touch with one word\nYou can change   my world\nWith one touch with one word\nYou can change   my world\n\nBridge 2\nWith one touch with one word\nYou can change   my world\nWith one touch with one word\nYou can change   my world\n\nBridge Tag\nWith one touch with one word\n\nChorus 2\nWhen You speak     chaos is ordered\nAll creation bows to it’s knees\nWhen You speak  demons they shutter\nEvil has    nowhere to    flee\n\nChorus\nWhen You speak     chaos is ordered\nAll creation bows to it’s knees\nWhen You speak  demons they shutter\nEvil has    nowhere to    flee\n\nTag 1\nEven when   we are     weak\nYou speak\n\nInstrumental\nI  - - - - - - - I -  - - -  - - II:",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to Evan Jonathan Bryant; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "117",
+      "lrpmTag": "LRPM.HYMN.EN.117",
+      "lrpmTags": [
+        "LRPM.THEME.HOLY.SPIRIT",
+        "LRPM.THEME.INVITATION",
+        "LRPM.THEME.HOPE",
+        "LRPM.THEME.FAITH",
+        "LRPM.THEME.COMFORT",
+        "LRPM.THEME.TRUST"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "DGmFWgTE6eb",
+      "sourceWriter": "Evan Jonathan Bryant",
+      "sourceYear": 2024,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0118",
+      "title": "Wings of the Wind",
+      "firstLine": "Oh Lord my God",
+      "category": "Adoration",
+      "author": "David Costello",
+      "year": "2008",
+      "lyrics": "Oh Lord my God\nYou are a  mighty King\nOh Lord my God\nYou are a  mighty King\nYou are  clothed with  honor\nYou are  clothed with  majes- ty\n\nAnd you  walk on the  wings of the  wind\nAnd you  walk on the  wings of the  wind\n\nOh Lord my God\nYou are a flame of fire\nOh Lord my God\nYou are a flame of fire\nAt Your  voice, the mountains  tremble\nYou make  darkness  and its  night\n\nAnd you  walk on the  wings of the  wind\nAnd you  walk on the  wings of the  wind\n\nHow  beautiful you  are\nHow  beautiful you  are\n\nAt Your  voice, the mountains  tremble\nYou make  darkness  and its  night\n\nAnd you  walk on the  wings of the  wind\nAnd you  walk on the  wings of the  wind\nAnd you  walk on the  wings of the  wind\nAnd you  walk on the  wings of the  wind\n\nHow  beautiful you  are\nHow  beautiful you  are",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to David Costello; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "118",
+      "lrpmTag": "LRPM.HYMN.EN.118",
+      "lrpmTags": [
+        "LRPM.THEME.ADORATION"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "wx7B1crEPJh",
+      "sourceWriter": "David Costello",
+      "sourceYear": 2008,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0119",
+      "title": "Your Glory Lord",
+      "firstLine": "Your glory, Lord, is shining bright",
+      "category": "Cross",
+      "author": "Liam Chilton",
+      "year": "2026",
+      "lyrics": "Verse 1\nYour glory, Lord, is shining bright\nThrough all that you have made\nAll chaos fled your grand design\nAs beauty took its place\nYou breathed a word, made rivers burst\nYou gave the tree of life\nThe love of God now overflows\nThrough all that you provide\n\nVerse 2\nYour glory shines as we behold\nThe face of Jesus Christ\nHis words and deeds have power to flood\nOur darkened hearts with light\nThere on that tree of calvary\nChrist’s life came pouring forth\nHis death has paid the price for sin\nAnd given us new birth\n\nVerse 3\nWe’ll see the glory of our God\nWhen earth has been reborn\nThe sun and moon will shield their eyes\nAt the brightness of the Lord\nYour bride will feast around that tree\nWhere healing rivers run\nAt last the old has passed away\nBehold the new has come.\n\nTag\nYou are making all things new",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to Liam Chilton; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "119",
+      "lrpmTag": "LRPM.HYMN.EN.119",
+      "lrpmTags": [
+        "LRPM.THEME.CROSS",
+        "LRPM.THEME.RETURN",
+        "LRPM.THEME.CREATION"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "NgPEosOOnZP",
+      "sourceWriter": "Liam Chilton",
+      "sourceYear": 2026,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
+    },
+    {
+      "id": "en-0120",
+      "title": "Your Love Reaches",
+      "firstLine": "Who can sep - a - rate me from You?",
+      "category": "Grace",
+      "author": "Words by Joy Marquéz • Music by Doug Gregan",
+      "year": "1999",
+      "lyrics": "Who can sep - a - rate me from You?\n\nWho can condemn me? Who can accuse me?\nI stand righteous in Your sight.\nYou gave Jesus, gave us Your own Son.\nAnd now I stand free from shame.\n\nYour love reaches, reaches my deepest need.\nYour love rea - ches in-to my heart.\nYour love reaches, reaches my deepest need.\nWho can sep - a - rate me from You?\n\nWho can condemn me? Who can accuse me?\nI stand righteous in Your sight.\nYou gave Jesus, gave us Your own Son.\nAnd now I stand free from shame.\n\nYour love reaches, reaches my deepest need.\nYour love rea - ches in-to my heart.\nYour love reaches, reaches my deepest need.\nWho can sep - a - rate me from You?",
+      "source": "WorshipCommonsContent (ChurchApps) — free for worship worldwide",
+      "history": "Credited to Words by Joy Marquéz • Music by Doug Gregan; included under WORSHIPCOMMONS LICENSE 1.0.",
+      "number": "120",
+      "lrpmTag": "LRPM.HYMN.EN.120",
+      "lrpmTags": [
+        "LRPM.THEME.GRACE"
+      ],
+      "sourceRepository": "https://github.com/ChurchApps/WorshipCommonsContent",
+      "sourceRecordId": "eFbeykI0MSx",
+      "sourceWriter": "Words by Joy Marquéz • Music by Doug Gregan",
+      "sourceYear": 1999,
+      "sourceLicense": "WC",
+      "sourceLicenseVersion": "1.0",
+      "sourceLicenseUrl": "https://worshipcommons.org/license/"
     }
   ]
 }
