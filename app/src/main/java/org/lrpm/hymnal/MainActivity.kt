@@ -245,6 +245,7 @@ private fun LrpmHymnalApp(authCallbackVersion: Int) {
                     category = selectedCategory, onCategory = { selectedCategory = it },
                     hymns = hymns, favorites = favorites,
                     onOpen = openHymn,
+                    onToggleFavorite = { id -> if (favorites.contains(id)) favorites.remove(id) else favorites.add(id) },
                     onBack = { screen = Screen.MAIN }
                 )
                 Screen.HYMN_DETAIL -> selectedHymn?.let { hymn ->
@@ -689,19 +690,22 @@ private fun HymnsLanding(onBrowse: (String) -> Unit, hymnCounts: Map<String, Int
 private fun HymnsScreen(
     language: String, search: String, onSearch: (String) -> Unit,
     category: String, onCategory: (String) -> Unit, hymns: List<Hymn>,
-    favorites: List<String>, onOpen: (Hymn) -> Unit, onBack: () -> Unit
+    favorites: List<String>, onOpen: (Hymn) -> Unit, onToggleFavorite: (String) -> Unit, onBack: () -> Unit
 ) {
     var sortMode by remember { mutableStateOf("A–Z") }
     val availableCategories = hymns.filter { category == "Favorites" || it.language == language }.map { it.category }.distinct().sorted()
     val categories = listOf("All", "Favorites") + availableCategories.filter { it != "All" && it != "Favorites" }
     var metadataFilter by remember { mutableStateOf("Any hymn") }
+    val normalizedQuery = java.text.Normalizer.normalize(search.trim(), java.text.Normalizer.Form.NFD).replace(Regex("\\p{Mn}+"), "").lowercase()
+    fun matchesQuery(value: String?): Boolean {
+        val normalizedValue = java.text.Normalizer.normalize(value.orEmpty(), java.text.Normalizer.Form.NFD).replace(Regex("\\p{Mn}+"), "").lowercase()
+        return normalizedQuery.isBlank() || normalizedValue.contains(normalizedQuery)
+    }
     val filtered = hymns.filter {
         (category == "Favorites" || it.language == language) && (category == "All" || (category == "Favorites" && favorites.contains(it.id)) || it.category == category) &&
-            (search.isBlank() || it.title.contains(search, true) || it.firstLine.contains(search, true) ||
-                it.number.orEmpty().contains(search, true) || it.author.orEmpty().contains(search, true) || it.composer.orEmpty().contains(search, true) ||
-                it.tune.orEmpty().contains(search, true) || it.scriptureReference.orEmpty().contains(search, true) ||
-                it.translator.orEmpty().contains(search, true) || it.source.orEmpty().contains(search, true) ||
-                it.lyrics.contains(search, true)) &&
+            (matchesQuery(it.title) || matchesQuery(it.firstLine) || matchesQuery(it.number) || matchesQuery(it.author) ||
+                matchesQuery(it.composer) || matchesQuery(it.tune) || matchesQuery(it.scriptureReference) ||
+                matchesQuery(it.translator) || matchesQuery(it.source) || matchesQuery(it.year) || matchesQuery(it.category) || matchesQuery(it.lyrics)) &&
             when (metadataFilter) {
                 "Has lyrics" -> it.lyrics.isNotBlank()
                 "Has author" -> !it.author.isNullOrBlank()
@@ -714,6 +718,13 @@ private fun HymnsScreen(
     val ordered = when (sortMode) {
         "Z–A" -> filtered.sortedByDescending { it.title.lowercase() }
         "Recently added" -> filtered.sortedByDescending { it.id }
+        "Hymn number" -> filtered.sortedWith(compareBy({ it.number?.toIntOrNull() ?: Int.MAX_VALUE }, { it.title.lowercase() }))
+        "Category" -> filtered.sortedWith(compareBy({ it.category.lowercase() }, { it.title.lowercase() }))
+        "Author" -> filtered.sortedWith(compareBy({ it.author.orEmpty().lowercase() }, { it.title.lowercase() }))
+        "Year (newest)" -> filtered.sortedByDescending { it.year?.toIntOrNull() ?: 0 }
+        "Year (oldest)" -> filtered.sortedBy { it.year?.toIntOrNull() ?: Int.MAX_VALUE }
+        "Longest lyrics" -> filtered.sortedByDescending { it.lyrics.length }
+        "Shortest lyrics" -> filtered.sortedBy { it.lyrics.length }
         else -> filtered.sortedBy { it.title.lowercase() }
     }
     Column(Modifier.fillMaxSize().padding(horizontal = 18.dp)) {
@@ -737,7 +748,6 @@ private fun HymnsScreen(
                 FilterChip(selected = category == item, onClick = { onCategory(item) }, label = { Text(if (item == "Favorites") "Favorites (${hymns.count { favorites.contains(it.id) }})" else item) })
             }
         }
-        var metadataFilter by remember { mutableStateOf("Any hymn") }
         Spacer(Modifier.height(8.dp))
         androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
             items(listOf("Any hymn", "Has lyrics", "Has author", "Has composer", "Has tune", "Has Scripture")) { filter ->
@@ -761,7 +771,7 @@ private fun HymnsScreen(
             Box {
                 TextButton(onClick = { sortExpanded = true }) { Icon(Icons.Filled.Sort, null, modifier = Modifier.size(16.dp)); Spacer(Modifier.width(4.dp)); Text(sortMode, fontSize = 11.sp) }
                 DropdownMenu(expanded = sortExpanded, onDismissRequest = { sortExpanded = false }) {
-                    listOf("A–Z", "Z–A", "Recently added").forEach { option ->
+                    listOf("A–Z", "Z–A", "Recently added", "Hymn number", "Category", "Author", "Year (newest)", "Year (oldest)", "Longest lyrics", "Shortest lyrics").forEach { option ->
                         DropdownMenuItem(text = { Text(option) }, onClick = { sortMode = option; sortExpanded = false })
                     }
                 }
@@ -788,7 +798,11 @@ private fun HymnsScreen(
                                 Text(hymn.firstLine, color = Muted, fontSize = 12.sp, maxLines = 1)
                                 Text(hymn.category, color = Muted.copy(alpha = .85f), fontSize = 10.sp, maxLines = 1)
                             }
-                            if (favorites.contains(hymn.id)) Icon(Icons.Filled.Favorite, null, tint = Color(0xFFB34C55))
+                            IconButton(onClick = { onToggleFavorite(hymn.id) }) {
+                                Icon(if (favorites.contains(hymn.id)) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
+                                    if (favorites.contains(hymn.id)) "Remove from favourites" else "Add to favourites",
+                                    tint = if (favorites.contains(hymn.id)) Color(0xFFB34C55) else Muted)
+                            }
                         }
                     }
                 }
