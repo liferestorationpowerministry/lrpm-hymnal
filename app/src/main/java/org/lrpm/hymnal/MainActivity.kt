@@ -777,6 +777,96 @@ private fun HomeWorshipTools() {
 }
 
 @Composable
+private fun WorshipFocusTimer() {
+    var selectedMinutes by remember { mutableIntStateOf(10) }
+    var remaining by remember { mutableIntStateOf(600) }
+    var running by remember { mutableStateOf(false) }
+    LaunchedEffect(running) {
+        while (running && remaining > 0) {
+            delay(1000)
+            remaining -= 1
+            if (remaining <= 0) running = false
+        }
+    }
+    val minutes = remaining / 60
+    val seconds = remaining % 60
+    Surface(color = Navy, shape = RoundedCornerShape(20.dp)) {
+        Column(Modifier.fillMaxWidth().padding(17.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Filled.Timer, null, tint = GoldLight)
+                Spacer(Modifier.width(8.dp))
+                Text("Quiet-time worship timer", color = Color.White, fontWeight = FontWeight.Bold)
+            }
+            Text(String.format(java.util.Locale.ROOT, "%02d:%02d", minutes, seconds), color = GoldLight, fontSize = 38.sp, fontWeight = FontWeight.Bold, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+            if (!running && remaining == 0) Text("Your quiet-time session is complete. Grace and peace.", color = Color.White, fontSize = 12.sp, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
+                listOf(5, 10, 15, 30).forEach { value ->
+                    FilterChip(
+                        selected = selectedMinutes == value,
+                        onClick = { selectedMinutes = value; remaining = value * 60; running = false },
+                        label = { Text("${value}m") },
+                        enabled = !running,
+                        colors = FilterChipDefaults.filterChipColors(selectedContainerColor = Gold, selectedLabelColor = Navy)
+                    )
+                    Spacer(Modifier.width(5.dp))
+                }
+            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+                Button(onClick = { if (remaining <= 0) remaining = selectedMinutes * 60; running = !running }, modifier = Modifier.weight(1f), colors = ButtonDefaults.buttonColors(containerColor = Gold, contentColor = Navy)) {
+                    Icon(if (running) Icons.Filled.Pause else Icons.Filled.PlayArrow, null)
+                    Spacer(Modifier.width(5.dp)); Text(if (running) "Pause" else if (remaining == 0) "Start again" else "Start")
+                }
+                OutlinedButton(onClick = { running = false; remaining = selectedMinutes * 60 }) {
+                    Icon(Icons.Filled.Refresh, "Reset", tint = GoldLight); Text("Reset", color = GoldLight)
+                }
+            }
+            Text("A simple on-screen timer for prayer, reflection or singing. It does not play audio.", color = Color.White.copy(alpha = .7f), fontSize = 10.sp)
+        }
+    }
+}
+
+@Composable
+private fun LocalPrayerList() {
+    val context = LocalContext.current
+    val prefs = remember { context.getSharedPreferences("lrpm_hymnal_prayers", android.content.Context.MODE_PRIVATE) }
+    val prayers = remember {
+        mutableStateListOf<String>().apply {
+            addAll(prefs.getString("items", "").orEmpty().split("\\n").filter { it.isNotBlank() })
+        }
+    }
+    var draft by remember { mutableStateOf("") }
+    var expanded by remember { mutableStateOf(false) }
+    fun persist() = prefs.edit().putString("items", prayers.joinToString("\\n")).apply()
+    Surface(color = Color(0xFFF4EBD8), shape = RoundedCornerShape(18.dp)) {
+        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text("My prayer list", color = Navy, fontWeight = FontWeight.Bold)
+                    Text("${prayers.size} personal prayer entr${if (prayers.size == 1) "y" else "ies"} · stored on this phone", color = Muted, fontSize = 10.sp)
+                }
+                TextButton(onClick = { expanded = !expanded }) { Text(if (expanded) "Hide" else "Open", color = Navy) }
+            }
+            if (expanded) {
+                OutlinedTextField(value = draft, onValueChange = { draft = it }, modifier = Modifier.fillMaxWidth(), placeholder = { Text("Add a prayer point…") }, minLines = 2, maxLines = 3)
+                Button(onClick = {
+                    val clean = draft.trim()
+                    if (clean.isNotEmpty()) { prayers.add(clean); persist(); draft = "" }
+                }, enabled = draft.isNotBlank(), colors = ButtonDefaults.buttonColors(containerColor = Navy)) {
+                    Icon(Icons.Filled.Add, null); Spacer(Modifier.width(5.dp)); Text("Add prayer point")
+                }
+                if (prayers.isEmpty()) Text("Your prayer points will appear here. They remain private on this device.", color = Muted, fontSize = 11.sp)
+                prayers.forEachIndexed { index, prayer ->
+                    Row(Modifier.fillMaxWidth().background(Color.White, RoundedCornerShape(12.dp)).padding(start = 11.dp, end = 4.dp, top = 5.dp, bottom = 5.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text(prayer, color = Ink, fontSize = 12.sp, modifier = Modifier.weight(1f))
+                        IconButton(onClick = { prayers.removeAt(index); persist() }) { Icon(Icons.Filled.DeleteOutline, "Delete prayer point", tint = Muted) }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
 private fun WorshipMiniCard(title: String, subtitle: String, icon: androidx.compose.ui.graphics.vector.ImageVector, modifier: Modifier = Modifier) {
     Surface(modifier, color = Color.White, shape = RoundedCornerShape(16.dp), border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .25f))) {
         Column(Modifier.padding(13.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
