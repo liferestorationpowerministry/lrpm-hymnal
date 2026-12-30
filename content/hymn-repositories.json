@@ -1,23 +1,24 @@
 {
   "schemaVersion": 1,
   "generatedAt": "2026-12-30",
-  "note": "All LRPM hymn numbers and tags are assigned by LRPM. Display numbers are language-local and formatted 001, 002, 003 ... 1000+. Tags are uppercase, e.g. LRPM.HYMN.EN.001. Source identifiers and source numbering are provenance only. A source's US public-domain label is not assumed to apply in Ghana.",
+  "note": "All LRPM tags are uppercase and use language-local numbering. A source's US public-domain label is not proof of Ghana public-domain status. Attribution does not replace permission.",
   "collections": [
     {
       "language": "English",
       "appAsset": "app/src/main/assets/hymns/en.json",
-      "currentlyBundled": 120,
+      "currentlyBundled": 453,
       "discovered": {
         "source": "ChurchApps WorshipCommonsContent",
         "url": "https://github.com/ChurchApps/WorshipCommonsContent",
         "englishCatalogRecords": 683,
         "publicDomainLabelledInUS": 518,
         "ccByAndCcBySaImported": 29,
-        "worshipCommonsLicenseOnly": 49,
+        "worshipCommonsLicenseOnly": 47,
         "publicDomainMidiFiles": 507,
-        "globallyLicensedImported": 47
+        "globallyLicensedImported": 47,
+        "rightsReviewPendingInApp": 333
       },
-      "status": "120 English hymns/songs are bundled offline, including 47 additional works imported under WorshipCommons/Creative Commons grants with writer and licence credits. The 518 US-labelled public-domain entries are not bulk copied into Ghana distribution because that US designation does not establish Ghana public-domain status."
+      "status": "453 English entries are present in the source asset. 29 have CC BY/BY-SA terms and 47 have the WorshipCommons free-for-worship grant. 333 entries are marked public domain in the US only and remain flagged for Ghana territorial review; CI prevents an APK from being produced until those rights are cleared. 32 historic 1870 entries also require territorial review."
     },
     {
       "language": "Twi",

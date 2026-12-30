@@ -2,7 +2,7 @@
 
 ## Repository inventory
 
-The current app keeps lyrics in four independent bundled JSON files. Current bundled counts: English 73, Twi 1, Ewe 0, Ga 0. English and Twi entries carry LRPM-assigned numbers and identifiers; Ewe and Ga remain empty until rights-cleared texts are added. Source discovery is not the same as permission to redistribute.
+The current app keeps lyrics in four independent bundled JSON files. Current bundled counts: English 453, Twi 1, Ewe 0, Ga 0. English and Twi entries carry LRPM-assigned numbers and identifiers; Ewe and Ga remain empty until rights-cleared texts are added. Source discovery is not the same as permission to redistribute.
 
 See `content/hymn-repositories.json` for source counts and rights status, and `app/src/main/assets/listen/english-midi-catalog.json` for the 507 English public-domain-labelled MIDI entries.
 
@@ -57,3 +57,8 @@ See `content/hymn-repositories.json` for source counts and rights status, and `a
 The English offline pack now contains 120 entries. 47 additional entries were imported from WorshipCommonsContent only where the source record grants the WorshipCommons free-for-worship licence or a Creative Commons BY/BY-SA licence. Writer, source record and licence details are retained on each entry. The 518 entries marked PD by WorshipCommons are public domain in the United States on a best-effort basis only; that label is not treated as proof of public-domain status in Ghana, so their lyrics were not bulk copied. A short rights and attribution notice is available in Settings > Hymn Credits & Rights.
 
 All tags are uppercase. English, Twi, Ewe and Ga use separate numbering sequences. The displayed number is language-local (Hymn No. 001), while the machine-readable tag includes the language (for example, LRPM.HYMN.EN.001).
+
+
+## Rights and release gate
+
+The English source asset currently contains 453 entries. 29 carry CC BY/BY-SA licences and 47 carry the WorshipCommons free-for-worship grant. Another 333 entries are labelled public domain in the United States only; 32 historic 1870 entries also require territorial review. They remain flagged and the CI validation step blocks APK creation until Ghana rights or permission are verified. A credit statement does not replace permission. The Settings > Hymn Credits & Rights notice is intentionally brief; writer/source credits remain attached to each hymn.

@@ -19,6 +19,10 @@ for filename, code in expected.items():
             if not re.fullmatch(rf"LRPM\.HYMN\.{code}\.\d{{3,}}", hymn.get("lrpmTag", "")): errors.append(f"{filename} #{index}: invalid uppercase LRPM hymn tag")
             if not hymn.get("lrpmTags"): errors.append(f"{filename} #{index}: missing LRPM theme tags")
             if any(tag != tag.upper() for tag in hymn.get("lrpmTags", [])): errors.append(f"{filename} #{index}: theme tag is not uppercase")
+            source = str(hymn.get("source", "")).lower()
+            rights = str(hymn.get("rightsStatus", "")).lower()
+            if "rights review pending" in source or "territorial status" in rights or "should be checked" in rights:
+                errors.append(f"{filename} #{index}: territorial rights are not cleared for app distribution")
     except Exception as exc:
         errors.append(f"{filename}: {exc}")
 if errors:

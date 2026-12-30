@@ -2465,21 +2465,10 @@ private fun HymnCreditsScreen(onBack: () -> Unit) {
             Text("Hymn Credits & Rights", color = Navy, fontSize = 23.sp, fontWeight = FontWeight.Bold)
         }
         Text(
-            "The hymns and songs in LRPM HYMNAL are the works of their respective writers, translators, composers and copyright holders. They are not claimed as original property of LIFE RESTORATION POWER MINISTRY.",
+            "These hymns remain the works of their respective writers and rights holders; LRPM does not claim ownership. Writer and licence credits remain with each hymn.",
             color = Navy, fontSize = 14.sp, lineHeight = 21.sp
         )
-        Text(
-            "Selected texts are included under their stated Creative Commons licences or WorshipCommons free-for-worship grant. Each hymn retains its writer and source credit. Rights and licence terms remain with the respective owners.",
-            color = Muted, fontSize = 13.sp, lineHeight = 19.sp
-        )
-        Text(
-            "Source: ChurchApps WorshipCommonsContent — https://github.com/ChurchApps/WorshipCommonsContent",
-            color = Muted, fontSize = 12.sp, lineHeight = 17.sp
-        )
-        Text(
-            "LRPM assigns its own hymn numbers and uppercase catalogue tags for identification only; these do not transfer copyright ownership.",
-            color = Muted, fontSize = 12.sp, lineHeight = 17.sp
-        )
+        Text("Source: ChurchApps WorshipCommonsContent.", color = Muted, fontSize = 11.sp)
     }
 }
 
