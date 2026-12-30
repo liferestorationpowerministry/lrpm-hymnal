@@ -325,6 +325,7 @@ private fun LrpmHymnalApp(authCallbackVersion: Int, passwordRecoveryLink: Boolea
                     onConfirm = { selectedLanguage = pendingLanguage; prefs.edit().putString("app_language", pendingLanguage).apply(); screen = Screen.MAIN },
                     onBack = { screen = Screen.MAIN }
                 )
+                Screen.LISTENING_SETTINGS -> ListeningSettingsScreen(onBack = { screen = Screen.MAIN })
                 Screen.HYMNS_LIST -> HymnsScreen(
                     language = selectedHymnLanguage, search = search, onSearch = { search = it },
                     category = selectedCategory, onCategory = { selectedCategory = it },
@@ -1676,6 +1677,134 @@ private fun HymnDetailScreen(hymn: Hymn, favorite: Boolean, canPrevious: Boolean
         Button(onClick = onInstrumentalListen, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = Navy)) {
             Icon(Icons.Filled.MusicNote, null); Spacer(Modifier.width(8.dp)); Text("Listen · Instrumental")
         }
+    }
+}
+
+
+@Composable
+private fun ListeningSettingsScreen(onBack: () -> Unit) {
+    val context = LocalContext.current
+    val prefs = remember { context.getSharedPreferences("lrpm_hymnal_listening", android.content.Context.MODE_PRIVATE) }
+    val instruments = listOf(
+        "Piano", "Keyboard", "Church organ", "Pipe organ", "Acoustic guitar", "Electric guitar",
+        "Violin", "Viola", "Cello", "Double bass", "Flute", "Piccolo", "Clarinet", "Oboe",
+        "Saxophone", "Trumpet", "Trombone", "French horn", "Tuba", "Harp", "Banjo",
+        "Mandolin", "Accordion", "Drums", "Percussion", "Strings", "Brass", "Woodwinds",
+        "Choir pad", "Synthesizer"
+    )
+    var instrument by remember { mutableStateOf(prefs.getString("instrument", "Piano") ?: "Piano") }
+    var pendingInstrument by remember { mutableStateOf(instrument) }
+    var showInstrumentConfirm by remember { mutableStateOf(false) }
+    var tempo by remember { mutableFloatStateOf(prefs.getFloat("tempo", 100f).coerceIn(50f, 160f)) }
+    var key by remember { mutableStateOf(prefs.getString("key", "Original key") ?: "Original key") }
+    var repeatMode by remember { mutableStateOf(prefs.getString("repeat", "Off") ?: "Off") }
+    var syncLyrics by remember { mutableStateOf(prefs.getBoolean("sync_lyrics", true)) }
+    var backgroundPlayback by remember { mutableStateOf(prefs.getBoolean("background", true)) }
+    var wifiOnly by remember { mutableStateOf(prefs.getBoolean("wifi_only", false)) }
+    Column(
+        Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Navy, NavyLight, Color(0xFF09182B))))
+            .verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(15.dp)
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = onBack) { Icon(Icons.Filled.ArrowBack, "Back", tint = Color.White) }
+            Column {
+                Text("LISTENING SETTINGS", color = GoldLight, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                Text("Your default instrumental sound", color = Color.White.copy(alpha = .7f), fontSize = 11.sp)
+            }
+        }
+        Surface(
+            color = Color.White.copy(alpha = .07f), shape = RoundedCornerShape(22.dp),
+            border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .48f))
+        ) {
+            Column(Modifier.fillMaxWidth().padding(17.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text("DEFAULT INSTRUMENT", color = GoldLight, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                Text(instrument, color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+                Text("Choose the sound that should be used whenever you press Listen. You can change it here at any time.", color = Color.White.copy(alpha = .72f), fontSize = 12.sp, lineHeight = 18.sp)
+                instruments.chunked(3).forEach { group ->
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        group.forEach { name ->
+                            FilterChip(
+                                selected = instrument == name,
+                                onClick = { if (name != instrument) { pendingInstrument = name; showInstrumentConfirm = true } },
+                                label = { Text(name, fontSize = 10.sp) },
+                                colors = FilterChipDefaults.filterChipColors(
+                                    selectedContainerColor = Gold, selectedLabelColor = Navy,
+                                    labelColor = Color.White
+                                )
+                            )
+                        }
+                    }
+                }
+            }
+        }
+        Surface(
+            color = Color.White.copy(alpha = .07f), shape = RoundedCornerShape(20.dp),
+            border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .35f))
+        ) {
+            Column(Modifier.fillMaxWidth().padding(17.dp), verticalArrangement = Arrangement.spacedBy(11.dp)) {
+                Text("TEMPO", color = GoldLight, fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                Text("${tempo.roundToInt()} BPM", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                Slider(value = tempo, onValueChange = { tempo = it; prefs.edit().putFloat("tempo", it).apply() }, valueRange = 50f..160f,
+                    colors = SliderDefaults.colors(thumbColor = Gold, activeTrackColor = Gold, inactiveTrackColor = Color.White.copy(alpha = .2f)))
+                Text("Slower worship  ·  Moderate  ·  Lively praise", color = Color.White.copy(alpha = .65f), fontSize = 10.sp)
+                Text("MUSICAL KEY", color = GoldLight, fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                var keyExpanded by remember { mutableStateOf(false) }
+                Box {
+                    OutlinedButton(onClick = { keyExpanded = true }) { Text(key, color = Color.White); Icon(Icons.Filled.ExpandMore, null, tint = GoldLight) }
+                    DropdownMenu(expanded = keyExpanded, onDismissRequest = { keyExpanded = false }) {
+                        listOf("Original key", "C", "C♯ / D♭", "D", "D♯ / E♭", "E", "F", "F♯ / G♭", "G", "G♯ / A♭", "A", "A♯ / B♭", "B").forEach { value ->
+                            DropdownMenuItem(text = { Text(value) }, onClick = { key = value; prefs.edit().putString("key", value).apply(); keyExpanded = false })
+                        }
+                    }
+                }
+                Text("REPEAT", color = GoldLight, fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    listOf("Off", "Whole hymn", "Current verse").forEach { value ->
+                        FilterChip(selected = repeatMode == value, onClick = { repeatMode = value; prefs.edit().putString("repeat", value).apply() }, label = { Text(value, fontSize = 10.sp) })
+                    }
+                }
+            }
+        }
+        Surface(color = Color.White.copy(alpha = .07f), shape = RoundedCornerShape(20.dp), border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .3f))) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+                Text("PLAYBACK BEHAVIOUR", color = GoldLight, fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                SettingSwitch("Synchronise hymn highlighting", "Highlight the line or verse being played.", syncLyrics) {
+                    syncLyrics = it; prefs.edit().putBoolean("sync_lyrics", it).apply()
+                }
+                SettingSwitch("Continue in background", "Keep instrumental playback active when you leave the hymn.", backgroundPlayback) {
+                    backgroundPlayback = it; prefs.edit().putBoolean("background", it).apply()
+                }
+                SettingSwitch("Wi-Fi only for audio downloads", "Prevent audio downloads from using mobile data.", wifiOnly) {
+                    wifiOnly = it; prefs.edit().putBoolean("wifi_only", it).apply()
+                }
+            }
+        }
+        Text("These are your saved defaults. A hymn's Listen button will use them; changing an instrument requires confirmation.", color = Color.White.copy(alpha = .68f), fontSize = 11.sp, lineHeight = 17.sp)
+    }
+    if (showInstrumentConfirm) {
+        AlertDialog(
+            onDismissRequest = { showInstrumentConfirm = false; pendingInstrument = instrument },
+            title = { Text("Change listening instrument?") },
+            text = { Text("Are you sure you want to change the default instrument to $pendingInstrument? This will be used by future hymn playback.") },
+            confirmButton = { TextButton(onClick = {
+                instrument = pendingInstrument
+                prefs.edit().putString("instrument", instrument).apply()
+                showInstrumentConfirm = false
+            }) { Text("Yes, change it") } },
+            dismissButton = { TextButton(onClick = { pendingInstrument = instrument; showInstrumentConfirm = false }) { Text("Cancel") } }
+        )
+    }
+}
+
+@Composable
+private fun SettingSwitch(title: String, description: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(title, color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
+            Text(description, color = Color.White.copy(alpha = .65f), fontSize = 10.sp)
+        }
+        Switch(checked = checked, onCheckedChange = onChange)
     }
 }
 
