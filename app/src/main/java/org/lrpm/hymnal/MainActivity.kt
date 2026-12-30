@@ -4,6 +4,8 @@ import android.os.Bundle
 import android.content.Intent
 import android.content.ClipData
 import android.content.ClipboardManager
+import android.speech.tts.TextToSpeech
+import java.util.Locale
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
@@ -470,7 +472,14 @@ private fun HomeScreen(onHymns: () -> Unit, onFavorites: () -> Unit, onSelectLan
         "Serve the LORD with gladness: come before his presence with singing. — Psalm 100:2 (KJV)",
         "Great is the LORD, and greatly to be praised. — Psalm 48:1 (KJV)"
     )
-    val dailyReading = dailyReadings[java.time.LocalDate.now().dayOfYear % dailyReadings.size]
+    var scriptureTick by remember { mutableLongStateOf(System.currentTimeMillis() / 1_800_000L) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            delay(60_000L)
+            scriptureTick = System.currentTimeMillis() / 1_800_000L
+        }
+    }
+    val dailyReading = dailyReadings[Math.floorMod((java.time.LocalDate.now().dayOfYear + scriptureTick).toInt(), dailyReadings.size)]
     LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         item {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -856,6 +865,9 @@ private fun HymnsScreen(
 
 @Composable
 private fun HymnDetailScreen(hymn: Hymn, favorite: Boolean, onFavorite: () -> Unit, onListen: () -> Unit, onShare: () -> Unit, onCopy: () -> Unit, onBack: () -> Unit) {
+    val context = LocalContext.current
+    val notePrefs = remember { context.getSharedPreferences("lrpm_hymnal_hymn_notes", android.content.Context.MODE_PRIVATE) }
+    var personalNote by remember(hymn.id) { mutableStateOf(notePrefs.getString(hymn.id, "") ?: "") }
     var lyricFontSize by remember(hymn.id) { mutableFloatStateOf(16f) }
     Column(Modifier.fillMaxSize().verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(22.dp)) {
         IconButton(onClick = onBack) { Icon(Icons.Filled.ArrowBack, "Back") }
@@ -892,6 +904,17 @@ private fun HymnDetailScreen(hymn: Hymn, favorite: Boolean, onFavorite: () -> Un
             Text(hymn.history!!, color = Ink, fontSize = 13.sp, modifier = Modifier.padding(top = 6.dp), lineHeight = 20.sp)
         }
         Spacer(Modifier.height(18.dp))
+        Text("My private hymn notes", color = Navy, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+        Text("These notes are saved only on this device.", color = Muted, fontSize = 11.sp)
+        OutlinedTextField(value = personalNote, onValueChange = {
+            personalNote = it
+            notePrefs.edit().putString(hymn.id, it).apply()
+        }, modifier = Modifier.fillMaxWidth(), minLines = 3, maxLines = 7,
+            placeholder = { Text("Write a reflection, teaching note or prayer connected to this hymn…") }, shape = RoundedCornerShape(14.dp))
+        if (personalNote.isNotBlank()) TextButton(onClick = { personalNote = ""; notePrefs.edit().remove(hymn.id).apply() }) {
+            Icon(Icons.Filled.DeleteOutline, null); Spacer(Modifier.width(5.dp)); Text("Clear my note")
+        }
+        Spacer(Modifier.height(18.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             OutlinedButton(onClick = onFavorite, modifier = Modifier.weight(1f)) {
                 Icon(if (favorite) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder, null)
@@ -913,11 +936,31 @@ private fun MetadataLine(label: String, value: String?) {
 
 @Composable
 private fun PlayerScreen(hymn: Hymn?, playing: Boolean, onToggle: () -> Unit, onStop: () -> Unit, onClose: () -> Unit) {
+    val context = LocalContext.current
+    var speechReady by remember { mutableStateOf(false) }
+    var speechRate by remember { mutableFloatStateOf(1f) }
+    val speechEngine = remember {
+        TextToSpeech(context) { status -> speechReady = status == TextToSpeech.SUCCESS }
+    }
+    DisposableEffect(speechEngine) { onDispose { speechEngine.stop(); speechEngine.shutdown() } }
+    LaunchedEffect(playing, hymn?.id, speechReady, speechRate) {
+        if (playing && speechReady && !hymn?.lyrics.isNullOrBlank()) {
+            val locale = when (hymn?.language) {
+                "Twi" -> Locale("tw")
+                "Ewe" -> Locale("ee")
+                "Ga" -> Locale("gaa")
+                else -> Locale.US
+            }
+            if (speechEngine.isLanguageAvailable(locale) >= TextToSpeech.LANG_AVAILABLE) speechEngine.language = locale
+            speechEngine.setSpeechRate(speechRate)
+            speechEngine.speak(hymn?.lyrics.orEmpty(), TextToSpeech.QUEUE_FLUSH, null, "lrpm-hymn-${hymn?.id}")
+        } else speechEngine.stop()
+    }
     Column(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Navy, NavyLight))).padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onClose) { Icon(Icons.Filled.Close, "Close player", tint = Color.White) }
             Spacer(Modifier.weight(1f))
-            Text("LRPM HYMNAL PLAYER", color = GoldLight, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+            Text("LRPM HYMNAL · READ ALOUD", color = GoldLight, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
             Spacer(Modifier.weight(1f))
             IconButton(onClick = onStop) { Icon(Icons.Filled.Stop, "Stop", tint = Color.White) }
         }
@@ -931,6 +974,9 @@ private fun PlayerScreen(hymn: Hymn?, playing: Boolean, onToggle: () -> Unit, on
         Text(hymn?.title ?: "No hymn selected", color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
         Text(hymn?.language ?: "Select a hymn to begin", color = GoldLight)
         Spacer(Modifier.height(38.dp))
+        Text("Reading speed · ${String.format(Locale.US, "%.1f", speechRate)}×", color = GoldLight, fontSize = 12.sp)
+        Slider(value = speechRate, onValueChange = { speechRate = it }, valueRange = .65f..1.5f, modifier = Modifier.fillMaxWidth(), colors = SliderDefaults.colors(thumbColor = Gold, activeTrackColor = Gold))
+        Text(if (hymn?.lyrics.isNullOrBlank()) "No approved lyrics are available to read aloud yet." else if (!speechReady) "Preparing your device's speech engine…" else if (playing) "Reading hymn lyrics aloud" else "Speech paused", color = Color.White.copy(alpha = .75f), textAlign = TextAlign.Center, fontSize = 12.sp)
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(34.dp)) {
             IconButton(onClick = onStop) { Icon(Icons.Filled.StopCircle, "Stop", tint = Color.White, modifier = Modifier.size(34.dp)) }
             FilledIconButton(onClick = onToggle, modifier = Modifier.size(72.dp), colors = IconButtonDefaults.filledIconButtonColors(containerColor = Gold, contentColor = Navy)) {
@@ -939,7 +985,7 @@ private fun PlayerScreen(hymn: Hymn?, playing: Boolean, onToggle: () -> Unit, on
             IconButton(onClick = onClose) { Icon(Icons.Filled.Close, "Close", tint = Color.White, modifier = Modifier.size(30.dp)) }
         }
         Spacer(Modifier.weight(1f))
-        Text("Playback controls are ready; verified audio tracks will be connected when approved recordings or arrangements are supplied.", color = Color.White.copy(alpha = .7f), textAlign = TextAlign.Center, fontSize = 12.sp)
+        Text("Read-aloud uses your phone's installed speech engine. Music recordings will be added separately when licensed recordings are available.", color = Color.White.copy(alpha = .7f), textAlign = TextAlign.Center, fontSize = 11.sp)
     }
 }
 
