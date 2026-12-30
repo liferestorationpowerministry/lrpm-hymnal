@@ -8,6 +8,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material.icons.filled.Login
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -15,6 +18,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
@@ -42,6 +49,11 @@ fun AccountScreen(
     var confirmPassword by remember { mutableStateOf("") }
     var message by remember { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
+    var showPassword by remember { mutableStateOf(false) }
+    var showConfirmPassword by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+    val termsPrefs = remember { context.getSharedPreferences("lrpm_hymnal_legal", android.content.Context.MODE_PRIVATE) }
+    var termsAccepted by remember { mutableStateOf(termsPrefs.getBoolean("terms_accepted_v1", false)) }
     val scope = rememberCoroutineScope()
 
     Column(
@@ -69,13 +81,17 @@ fun AccountScreen(
             OutlinedTextField(username, { username = it }, modifier = Modifier.fillMaxWidth(),
                 label = { Text("Username") }, singleLine = true)
         }
-        OutlinedTextField(email, { email = it }, modifier = Modifier.fillMaxWidth(),
-            label = { Text("Email address") }, singleLine = true)
+        OutlinedTextField(email, { email = it.trimStart() }, modifier = Modifier.fillMaxWidth(),
+            label = { Text("Email address") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email))
         OutlinedTextField(password, { password = it }, modifier = Modifier.fillMaxWidth(),
-            label = { Text("Password") }, singleLine = true, visualTransformation = PasswordVisualTransformation())
+            label = { Text("Password") }, singleLine = true,
+            visualTransformation = if (showPassword) VisualTransformation.None else PasswordVisualTransformation(),
+            trailingIcon = { IconButton(onClick = { showPassword = !showPassword }) { Icon(if (showPassword) Icons.Filled.VisibilityOff else Icons.Filled.Visibility, "Toggle password visibility") } })
         if (mode == "register") {
             OutlinedTextField(confirmPassword, { confirmPassword = it }, modifier = Modifier.fillMaxWidth(),
-                label = { Text("Confirm password") }, singleLine = true, visualTransformation = PasswordVisualTransformation())
+                label = { Text("Confirm password") }, singleLine = true,
+                visualTransformation = if (showConfirmPassword) VisualTransformation.None else PasswordVisualTransformation(),
+                trailingIcon = { IconButton(onClick = { showConfirmPassword = !showConfirmPassword }) { Icon(if (showConfirmPassword) Icons.Filled.VisibilityOff else Icons.Filled.Visibility, "Toggle confirmation visibility") } })
         }
 
         message?.let { Text(it, color = Color(0xFFFFDFA0), fontSize = 12.sp) }
@@ -118,6 +134,18 @@ fun AccountScreen(
             }, fontWeight = FontWeight.Bold)
         }
 
+        OutlinedButton(onClick = {
+            scope.launch {
+                busy = true
+                message = null
+                try { LrpmAccountService.signInWithGoogle() }
+                catch (e: Exception) { message = e.message ?: "Google sign-in could not start." }
+                finally { busy = false }
+            }
+        }, enabled = !busy, modifier = Modifier.fillMaxWidth().height(48.dp)) {
+            Icon(Icons.Filled.Login, null); Spacer(Modifier.width(8.dp)); Text("Continue with Google")
+        }
+
         if (mode == "signin") {
             TextButton(onClick = {
                 scope.launch {
@@ -135,7 +163,7 @@ fun AccountScreen(
             }, enabled = !busy) { Text("Forgot password?", color = AuthGold) }
         }
 
-        Text("Google sign-in will be added after the ministry Google OAuth credentials are configured.", color = Color(0xFFD7DFE9), fontSize = 11.sp)
+        Text("Google sign-in requires the ministry's Google provider to be enabled in Supabase Auth.", color = Color(0xFFD7DFE9), fontSize = 11.sp)
 
         Spacer(Modifier.weight(1f))
         TextButton(onClick = onGuest, modifier = Modifier.fillMaxWidth()) {
@@ -143,5 +171,17 @@ fun AccountScreen(
         }
         Text("You can browse without an account. Your guest profile stays on this phone until you register.", color = Color(0xFFD7DFE9), fontSize = 11.sp)
         Text("LIFE RESTORATION POWER MINISTRY", color = AuthGold, fontWeight = FontWeight.SemiBold, fontSize = 10.sp)
+    }
+    if (!termsAccepted) {
+        AlertDialog(
+            onDismissRequest = {},
+            title = { Text("Welcome to LRPM HYMNAL") },
+            text = { Text("By continuing, you agree to use LRPM HYMNAL respectfully and lawfully. Hymn texts and ministry materials must not be redistributed in ways that violate their rights. Your account details are used to provide sign-in, profile and worship features. Local notes and guest information remain on this device unless you choose a connected account feature. You can stop using the app at any time.") },
+            confirmButton = {
+                Button(onClick = { termsPrefs.edit().putBoolean("terms_accepted_v1", true).apply(); termsAccepted = true }, colors = ButtonDefaults.buttonColors(containerColor = AuthGold, contentColor = AuthNavy)) {
+                    Text("I agree and continue", fontWeight = FontWeight.Bold)
+                }
+            }
+        )
     }
 }
