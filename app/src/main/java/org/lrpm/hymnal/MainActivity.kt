@@ -98,7 +98,7 @@ private enum class Tab(val label: String) {
     HOME("Home"), HYMNS("Hymns"), GIDEON_AI("GIDEON AI"), PROFILE("Profile"), MINISTRY("Ministry")
 }
 
-private enum class Screen { MAIN, SCRIPTURE, SETTINGS, HYMNS_LIST, HYMN_DETAIL, PLAYER, INSTRUMENTAL_LISTEN, ACCOUNT }
+private enum class Screen { MAIN, SCRIPTURE, SETTINGS, LISTENING_SETTINGS, HYMNS_LIST, HYMN_DETAIL, PLAYER, INSTRUMENTAL_LISTEN, ACCOUNT }
 
 private data class Hymn(
     val id: String,
@@ -340,25 +340,9 @@ private fun LrpmHymnalApp(authCallbackVersion: Int, passwordRecoveryLink: Boolea
                         canPrevious = hymnIndex > 0,
                         canNext = hymnIndex >= 0 && hymnIndex < languageHymns.lastIndex,
                         onFavorite = { toggleFavorite(hymn.id) },
-                        onReadAloud = { hasOpenedPlayer = true; playing = true; screen = Screen.PLAYER },
                         onInstrumentalListen = { playing = false; hasOpenedPlayer = false; screen = Screen.INSTRUMENTAL_LISTEN },
                         onPrevious = { if (hymnIndex > 0) selectedHymn = languageHymns[hymnIndex - 1] },
                         onNext = { if (hymnIndex >= 0 && hymnIndex < languageHymns.lastIndex) selectedHymn = languageHymns[hymnIndex + 1] },
-                        onShare = {
-                            val shareText = buildString {
-                                append(hymn.title).append("\n\n").append(hymn.lyrics)
-                                hymn.author?.let { append("\n\nAuthor: ").append(it) }
-                                hymn.composer?.let { append("\nComposer: ").append(it) }
-                                hymn.tune?.let { append("\nTune: ").append(it) }
-                                hymn.scriptureReference?.let { append("\nScripture: ").append(it) }
-                                append("\n\nLRPM HYMNAL · LIFE RESTORATION POWER MINISTRY")
-                            }
-                            context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_TEXT, shareText) }, "Share hymn"))
-                        },
-                        onCopy = {
-                            val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as ClipboardManager
-                            clipboard.setPrimaryClip(ClipData.newPlainText(hymn.title, hymn.title + "\n\n" + hymn.lyrics))
-                        },
                         onBack = { screen = Screen.HYMNS_LIST })
                 } ?: run { screen = Screen.HYMNS_LIST }
                 Screen.ACCOUNT -> AccountScreen(
@@ -417,6 +401,7 @@ private fun LrpmHymnalApp(authCallbackVersion: Int, passwordRecoveryLink: Boolea
                     onOpenFavorites = { selectedCategory = "Favorites"; search = ""; screen = Screen.HYMNS_LIST },
                     onSelectHymnLanguage = { selectedHymnLanguage = it; selectedCategory = "All"; search = ""; screen = Screen.HYMNS_LIST },
                     onOpenSignIn = { screen = Screen.ACCOUNT },
+                    onOpenListeningSettings = { screen = Screen.LISTENING_SETTINGS },
                     hasPlayer = hasOpenedPlayer,
                     playerTitle = selectedHymn?.title,
                     isPlaying = playing,
@@ -634,7 +619,7 @@ private fun SplashScreen(message: String, displayName: String?, variant: Int, se
 @Composable
 private fun MainShell(
     selectedTab: Tab, onTab: (Tab) -> Unit, onOpenSettings: () -> Unit,
-    onOpenHymns: () -> Unit, onOpenFavorites: () -> Unit, onSelectHymnLanguage: (String) -> Unit, onOpenSignIn: () -> Unit,
+    onOpenHymns: () -> Unit, onOpenFavorites: () -> Unit, onSelectHymnLanguage: (String) -> Unit, onOpenSignIn: () -> Unit, onOpenListeningSettings: () -> Unit,
     hasPlayer: Boolean, playerTitle: String?, isPlaying: Boolean, onPlayer: () -> Unit, onClearPlayer: () -> Unit, favoritesCount: Int,
     recentHymns: List<Hymn>, onOpenRecentHymn: (Hymn) -> Unit, featuredHymn: Hymn?,
     hymnCounts: Map<String, Int>, hymnsTotal: Int, announcements: List<HymnalAnnouncement>,
@@ -733,6 +718,7 @@ private fun MainShell(
                 drawerItem("My profile", "Guest or registered member details", Icons.Filled.Person) { onTab(Tab.PROFILE) }
                 drawerItem("Ministry", "LRPM identity, services and contacts", Icons.Filled.Church) { onTab(Tab.MINISTRY) }
                 Divider(color = Gold.copy(alpha = .25f), modifier = Modifier.padding(horizontal = 18.dp, vertical = 7.dp))
+                drawerItem("Listening settings", "Choose instruments, tempo and playback preferences", Icons.Filled.Equalizer, onOpenListeningSettings)
                 drawerItem("Settings", "Language and app preferences", Icons.Filled.Settings, onOpenSettings)
                 drawerItem("Help & support", "Visit the official LRPM website", Icons.Filled.HelpOutline) {
                     runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://lrpm.floot.app"))) }
@@ -1316,6 +1302,7 @@ private fun HymnsLanding(onBrowse: (String) -> Unit, hymnCounts: Map<String, Int
 }
 
 @Composable
+@OptIn(ExperimentalFoundationApi::class)
 private fun HymnsScreen(
     language: String, search: String, onSearch: (String) -> Unit,
     category: String, onCategory: (String) -> Unit, hymns: List<Hymn>,
@@ -1474,7 +1461,18 @@ private fun HymnsScreen(
         } else {
             LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 items(ordered, key = { it.id }) { hymn ->
-                    Surface(Modifier.fillMaxWidth().clickable { onOpen(hymn) }, color = Color.White, shape = RoundedCornerShape(16.dp)) {
+                    Surface(Modifier.fillMaxWidth().combinedClickable(onClick = { onOpen(hymn) }, onLongClick = {
+                            val shareText = buildString {
+                                append(hymn.number?.let { "Hymn $it · " }.orEmpty()).append(hymn.title).append("\n\n").append(hymn.lyrics)
+                                hymn.author?.let { append("\n\nAuthor: ").append(it) }
+                                hymn.composer?.let { append("\nComposer: ").append(it) }
+                                hymn.year?.let { append("\nYear: ").append(it) }
+                                hymn.tune?.let { append("\nTune: ").append(it) }
+                                hymn.scriptureReference?.let { append("\nScripture: ").append(it) }
+                                append("\n\nLRPM HYMNAL · LIFE RESTORATION POWER MINISTRY")
+                            }
+                            context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_TEXT, shareText) }, "Share hymn"))
+                        }), color = Color.White, shape = RoundedCornerShape(16.dp))
                         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Filled.MusicNote, null, tint = Gold)
                             Spacer(Modifier.width(12.dp))
@@ -1589,19 +1587,11 @@ private fun HymnDetailScreen(hymn: Hymn, favorite: Boolean, canPrevious: Boolean
                                     modifier = Modifier.size(16.dp)
                                 )
                             }
-                            IconButton(onClick = {
-                                val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as ClipboardManager
-                                clipboard.setPrimaryClip(ClipData.newPlainText("Verse ${index + 1}", verse))
-                            }, modifier = Modifier.size(30.dp)) { Icon(Icons.Filled.ContentCopy, "Copy verse ${index + 1}", tint = Muted, modifier = Modifier.size(16.dp)) }
                         }
                         Text(verse, color = Ink, fontSize = lyricFontSize.sp, lineHeight = (lyricFontSize * lyricLineSpacing).sp)
                     }
                 }
             }
-        }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = onCopy, modifier = Modifier.weight(1f)) { Icon(Icons.Filled.ContentCopy, null); Spacer(Modifier.width(5.dp)); Text("Copy lyrics") }
-            OutlinedButton(onClick = onShare, modifier = Modifier.weight(1f)) { Icon(Icons.Filled.Share, null); Spacer(Modifier.width(5.dp)); Text("Share hymn") }
         }
         Spacer(Modifier.height(28.dp))
         Divider(color = Gold.copy(alpha = .45f), thickness = 1.dp)
@@ -1679,20 +1669,12 @@ private fun HymnDetailScreen(hymn: Hymn, favorite: Boolean, canPrevious: Boolean
                 Text("Next"); Spacer(Modifier.width(3.dp)); Icon(Icons.Filled.ChevronRight, null)
             }
         }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = onFavorite, modifier = Modifier.weight(1f)) {
-                Icon(if (favorite) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder, null)
-                Spacer(Modifier.width(5.dp)); Text(if (favorite) "Favourited" else "Add to favourites")
-            }
-            OutlinedButton(onClick = onShare, modifier = Modifier.weight(1f)) {
-                Icon(Icons.Filled.Share, null); Spacer(Modifier.width(5.dp)); Text("Share")
-            }
+        OutlinedButton(onClick = onFavorite, modifier = Modifier.fillMaxWidth()) {
+            Icon(if (favorite) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder, null)
+            Spacer(Modifier.width(5.dp)); Text(if (favorite) "Favourited" else "Add to favourites")
         }
         Button(onClick = onInstrumentalListen, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = Navy)) {
             Icon(Icons.Filled.MusicNote, null); Spacer(Modifier.width(8.dp)); Text("Listen · Instrumental")
-        }
-        OutlinedButton(onClick = onReadAloud, modifier = Modifier.fillMaxWidth()) {
-            Icon(Icons.Filled.RecordVoiceOver, null); Spacer(Modifier.width(8.dp)); Text("Read aloud")
         }
     }
 }
