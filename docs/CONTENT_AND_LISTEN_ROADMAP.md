@@ -2,7 +2,7 @@
 
 ## Repository inventory
 
-The current app keeps lyrics in four independent bundled JSON files. Current bundled counts: English 30, Twi 1, Ewe 0, Ga 0. English and Twi entries carry LRPM-assigned numbers and identifiers; Ewe and Ga remain empty until rights-cleared texts are added. Source discovery is not the same as permission to redistribute.
+The current app keeps lyrics in four independent bundled JSON files. Current bundled counts: English 73, Twi 1, Ewe 0, Ga 0. English and Twi entries carry LRPM-assigned numbers and identifiers; Ewe and Ga remain empty until rights-cleared texts are added. Source discovery is not the same as permission to redistribute.
 
 See `content/hymn-repositories.json` for source counts and rights status, and `app/src/main/assets/listen/english-midi-catalog.json` for the 507 English public-domain-labelled MIDI entries.
 
@@ -42,3 +42,11 @@ See `content/hymn-repositories.json` for source counts and rights status, and `a
 - Add foreground Media3/MediaSession controls, seek/progress, pause/resume/stop/cancel, background playback, and the agreed mini-mini player.
 - Add lyric line/verse timing only when timing data is actually available; never fake synchronization.
 - Expand the four lyric collections only after per-item text, attribution, translation, and rights verification.
+
+
+## English bulk import and attribution
+
+- 29 English entries have been imported under explicit CC-BY / CC-BY-SA terms. Each record stores its author, source record, licence version and licence URL.
+- 518 additional catalogue entries are labelled public domain in the United States only. That label is not Ghana clearance, so they are not bulk imported until rights are checked.
+- 49 WorshipCommons License entries grant defined Worship Use, not a blanket licence for unrestricted public QR-page or app redistribution; they are not included in this import.
+- LRPM does not claim ownership of third-party hymn texts, translations, music or arrangements. Per-hymn attribution and licence information must remain visible.

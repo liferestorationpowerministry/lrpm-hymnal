@@ -635,6 +635,7 @@ private fun MainShell(
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     val drawerScope = rememberCoroutineScope()
     var showAbout by remember { mutableStateOf(false) }
+    var showPrivacyRights by remember { mutableStateOf(false) }
     ModalNavigationDrawer(
         drawerState = drawerState,
         gesturesEnabled = selectedTab == Tab.HOME,
@@ -736,6 +737,7 @@ private fun MainShell(
                     runCatching { context.startActivity(Intent.createChooser(share, "Share LRPM HYMNAL")) }
                 }
                 drawerItem("About LRPM HYMNAL", "App information and credits", Icons.Filled.Info) { showAbout = true }
+                drawerItem("Privacy & hymn rights", "Privacy summary and third-party hymn ownership", Icons.Filled.Lock) { showPrivacyRights = true }
                 Spacer(Modifier.weight(1f))
                 Text(
                     "Restoring Lives. Raising Destinies. Releasing Power.",
@@ -813,6 +815,28 @@ private fun MainShell(
                 }
             }
         }
+    }
+    if (showPrivacyRights) {
+        AlertDialog(
+            onDismissRequest = { showPrivacyRights = false },
+            title = { Text("Privacy & Hymn Rights", color = Navy) },
+            text = {
+                Column(
+                    Modifier.heightIn(max = 360.dp).verticalScroll(androidx.compose.foundation.rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(9.dp)
+                ) {
+                    Text("THIRD-PARTY OWNERSHIP", color = Gold, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                    Text("Third-party hymn words, translations, music and arrangements remain the property of their respective authors and rights holders. LRPM HYMNAL does not claim ownership.", color = Ink, fontSize = 12.sp)
+                    Text("SOURCE & LICENCES", color = Gold, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                    Text("Some English hymns are reproduced from ChurchApps WorshipCommonsContent under their individual Creative Commons licences. Each imported hymn carries its author, source and licence link in its details.", color = Ink, fontSize = 12.sp)
+                    Text("CREDIT", color = Gold, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                    Text("Source: github.com/ChurchApps/WorshipCommonsContent · All rights remain with their respective creators/rightsholders; LRPM claims no ownership.", color = Ink, fontSize = 11.sp)
+                    Text("ACCOUNT PRIVACY", color = Gold, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                    Text("Account information supports sign-in and account features in LRPM HYMNAL. Hymn texts in the bundled collections remain available offline.", color = Ink, fontSize = 12.sp)
+                }
+            },
+            confirmButton = { TextButton(onClick = { showPrivacyRights = false }) { Text("Close") } }
+        )
     }
     if (showAbout) {
         AlertDialog(

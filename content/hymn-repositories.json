@@ -6,15 +6,17 @@
     {
       "language": "English",
       "appAsset": "app/src/main/assets/hymns/en.json",
-      "currentlyBundled": 30,
+      "currentlyBundled": 73,
       "discovered": {
         "source": "ChurchApps WorshipCommonsContent",
         "url": "https://github.com/ChurchApps/WorshipCommonsContent",
         "englishCatalogRecords": 683,
         "publicDomainLabelledInUS": 518,
+        "ccByAndCcBySaImported": 29,
+        "worshipCommonsLicenseOnly": 49,
         "publicDomainMidiFiles": 507
       },
-      "status": "30 offline English hymns are bundled with LRPM-assigned hymn numbers and LRPM-HYMN-EN identifiers. The 507-track MIDI catalogue remains an index, not a playable player."
+      "status": "73 offline English hymns bundled: 44 previous LRPM entries plus 29 explicit CC-BY / CC-BY-SA entries. Every English hymn has an uppercase LRPM.HYMN.EN.NNN tag. The 518 US-labelled public-domain entries and 49 WorshipCommons License entries are not bulk imported here because Ghana clearance and app redistribution scope require separate review."
     },
     {
       "language": "Twi",
