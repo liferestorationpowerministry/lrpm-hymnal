@@ -604,7 +604,7 @@ private fun HymnsScreen(
                             Column(Modifier.weight(1f)) {
                                 Text(hymn.title, color = Navy, fontWeight = FontWeight.SemiBold)
                                 Text(hymn.firstLine, color = Muted, fontSize = 12.sp, maxLines = 1)
-                                Text(listOfNotNull(hymn.author, hymn.composer, hymn.year).joinToString(" · ").ifBlank { hymn.category }, color = Muted, fontSize = 10.sp, maxLines = 1)
+                                Text(hymn.category, color = Muted.copy(alpha = .85f), fontSize = 10.sp, maxLines = 1)
                             }
                             if (favorites.contains(hymn.id)) Icon(Icons.Filled.Favorite, null, tint = Color(0xFFB34C55))
                         }
@@ -622,22 +622,24 @@ private fun HymnDetailScreen(hymn: Hymn, favorite: Boolean, onFavorite: () -> Un
         Spacer(Modifier.height(16.dp))
         Text(hymn.language.uppercase(), color = Gold, fontWeight = FontWeight.Bold, letterSpacing = 1.5.sp)
         Text(hymn.title, color = Navy, fontSize = 27.sp, fontWeight = FontWeight.Bold)
-        Text(hymn.category, color = Muted)
         Spacer(Modifier.height(24.dp))
         Text("Hymn text", color = Navy, fontWeight = FontWeight.Bold)
         Text(hymn.lyrics.ifBlank { "Approved lyrics will appear here when the ministry's source text has been supplied and verified." }, color = if (hymn.lyrics.isBlank()) Muted else Ink, modifier = Modifier.padding(top = 8.dp), lineHeight = 25.sp)
-        if (!hymn.history.isNullOrBlank()) {
-            Spacer(Modifier.height(14.dp))
-            Text("About this hymn", color = Navy, fontWeight = FontWeight.Bold)
-            Text(hymn.history!!, color = Ink, fontSize = 13.sp, modifier = Modifier.padding(top = 6.dp))
-        }
-        Spacer(Modifier.height(20.dp))
-        Text("Hymn details", color = Navy, fontWeight = FontWeight.Bold)
+        Spacer(Modifier.height(28.dp))
+        Divider(color = Gold.copy(alpha = .45f), thickness = 1.dp)
+        Spacer(Modifier.height(18.dp))
+        Text("Hymn information", color = Navy, fontWeight = FontWeight.Bold, fontSize = 17.sp)
+        Text(hymn.category, color = Muted, fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))
         MetadataLine("Author", hymn.author)
         MetadataLine("Composer", hymn.composer)
         MetadataLine("Translator", hymn.translator)
         MetadataLine("Year", hymn.year)
         MetadataLine("Source", hymn.source)
+        if (!hymn.history.isNullOrBlank()) {
+            Spacer(Modifier.height(14.dp))
+            Text("History", color = Navy, fontWeight = FontWeight.SemiBold)
+            Text(hymn.history!!, color = Ink, fontSize = 13.sp, modifier = Modifier.padding(top = 6.dp), lineHeight = 20.sp)
+        }
         Spacer(Modifier.height(18.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             OutlinedButton(onClick = onFavorite, modifier = Modifier.weight(1f)) {
