@@ -55,18 +55,27 @@ private val Muted = Color(0xFF718096)
 
 class MainActivity : ComponentActivity() {
     private var authCallbackVersion by mutableIntStateOf(0)
+    private var passwordRecoveryLink by mutableStateOf(false)
+
+    private fun isPasswordRecoveryIntent(intent: Intent?): Boolean {
+        val uri = intent?.data ?: return false
+        val fragmentType = Regex("(?:^|&)type=([^&]+)").find(uri.fragment.orEmpty())?.groupValues?.getOrNull(1)
+        return uri.getQueryParameter("type") == "recovery" || fragmentType == "recovery"
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        passwordRecoveryLink = isPasswordRecoveryIntent(intent)
         runCatching { LrpmAccountService.handleDeepLink(intent) }
-        // A cold-start OAuth return arrives through onCreate rather than onNewIntent.
+        // A cold-start auth return arrives through onCreate rather than onNewIntent.
         if (intent?.data != null) authCallbackVersion = 1
-        setContent { LrpmHymnalApp(authCallbackVersion) }
+        setContent { LrpmHymnalApp(authCallbackVersion, passwordRecoveryLink) }
     }
 
     override fun onNewIntent(intent: android.content.Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+        passwordRecoveryLink = isPasswordRecoveryIntent(intent)
         runCatching { LrpmAccountService.handleDeepLink(intent) }
         authCallbackVersion++
     }
@@ -98,7 +107,7 @@ private data class Hymn(
 
 // The list intentionally starts empty: no unverified or third-party hymn lyrics are bundled.
 @Composable
-private fun LrpmHymnalApp(authCallbackVersion: Int) {
+private fun LrpmHymnalApp(authCallbackVersion: Int, passwordRecoveryLink: Boolean) {
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("lrpm_hymnal_state", android.content.Context.MODE_PRIVATE) }
     var guestId by remember { mutableStateOf(prefs.getString("guest_id", null)) }
@@ -131,8 +140,17 @@ private fun LrpmHymnalApp(authCallbackVersion: Int) {
         }
     }
     var selectedTab by remember { mutableStateOf(Tab.HOME) }
-    var screen by remember { mutableStateOf(if (signedIn || guestId != null) Screen.MAIN else Screen.ACCOUNT) }
+    var passwordRecoveryMode by remember(passwordRecoveryLink) { mutableStateOf(passwordRecoveryLink) }
+    var screen by remember(passwordRecoveryLink) {
+        mutableStateOf(if (passwordRecoveryLink) Screen.ACCOUNT else if (signedIn || guestId != null) Screen.MAIN else Screen.ACCOUNT)
+    }
     LaunchedEffect(authCallbackVersion) {
+        // Recovery links must stay on the password form even after Supabase restores a session.
+        if (passwordRecoveryLink) {
+            passwordRecoveryMode = true
+            screen = Screen.ACCOUNT
+            return@LaunchedEffect
+        }
         // Give the Supabase SDK a moment to restore its saved session before choosing the entry screen.
         delay(350)
         if (LrpmAccountService.isSignedIn()) {
@@ -310,7 +328,23 @@ private fun LrpmHymnalApp(authCallbackVersion: Int) {
                 } ?: run { screen = Screen.HYMNS_LIST }
                 Screen.ACCOUNT -> AccountScreen(
                     authCallbackVersion = authCallbackVersion,
-                    onBack = { if (signedIn || guestId != null) screen = Screen.MAIN },
+                    isPasswordRecovery = passwordRecoveryMode,
+                    onPasswordResetCompleted = {
+                        passwordRecoveryMode = false
+                        if (LrpmAccountService.isSignedIn()) {
+                            signedIn = true
+                            guestId = null
+                            prefs.edit().remove("guest_id").apply()
+                            accountName = LrpmAccountService.currentFullName()
+                            accountEmail = LrpmAccountService.currentEmail()
+                            screen = Screen.MAIN
+                            selectedTab = Tab.PROFILE
+                            scope.launch { runCatching { LrpmAccountService.currentMemberNumber()?.let { memberNumber = it.toString() } } }
+                        } else {
+                            screen = Screen.ACCOUNT
+                        }
+                    },
+                    onBack = { if (!passwordRecoveryMode && (signedIn || guestId != null)) screen = Screen.MAIN },
                     onSignedIn = {
                         signedIn = true
                         guestId = null
