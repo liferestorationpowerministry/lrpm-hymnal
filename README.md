@@ -39,7 +39,8 @@ These counts describe the JSON files read by the current app loader, not the lon
 - Separate hymn-language selection within the Hymns experience.
 - Search and category/filter browsing for bundled hymns.
 - Hymn detail view with verse sections, original number where supplied, LRPM digital ID, author/composer/tune/Scripture/translator/year/source/history metadata when supplied.
-- Adjustable lyric text size, copy/share, favourites, local recent-hymn history and private hymn notes.
+- Adjustable lyric text size and line spacing, per-verse bookmarks, copy/share, favourites, local recent-hymn history, persistent recent searches and private hymn notes.
+- Optional keep-screen-awake control while reading a hymn; it is automatically released when leaving the reader.
 - Local worship-set creation and management, local prayer list and worship-focus timer.
 - Android TextToSpeech lyric read-aloud with speech-rate control and a sleep timer. **This is spoken reading, not instrumental music.**
 - Guest access and Supabase email/password account flows, password reset, Google sign-in entry point, and one-time Terms acceptance gate.
@@ -53,6 +54,9 @@ These counts describe the JSON files read by the current app loader, not the lon
 ### Implemented in source; build verification required for each new commit
 - The features listed above.
 - Explicit language-change confirmation.
+- Persistent recent hymn searches (clearable from the search screen).
+- Per-verse bookmarks saved locally.
+- Reader line-spacing control and optional keep-screen-awake setting.
 
 ### Partially implemented / needs further verification
 - App-language preference is stored, but full screen-by-screen translation into Twi, Ewe and Ga is not complete.
@@ -63,6 +67,8 @@ These counts describe the JSON files read by the current app loader, not the lon
 - Terms acceptance is stored locally; final legal copy and policy review remain to be completed.
 
 ### Pending
+- Intelligent fuzzy/typo-tolerant search, voice search and cross-language semantic matching.
+- A dedicated verse-bookmark library and bookmark sync/backup.
 - Complete, verified English, Twi, Ewe and Ga hymn repositories.
 - Actual licensed instrumental recordings (piano, keyboard, organ, guitar, violin, flute, strings, brass and other available arrangements).
 - Real audio playback, playback progress, background/media-session controls, synchronized lyrics, tempo adjustment, offline audio downloads, download management and cancellation.
