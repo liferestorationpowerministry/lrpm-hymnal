@@ -205,13 +205,13 @@
       "meter": "L.M.",
       "scripture": "Psalm 19",
       "lyrics": "To thee my heart, Eternal King!\nWould now its thankful tribute bring,\nTo thee its humble homage raise\nIn songs of ardent, grateful praise.\n\n2. All nature shows thy boundless love,\nIn worlds below and worlds above;\nBut in thy blesséd word I trace\nThe richer glories of thy grace.\n\n3. There what delightful truths are given;\nThere Jesus shows the way to heaven;\nHis name salutes my listening ear,\nRevives my heart and checks my fear.\n\n4. There Jesus bids our sorrows cease,\nAnd gives the laboring conscience peace;\nRaises our grateful feelings high,\nAnd points to mansions in the sky.\n\n5. For love like this, O, may our song\nThrough endless years thy praise prolong;\nAnd distant climes thy name adore,\nTill time and nature are no more!",
-      "tags": [
-        "LRPM-THEME-THANKSGIVING",
-        "LRPM-THEME-WORSHIP"
-      ],
       "history": "Printed as hymn 2 in The Christian Hymn Book (1870); the source attributes it to the Exeter Collection.",
       "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
-      "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution."
+      "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution.",
+      "lrpmTags": [
+        "LRPM-THEME-THANKSGIVING",
+        "LRPM-THEME-WORSHIP"
+      ]
     },
     {
       "id": "en-0014",
@@ -225,13 +225,13 @@
       "meter": "L.M.",
       "scripture": "Psalm 19",
       "lyrics": "The starry firmament on high,\nAnd all the glories of the sky,\nYet shine not to thy praise, O Lord,\nSo brightly as thy written word.\n\n2. The hopes that holy word supplies,\nIts truths divine and precepts wise—\nIn each a heavenly beam I see,\nAnd every beam conducts to thee.\n\n3. Almighty Lord! the sun shall fail,\nThe moon forget her nightly tale,\nAnd deepest silence hush on high\nThe radiant chorus of the sky—\n\n4. But fixed for everlasting years,\nUnmoved amid the wreck of spheres,\nThy word shall shine in cloudless day\nWhen heaven and earth have passed away.",
-      "tags": [
-        "LRPM-THEME-SCRIPTURE",
-        "LRPM-THEME-CREATION"
-      ],
       "history": "Printed as hymn 3 in The Christian Hymn Book (1870), under the theme of nature and revelation.",
       "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
-      "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution."
+      "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution.",
+      "lrpmTags": [
+        "LRPM-THEME-SCRIPTURE",
+        "LRPM-THEME-CREATION"
+      ]
     },
     {
       "id": "en-0015",
@@ -245,13 +245,13 @@
       "meter": "L.M.",
       "scripture": "Exodus 13:21–22",
       "lyrics": "When Israel through the desert passed,\nA fiery pillar went before,\nTo guide them through the dreary waste,\nAnd lessen the fatigues they bore.\n\n2. Such is thy glorious word, O God;\n’Tis for our light and guidance given;\nIt sheds a luster all abroad,\nAnd points the path to bliss and heaven.\n\n3. It fills the soul with sweet delight,\nAnd quickens its inactive powers;\nIt sets our wandering footsteps right,\nDisplays thy love and kindles ours.\n\n4. Its promises rejoice our hearts;\nIts doctrine is divinely true;\nKnowledge and pleasure it imparts;\nIt comforts and instructs us too.\n\n5. Ye favored lands, who have this word!\nYe saints, who feel its saving power!\nUnite your tongues to praise the Lord,\nAnd his distinguished grace adore.",
-      "tags": [
-        "LRPM-THEME-GUIDANCE",
-        "LRPM-THEME-SCRIPTURE"
-      ],
       "history": "Printed as hymn 5 in The Christian Hymn Book (1870); attributed there to Beddome.",
       "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
-      "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution."
+      "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution.",
+      "lrpmTags": [
+        "LRPM-THEME-GUIDANCE",
+        "LRPM-THEME-SCRIPTURE"
+      ]
     },
     {
       "id": "en-0016",
@@ -265,13 +265,13 @@
       "meter": "L.M.",
       "scripture": "Psalm 119:105",
       "lyrics": "Upon the gospel’s sacred page\nThe gathered beams of ages shine;\nAnd, as it hastens, every age\nBut makes its brightness more divine.\n\n2. On mightier wing, in loftier flight,\nFrom year to year, does knowledge soar;\nAnd, as it soars, the gospel light\nBecomes effulgent more and more.\n\n3. More glorious still, as centuries roll,\nNew regions blest, new powers unfurled;\nExpanding with the expanding soul,\nIts radiance shall o’erflow the world;\n\n4. Flow to restore, but not destroy;\nAs when the cloudless lamp of day\nPours out its flood of light and joy,\nAnd sweeps the lingering mist away.",
-      "tags": [
-        "LRPM-THEME-SCRIPTURE",
-        "LRPM-THEME-HOPE"
-      ],
       "history": "Printed as hymn 6 in The Christian Hymn Book (1870); attributed to Bowring.",
       "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
-      "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution."
+      "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution.",
+      "lrpmTags": [
+        "LRPM-THEME-SCRIPTURE",
+        "LRPM-THEME-HOPE"
+      ]
     },
     {
       "id": "en-0017",
@@ -285,13 +285,13 @@
       "meter": "L.M.",
       "scripture": "2 Timothy 1:13",
       "lyrics": "God’s law demands one living faith,\nNot a gaunt crowd of lifeless creeds;\nIts warrant is a firm “God saith;”\nIts claim, not words, but living deeds.\n\n2. Yet, Lord, forgive; thy simple law\nGrows tarnished in our earthly grasp;\nPure in itself, without a flaw,\nIt dims in our too-worldly clasp.\n\n3. We handle it with unwashed hands;\nWe stain it with unhallowed breath;\nWe gloss it with device of man’s,\nAnd hide thine image underneath.\n\n4. Forgive the sacrilege, and take\nFrom off our souls th’ unworthy stain;\nAnd show us, for thy Son’s dear sake\nThy pure and perfect law again.",
-      "tags": [
-        "LRPM-THEME-FAITH",
-        "LRPM-THEME-SCRIPTURE"
-      ],
       "history": "Printed as hymn 7 in The Christian Hymn Book (1870); source attribution is Briggs.",
       "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
-      "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution."
+      "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution.",
+      "lrpmTags": [
+        "LRPM-THEME-FAITH",
+        "LRPM-THEME-SCRIPTURE"
+      ]
     },
     {
       "id": "en-0018",
@@ -305,13 +305,13 @@
       "meter": "L.P.M.",
       "scripture": "Psalm 119:130",
       "lyrics": "I love the volume of thy word;\nWhat light and joy those leaves afford\nTo souls benighted and distressed!\nThy precepts guide my doubtful way,\nThy fear forbids my feet to stray,\nThy promise leads my heart to rest.\n\n2. Thy threatenings wake my slumbering eyes,\nAnd warn me where my danger lies;\nBut ’tis thy blessed gospel, Lord,\nThat makes my guilty conscience clean,\nConverts my soul, subdues my sin,\nAnd gives a free, but large reward.\n\n3. Who knows the errors of his thoughts?\nMy God, forgive my secret faults,\nAnd from presumptuous sins restrain;\nAccept my poor attempts of praise,\nThat I have read thy book of grace,\nAnd book of nature, not in vain.",
-      "tags": [
-        "LRPM-THEME-SCRIPTURE",
-        "LRPM-THEME-GUIDANCE"
-      ],
       "history": "Printed as hymn 8 in The Christian Hymn Book (1870); attributed to Watts.",
       "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
-      "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution."
+      "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution.",
+      "lrpmTags": [
+        "LRPM-THEME-SCRIPTURE",
+        "LRPM-THEME-GUIDANCE"
+      ]
     },
     {
       "id": "en-0019",
@@ -321,16 +321,15 @@
       "title": "Hail, Sacred Truth!",
       "firstLine": "Hail, sacred truth! whose piercing rays",
       "category": "Scripture",
-      "author": "Not stated in source",
       "meter": "C.M.",
       "lyrics": "Hail, sacred truth! whose piercing rays\nDispel the shades of night,\nDiffusing o’er a sinful world\nThe healing beams of light.\n\n2. Thy word, O Lord, with friendly aid,\nRestores our wandering feet,\nConverts the sorrows of the mind\nTo joys divinely sweet.\n\n3. O, send thy light and truth abroad,\nIn all their radiant blaze;\nAnd bid the admiring world adore\nThe glories of thy grace.",
-      "tags": [
-        "LRPM-THEME-SCRIPTURE",
-        "LRPM-THEME-HOPE"
-      ],
       "history": "Printed as hymn 13 in The Christian Hymn Book (1870). No author attribution is printed with this entry.",
       "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
-      "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution."
+      "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution.",
+      "lrpmTags": [
+        "LRPM-THEME-SCRIPTURE",
+        "LRPM-THEME-HOPE"
+      ]
     },
     {
       "id": "en-0020",
@@ -344,13 +343,13 @@
       "meter": "C.M.",
       "scripture": "Psalm 119:25",
       "lyrics": "O Lord, thy precepts I survey:\nI keep thy law in sight,\nThrough all the business of the day,\nTo form my actions right.\n\n2. My heart in midnight silence cries,\n“How sweet thy comforts be!”\nMy thoughts in holy wonder rise,\nAnd bring their thanks to thee.",
-      "tags": [
-        "LRPM-THEME-GUIDANCE",
-        "LRPM-THEME-FAITH"
-      ],
       "history": "Printed as hymn 17 in The Christian Hymn Book (1870); attributed to Watts.",
       "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
-      "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution."
+      "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution.",
+      "lrpmTags": [
+        "LRPM-THEME-GUIDANCE",
+        "LRPM-THEME-FAITH"
+      ]
     },
     {
       "id": "en-0021",
@@ -363,13 +362,13 @@
       "author": "Isaac Watts",
       "meter": "S.M.",
       "lyrics": "Behold! the lofty sky\nDeclares its maker, God;\nAnd all his starry works, on high,\nProclaim his power abroad.\n\n2. The darkness and the light\nStill keep their course the same;\nWhile night to day, and day to night,\nDivinely teach his name.\n\n3. In every different land,\nTheir general voice is known;\nThey show the wonders of his hand,\nAnd orders of his throne.\n\n4. Ye Christian lands! rejoice;\nHere he reveals his word;\nWe are not left to nature’s voice,\nTo bid us know the Lord.",
-      "tags": [
-        "LRPM-THEME-CREATION",
-        "LRPM-THEME-PRAISE"
-      ],
       "history": "Printed as hymn 19 in The Christian Hymn Book (1870); attributed to Watts.",
       "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
-      "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution."
+      "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution.",
+      "lrpmTags": [
+        "LRPM-THEME-CREATION",
+        "LRPM-THEME-PRAISE"
+      ]
     },
     {
       "id": "en-0022",
@@ -379,16 +378,15 @@
       "title": "My Bible! Book Divine",
       "firstLine": "My Bible! book divine!",
       "category": "Scripture",
-      "author": "Not stated in source",
       "meter": "7s",
       "lyrics": "My Bible! book divine!\nPrecious treasure! thou art mine:\nMine to tell me whence I came;\nMine to teach me what I am;\n\n2. Mine to chide me when I rove;\nMine to show a Saviour’s love;\nMine thou art to guide and guard;\nMine to punish or reward;\n\n3. Mine to comfort in distress,\nSuffering in this wilderness;\nMine to show, by living faith,\nMan can triumph over death;\n\n4. Mine to tell of joys to come,\nAnd the rebel sinner’s doom:\nO thou holy book divine!\nPrecious treasure thou art mine!",
-      "tags": [
-        "LRPM-THEME-SCRIPTURE",
-        "LRPM-THEME-FAITH"
-      ],
       "history": "Printed as hymn 20 in The Christian Hymn Book (1870). No author attribution is printed with this entry.",
       "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
-      "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution."
+      "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution.",
+      "lrpmTags": [
+        "LRPM-THEME-SCRIPTURE",
+        "LRPM-THEME-FAITH"
+      ]
     },
     {
       "id": "en-0023",
@@ -398,16 +396,15 @@
       "title": "Book of Grace and Book of Glory",
       "firstLine": "Book of grace, and book of glory!",
       "category": "Hope",
-      "author": "Not stated in source",
       "meter": "8s, 7 & 4",
       "lyrics": "Book of grace, and book of glory!\nGift of God to age and youth;\nWondrous in thy sacred story,\nBright, bright with truth.\n\n2. Book of love! in accents tender,\nSpeaking unto such as we;\nMay it lead us, Lord, to render\nAll, all to thee.\n\n3. Book of hope! the spirit sighing,\nConsolation finds in thee;\nAs it hears the Saviour crying—\n“Come, come to me.”\n\n4. Book of life! when we reposing,\nBid farewell to friends we love\nGive us for the life then closing,\nLife, life above.",
-      "tags": [
-        "LRPM-THEME-HOPE",
-        "LRPM-THEME-SCRIPTURE"
-      ],
       "history": "Printed as hymn 21 in The Christian Hymn Book (1870). No author attribution is printed with this entry.",
       "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
-      "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution."
+      "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution.",
+      "lrpmTags": [
+        "LRPM-THEME-HOPE",
+        "LRPM-THEME-SCRIPTURE"
+      ]
     },
     {
       "id": "en-0024",
@@ -417,16 +414,15 @@
       "title": "The Family Bible",
       "firstLine": "How painfully pleasing the fond recollection",
       "category": "Family",
-      "author": "Not stated in source",
       "meter": "12s & 11s",
       "lyrics": "How painfully pleasing the fond recollection\nOf youthful connections and innocent joy,\nWhen blessed with parental advice and affection,\nSurrounded with mercies—with peace from on high!\n\nI still view the chairs of my father and mother,\nThe seats of their offspring as ranged on each hand;\nAnd that richest of books which excelled every other,\nThe family Bible that lay on the stand:\nThe old-fashioned Bible, the dear blesséd Bible,\nThe family Bible that lay on the stand.\n\n2. That Bible, the volume of God’s inspiration,\nAt morn and at evening could yield us delight;\nAnd the prayer of our sire was a sweet invocation\nFor mercy by day and for safety through night;\n\nOur hymn of thanksgiving with harmony swelling,\nAll warm from the heart of the family band,\nHas raised us from earth to that rapturous dwelling\nDescribed in the Bible that lay on the stand:\nThe old-fashioned Bible, the dear blesséd Bible,\nThe family Bible that lay on the stand.\n\n3. Ye scenes of tranquillity, long have we parted,\nMy hopes almost gone, and my parents no more:\nIn sorrow and sadness I live broken-hearted,\nAnd wander unknown on a far distant shore;\n\nYet how can I doubt a dear Saviour’s protection,\nForgetful of gifts from his bountiful hand!\nO let me with patience receive his correction,\nAnd think of the Bible that lay on the stand:\nThe old-fashioned Bible, the dear blesséd Bible,\nThe family Bible that lay on the stand.",
-      "tags": [
-        "LRPM-THEME-FAMILY",
-        "LRPM-THEME-SCRIPTURE"
-      ],
       "history": "Printed as hymn 23 in The Christian Hymn Book (1870). The source entry does not show an author attribution.",
       "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
-      "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution."
+      "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution.",
+      "lrpmTags": [
+        "LRPM-THEME-FAMILY",
+        "LRPM-THEME-SCRIPTURE"
+      ]
     },
     {
       "id": "en-0025",
@@ -439,13 +435,13 @@
       "author": "Isaac Watts",
       "meter": "L.M.",
       "lyrics": "Praise ye the Lord! ’tis good to raise\nOur hearts and voices in his praise:\nHis nature and his works invite\nTo make this duty our delight.\n\n2. Great is the Lord! and great his might,\nAnd all his glories infinite:\nHis wisdom vast, and knows no bound;\nA deep where all our thoughts are drowned.\n\n3. He loves the meek, rewards the just,\nHumbles the wicked in the dust,\nMelts and subdues the stubborn soul,\nAnd makes the broken spirit whole.\n\n4. His saints are precious in his sight;\nHe views his children with delight;\nHe sees their hope, he knows their fear,\nApproves and loves his image there.",
-      "tags": [
-        "LRPM-THEME-PRAISE",
-        "LRPM-THEME-ADORATION"
-      ],
       "history": "Printed as hymn 24 in The Christian Hymn Book (1870); attributed to Watts.",
       "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
-      "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution."
+      "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution.",
+      "lrpmTags": [
+        "LRPM-THEME-PRAISE",
+        "LRPM-THEME-ADORATION"
+      ]
     },
     {
       "id": "en-0026",
@@ -459,13 +455,13 @@
       "meter": "L.M.",
       "scripture": "Psalm 90:2",
       "lyrics": "Ere mountains reared their forms sublime,\nOr heaven and earth in order stood—\nBefore the birth of ancient time,\nFrom everlasting thou art God.\n\n2. A thousand ages, in their flight,\nWith thee are as a fleeting day;\nPast, present, future, to thy sight\nAt once their various scenes display.\n\n3. But our brief life’s a shadowy dream,\nA passing thought, that soon is o’er,\nThat fades with morning’s earliest beam,\nAnd fills the musing mind no more.\n\n4. To us, O Lord, the wisdom give\nEach passing moment so to spend,\nThat we at length with thee may live,\nWhere life and bliss shall never end.",
-      "tags": [
-        "LRPM-THEME-ADORATION",
-        "LRPM-THEME-ETERNITY"
-      ],
       "history": "Printed as hymn 25 in The Christian Hymn Book (1870); the source credits F. Lyte.",
       "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
-      "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution."
+      "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution.",
+      "lrpmTags": [
+        "LRPM-THEME-ADORATION",
+        "LRPM-THEME-ETERNITY"
+      ]
     },
     {
       "id": "en-0027",
@@ -475,16 +471,15 @@
       "title": "Father of Spirits! Nature's God",
       "firstLine": "Father of spirits! nature’s God,",
       "category": "Worship",
-      "author": "Not stated in source",
       "meter": "L.M.",
       "lyrics": "Father of spirits! nature’s God,\nOur inmost thoughts are known to thee:\nThou, Lord, canst hear each idle word,\nAnd every private action see.\n\n2. Could we, on morning’s swiftest wings,\nPursue our flight through trackless air,\nOr dive beneath deep ocean’s springs,\nThy presence still would meet us there.\n\n3. In vain may guilt attempt to fly,\nConcealed beneath the pall of night:\nOne glance from thy all-piercing eye,\nCan kindle darkness into light.\n\n4. Search thou our hearts, and there destroy\nEach evil thought, each secret sin,\nAnd fit us for those realms of joy\nWhere naught impure shall enter in.",
-      "tags": [
-        "LRPM-THEME-WORSHIP",
-        "LRPM-THEME-OMNIPRESENCE"
-      ],
       "history": "Printed as hymn 27 in The Christian Hymn Book (1870). No author attribution is printed with this entry.",
       "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
-      "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution."
+      "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution.",
+      "lrpmTags": [
+        "LRPM-THEME-WORSHIP",
+        "LRPM-THEME-OMNIPRESENCE"
+      ]
     },
     {
       "id": "en-0028",
@@ -498,13 +493,13 @@
       "meter": "L.M.",
       "scripture": "Psalm 96:10",
       "lyrics": "Jehovah reigns; his throne is high;\nHis robes are light and majesty;\nHis glory shines with beams so bright\nNo mortal can sustain the sight.\n\n2. His terrors keep the world in awe;\nHis justice guards his holy law;\nHis love reveals a smiling face.\nHis truth and promise seal the grace.\n\n3. Through all his works his wisdom shines,\nAnd baffles Satan’s deep designs;\nHis power is sovereign to fulfill\nThe noblest counsels of his will.\n\n4. And will this glorious Lord descend\nTo be my father and my friend?\nThen let my songs with angels join;\nHeaven is secure, if God be mine.",
-      "tags": [
-        "LRPM-THEME-PRAISE",
-        "LRPM-THEME-KINGSHIP"
-      ],
       "history": "Printed as hymn 28 in The Christian Hymn Book (1870); attributed to Watts.",
       "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
-      "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution."
+      "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution.",
+      "lrpmTags": [
+        "LRPM-THEME-PRAISE",
+        "LRPM-THEME-KINGSHIP"
+      ]
     },
     {
       "id": "en-0029",
@@ -518,13 +513,13 @@
       "meter": "L.M.",
       "scripture": "Psalm 100",
       "lyrics": "With one consent let all the earth\nTo God their cheerful voices raise;\nGlad homage pay, with awful mirth,\nAnd sing before him songs of praise:\n\n2. Convinced that he is God alone,\nFrom whom both we and all proceed;\nWe, whom he chooses for his own,\nThe flock that he vouchsafes to keep.\n\n3. O, enter, then, his temple gate,\nThence to his courts devoutly press;\nAnd still your grateful hymns repeat,\nAnd still his name with praises bless.\n\n4. For he’s the Lord supremely good,\nHis mercy is for ever sure;\nHis truth, which always firmly stood,\nTo endless ages shall endure.",
-      "tags": [
-        "LRPM-THEME-PRAISE",
-        "LRPM-THEME-THANKSGIVING"
-      ],
       "history": "Printed as hymn 29 in The Christian Hymn Book (1870); attributed to Doddridge.",
       "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
-      "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution."
+      "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution.",
+      "lrpmTags": [
+        "LRPM-THEME-PRAISE",
+        "LRPM-THEME-THANKSGIVING"
+      ]
     },
     {
       "id": "en-0030",
@@ -538,13 +533,13 @@
       "meter": "L.M.",
       "scripture": "Romans 11:36",
       "lyrics": "O source divine, and life of all,\nThe fount of being’s wondrous sea!\nThy depth would every heart appall,\nThat saw not love supreme in thee.\n\n2. We shrink before thy vast abyss,\nWhere worlds on worlds eternal brood;\nWe know thee truly but in this—\nThat thou bestowest all our good.\n\n3. And so, ’mid boundless time and space,\nO grant us still in thee to dwell,\nAnd through the ceaseless web to trace\nThy presence working all things well!",
-      "tags": [
-        "LRPM-THEME-WORSHIP",
-        "LRPM-THEME-ADORATION"
-      ],
       "history": "Printed as hymn 30 in The Christian Hymn Book (1870); attributed to Sterling.",
       "source": "The Christian Hymn Book (1870), Project Gutenberg eBook #46041",
-      "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution."
+      "rightsStatus": "Historic 1870 source; confirm territorial status before commercial redistribution.",
+      "lrpmTags": [
+        "LRPM-THEME-WORSHIP",
+        "LRPM-THEME-ADORATION"
+      ]
     }
   ]
 }
