@@ -132,6 +132,7 @@ private fun LrpmHymnalApp(authCallbackVersion: Int) {
         }
     }
     var selectedLanguage by remember { mutableStateOf(prefs.getString("app_language", "English") ?: "English") }
+    var selectedHymnLanguage by remember { mutableStateOf("English") }
     var pendingLanguage by remember { mutableStateOf("English") }
     var languageDialog by remember { mutableStateOf(false) }
     var selectedHymn by remember { mutableStateOf<Hymn?>(null) }
@@ -178,7 +179,7 @@ private fun LrpmHymnalApp(authCallbackVersion: Int) {
                     onBack = { screen = Screen.MAIN }
                 )
                 Screen.HYMNS_LIST -> HymnsScreen(
-                    language = selectedLanguage, search = search, onSearch = { search = it },
+                    language = selectedHymnLanguage, search = search, onSearch = { search = it },
                     category = selectedCategory, onCategory = { selectedCategory = it },
                     hymns = hymns, favorites = favorites,
                     onOpen = { selectedHymn = it; screen = Screen.HYMN_DETAIL },
@@ -226,6 +227,7 @@ private fun LrpmHymnalApp(authCallbackVersion: Int) {
                     onTab = { selectedTab = it },
                     onOpenSettings = { pendingLanguage = selectedLanguage; screen = Screen.SETTINGS },
                     onOpenHymns = { screen = Screen.HYMNS_LIST },
+                    onSelectHymnLanguage = { selectedHymnLanguage = it; selectedCategory = "All"; search = ""; screen = Screen.HYMNS_LIST },
                     onOpenSignIn = { screen = Screen.ACCOUNT },
                     hasPlayer = hasOpenedPlayer,
                     isPlaying = playing,
@@ -302,7 +304,7 @@ private fun SplashScreen(message: String, displayName: String?, variant: Int) {
 @Composable
 private fun MainShell(
     selectedTab: Tab, onTab: (Tab) -> Unit, onOpenSettings: () -> Unit,
-    onOpenHymns: () -> Unit, onOpenSignIn: () -> Unit,
+    onOpenHymns: () -> Unit, onSelectHymnLanguage: (String) -> Unit, onOpenSignIn: () -> Unit,
     hasPlayer: Boolean, isPlaying: Boolean, onPlayer: () -> Unit, favoritesCount: Int,
     isSignedIn: Boolean, memberId: String?, accountName: String?, accountEmail: String?,
     guestId: String?, onLogout: () -> Unit
@@ -338,7 +340,7 @@ private fun MainShell(
         Column(Modifier.fillMaxSize().padding(padding)) {
             when (selectedTab) {
                 Tab.HOME -> HomeScreen(onOpenHymns, onOpenSettings, favoritesCount)
-                Tab.HYMNS -> HymnsLanding(onOpenHymns)
+                Tab.HYMNS -> HymnsLanding(onSelectHymnLanguage)
                 Tab.GIDEON_AI -> GideonAiScreen()
                 Tab.PROFILE -> ProfileScreen(
                     onOpenSettings, favoritesCount, onOpenSignIn, isSignedIn,
@@ -417,25 +419,34 @@ private fun HomeScreen(onHymns: () -> Unit, onSettings: () -> Unit, favorites: I
 }
 
 @Composable
-private fun HymnsLanding(onBrowse: () -> Unit) {
+private fun HymnsLanding(onBrowse: (String) -> Unit) {
     Column(Modifier.fillMaxSize().padding(22.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
         Text("Hymns", color = Navy, fontSize = 28.sp, fontWeight = FontWeight.Bold)
         Text("Choose a language to explore its own verified collection. The app will never substitute a hymn from another language.", color = Muted)
         listOf("English", "Twi", "Ewe", "Ga").forEach { language ->
             Surface(
-                modifier = Modifier.fillMaxWidth().clickable(onClick = onBrowse),
+                modifier = Modifier.fillMaxWidth().clickable { onBrowse(language) },
                 shape = RoundedCornerShape(18.dp), color = Color.White,
                 border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .35f))
             ) {
                 Row(Modifier.padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Filled.LibraryMusic, null, tint = Gold)
                     Spacer(Modifier.width(14.dp))
-                    Text(language, Modifier.weight(1f), color = Navy, fontWeight = FontWeight.SemiBold)
+                    Column(Modifier.weight(1f)) {
+                        Text(language, color = Navy, fontWeight = FontWeight.SemiBold)
+                        Text("Verified collection · ready for approved hymns", color = Muted, fontSize = 10.sp)
+                    }
                     Icon(Icons.Filled.ChevronRight, null, tint = Muted)
                 }
             }
         }
-        Text("Hymn content is added only after source and wording have been verified by the ministry.", color = Muted, fontSize = 12.sp)
+        Surface(color = Color(0xFFF4EBD8), shape = RoundedCornerShape(16.dp)) {
+            Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Filled.Verified, null, tint = Color(0xFF9A7437))
+                Spacer(Modifier.width(10.dp))
+                Text("Each language stays separate. Hymn wording, author, composer and year are shown only when verified.", color = Ink, fontSize = 12.sp)
+            }
+        }
     }
 }
 
