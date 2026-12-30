@@ -1,6 +1,9 @@
 package org.lrpm.hymnal
 
 import android.os.Bundle
+import android.content.Intent
+import android.content.ClipData
+import android.content.ClipboardManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
@@ -252,6 +255,21 @@ private fun LrpmHymnalApp(authCallbackVersion: Int) {
                     HymnDetailScreen(hymn, favorites.contains(hymn.id),
                         onFavorite = { if (favorites.contains(hymn.id)) favorites.remove(hymn.id) else favorites.add(hymn.id) },
                         onListen = { hasOpenedPlayer = true; playing = true; screen = Screen.PLAYER },
+                        onShare = {
+                            val shareText = buildString {
+                                append(hymn.title).append("\n\n").append(hymn.lyrics)
+                                hymn.author?.let { append("\n\nAuthor: ").append(it) }
+                                hymn.composer?.let { append("\nComposer: ").append(it) }
+                                hymn.tune?.let { append("\nTune: ").append(it) }
+                                hymn.scriptureReference?.let { append("\nScripture: ").append(it) }
+                                append("\n\nLRPM HYMNAL · LIFE RESTORATION POWER MINISTRY")
+                            }
+                            context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_TEXT, shareText) }, "Share hymn"))
+                        },
+                        onCopy = {
+                            val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as ClipboardManager
+                            clipboard.setPrimaryClip(ClipData.newPlainText(hymn.title, hymn.title + "\n\n" + hymn.lyrics))
+                        },
                         onBack = { screen = Screen.HYMNS_LIST })
                 } ?: run { screen = Screen.HYMNS_LIST }
                 Screen.ACCOUNT -> AccountScreen(
@@ -812,15 +830,24 @@ private fun HymnsScreen(
 }
 
 @Composable
-private fun HymnDetailScreen(hymn: Hymn, favorite: Boolean, onFavorite: () -> Unit, onListen: () -> Unit, onBack: () -> Unit) {
+private fun HymnDetailScreen(hymn: Hymn, favorite: Boolean, onFavorite: () -> Unit, onListen: () -> Unit, onShare: () -> Unit, onCopy: () -> Unit, onBack: () -> Unit) {
+    var lyricFontSize by remember(hymn.id) { mutableFloatStateOf(16f) }
     Column(Modifier.fillMaxSize().verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(22.dp)) {
         IconButton(onClick = onBack) { Icon(Icons.Filled.ArrowBack, "Back") }
         Spacer(Modifier.height(16.dp))
         Text(hymn.language.uppercase(), color = Gold, fontWeight = FontWeight.Bold, letterSpacing = 1.5.sp)
         Text(hymn.title, color = Navy, fontSize = 27.sp, fontWeight = FontWeight.Bold)
         Spacer(Modifier.height(24.dp))
-        Text("Hymn text", color = Navy, fontWeight = FontWeight.Bold)
-        Text(hymn.lyrics.ifBlank { "Approved lyrics will appear here when the ministry's source text has been supplied and verified." }, color = if (hymn.lyrics.isBlank()) Muted else Ink, modifier = Modifier.padding(top = 8.dp), lineHeight = 25.sp)
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text("Hymn text", color = Navy, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+            Text("${lyricFontSize.toInt()} sp", color = Muted, fontSize = 10.sp)
+        }
+        Slider(value = lyricFontSize, onValueChange = { lyricFontSize = it }, valueRange = 14f..28f, modifier = Modifier.fillMaxWidth())
+        Text(hymn.lyrics.ifBlank { "Approved lyrics will appear here when the ministry's source text has been supplied and verified." }, color = if (hymn.lyrics.isBlank()) Muted else Ink, modifier = Modifier.padding(top = 8.dp), fontSize = lyricFontSize.sp, lineHeight = (lyricFontSize * 1.55f).sp)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedButton(onClick = onCopy, modifier = Modifier.weight(1f)) { Icon(Icons.Filled.ContentCopy, null); Spacer(Modifier.width(5.dp)); Text("Copy lyrics") }
+            OutlinedButton(onClick = onShare, modifier = Modifier.weight(1f)) { Icon(Icons.Filled.Share, null); Spacer(Modifier.width(5.dp)); Text("Share hymn") }
+        }
         Spacer(Modifier.height(28.dp))
         Divider(color = Gold.copy(alpha = .45f), thickness = 1.dp)
         Spacer(Modifier.height(18.dp))
