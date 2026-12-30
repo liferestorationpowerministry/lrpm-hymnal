@@ -1,1 +1,19 @@
-{"language":"Twi","hymns":[]}
+{
+  "language": "Twi",
+  "hymns": [
+    {
+      "id": "twi-0001",
+      "number": "PHB 791",
+      "title": "Ɔhɔho ne Mamfrani",
+      "firstLine": "Ɔhɔho ne mamfrani na meyɛ wɔ fam ha.",
+      "category": "Faith",
+      "author": "Theophilus Opoku",
+      "year": "c. 1884",
+      "scripture": "Hebrews 11:13–16",
+      "source": "Presbyterian Hymn Book (PHB 791); text cross-checked against a 2024 funeral-program transcription and biographical records of Theophilus Opoku.",
+      "history": "Theophilus Opoku composed this Twi pilgrimage hymn after his journey to Salaga, around 1884. It describes the Christian as a stranger on earth whose true home is with God. The spelling has been normalized for modern Twi reading.",
+      "rightsStatus": "Historical public-domain text; author died in 1913.",
+      "lyrics": "Ɔhɔho ne mamfrani\nna meyɛ wɔ fam ha.\nM'asase mmɛn ha baabi,\nminni fie pa wɔ ha.\nOhaw, ɔbrɛ, amane\nna yɛde tu ha kwan;\nn'asoro hɔ na Nyame\nbɛma m'ahome sann.\n\nSo mamfi me mmofraase\nmanhyia haw ne brɛ,\nahoguan ne amane,\nɔko ne ɔpere?\nMannya nea me kɔndɔ,\nm'ani anwie gye;\nenti mema m'anan so\nna mentena ha menkyɛ.\n\nƐha amane kwan no,\nbebree adi so kan;\nOnyame adiyifo,\nne ne man mu mpanyin.\nBoasetɔ ne gyidi\nna wɔde tuu wɔn kwan;\nna wɔn akyi na medi\nwɔ nkwa ne wu nyinaa.\n\nKae Abraham akwantu,\nna kae ne nhyira bi!\nƆhɔho ne mamfrani,\nna sua no yɛ bi.\nAtamfo no, di wɔn so;\namane no fa mu.\nOsraani pa nokwafo\nbɛdi nkonim daa.\n\nEnti meremia so\nmakodu kwan n'ase.\nNea seseɛ maso yi,\nɛnyɛ me fi no nen.\nOnyankopɔn kuro no,\nsoro Yerusalem,\nhann ne ɔdɔ kuro no,\nm'ahomefi fi no nen."
+    }
+  ]
+}
