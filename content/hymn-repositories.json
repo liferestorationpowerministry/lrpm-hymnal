@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "generatedAt": "2026-12-30",
-  "note": "Source discovery and cataloguing only. Do not bundle third-party lyric text or audio until the exact item’s rights are cleared for Ghana and LRPM distribution.",
+  "note": "The four collections are separate offline JSON assets. LRPM assigns all app hymn numbers and identifiers; source hymn numbers and repository IDs never become LRPM tags. Source discovery is not the same as permission to redistribute.",
   "collections": [
     {
       "language": "English",
       "appAsset": "app/src/main/assets/hymns/en.json",
-      "currentlyBundled": 12,
+      "currentlyBundled": 30,
       "discovered": {
         "source": "ChurchApps WorshipCommonsContent",
         "url": "https://github.com/ChurchApps/WorshipCommonsContent",
@@ -14,7 +14,7 @@
         "publicDomainLabelledInUS": 518,
         "publicDomainMidiFiles": 507
       },
-      "status": "Large source catalog identified. 507 exact hymn MIDI tracks indexed separately. Lyrics are not imported in bulk until Ghana rights checks are completed."
+      "status": "30 offline English hymns are bundled with LRPM-assigned hymn numbers and LRPM-HYMN-EN identifiers. The 507-track MIDI catalogue remains an index, not a playable player."
     },
     {
       "language": "Twi",
@@ -26,7 +26,7 @@
         "reportedHymnRecords": 770,
         "licenseFile": "MIT"
       },
-      "status": "Dataset discovered. MIT repository licence does not by itself prove the compiler owns every underlying hymnal translation. Obtain rights-holder confirmation before importing all lyrics."
+      "status": "1 offline Twi hymn is bundled with an LRPM-assigned hymn number and LRPM-HYMN-TW identifier. The 770-record source dataset is not bulk imported until underlying translation rights are verified."
     },
     {
       "language": "Ewe",

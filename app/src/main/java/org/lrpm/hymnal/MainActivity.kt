@@ -103,6 +103,7 @@ private enum class Screen { MAIN, SCRIPTURE, SETTINGS, LISTENING_SETTINGS, HYMNS
 private data class Hymn(
     val id: String,
     val number: String? = null,
+    val lrpmTag: String? = null,
     val title: String,
     val firstLine: String,
     val language: String,
@@ -237,6 +238,7 @@ private fun LrpmHymnalApp(authCallbackVersion: Int, passwordRecoveryLink: Boolea
                             Hymn(
                                 id = item.optString("id", "$code-${index + 1}"),
                                 number = item.optString("number").takeIf { it.isNotBlank() },
+                                lrpmTag = item.optString("lrpmTag").takeIf { it.isNotBlank() },
                                 title = title,
                                 firstLine = item.optString("firstLine", lyrics.lineSequence().firstOrNull().orEmpty()),
                                 language = language,
@@ -938,8 +940,6 @@ private fun HomeScreen(
                             Text(listOfNotNull(featuredHymn.number?.let { "No. $it" }, featuredHymn.title).joinToString(" · "), color = Navy, fontWeight = FontWeight.Bold, fontSize = 15.sp)
                             Text("${featuredHymn.language} · ${featuredHymn.category}", color = Muted, fontSize = 10.sp)
                             Text(featuredHymn.firstLine, color = Ink, fontSize = 11.sp, maxLines = 2)
-                            val credits = listOfNotNull(featuredHymn.author, featuredHymn.composer).distinct()
-                            if (credits.isNotEmpty()) Text(credits.joinToString(" · "), color = Muted, fontSize = 9.sp)
                         }
                         Icon(Icons.Filled.ChevronRight, null, tint = Muted)
                     }
@@ -1341,7 +1341,7 @@ private fun HymnsScreen(
         (category == "Favorites" || it.language == language) && (category == "All" || (category == "Favorites" && favorites.contains(it.id)) || it.category == category) &&
             (matchesQuery(it.title) || matchesQuery(it.firstLine) || matchesQuery(it.number) || matchesQuery(it.author) ||
                 matchesQuery(it.composer) || matchesQuery(it.tune) || matchesQuery(it.scriptureReference) ||
-                matchesQuery(it.translator) || matchesQuery(it.source) || matchesQuery(it.year) || matchesQuery(it.history) || matchesQuery(it.category) || matchesQuery(it.lyrics)) &&
+                matchesQuery(it.translator) || matchesQuery(it.source) || matchesQuery(it.year) || matchesQuery(it.history) || matchesQuery(it.category) || matchesQuery(it.lrpmTag) || matchesQuery(it.lyrics)) &&
             when (metadataFilter) {
                 "Has lyrics" -> it.lyrics.isNotBlank()
                 "Has author" -> !it.author.isNullOrBlank()
@@ -1636,8 +1636,10 @@ private fun HymnDetailScreen(hymn: Hymn, favorite: Boolean, canPrevious: Boolean
         Text("Hymn information", color = Navy, fontWeight = FontWeight.Bold, fontSize = 17.sp)
         Text(hymn.category, color = Muted, fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))
         MetadataLine("Hymn number", hymn.number)
+        val lrpmLanguageCode = when (hymn.language) { "English" -> "EN"; "Twi" -> "TW"; "Ewe" -> "EW"; "Ga" -> "GA"; else -> hymn.language.take(2).uppercase() }
+        val lrpmTag = hymn.lrpmTag ?: "LRPM-HYMN-$lrpmLanguageCode-${(hymn.number ?: "1").padStart(4, '0')}"
         Surface(color = Color(0xFFF4EBD8), shape = RoundedCornerShape(10.dp), modifier = Modifier.padding(top = 8.dp)) {
-            Text("LRPM-HYMN-${hymn.number ?: hymn.id}", color = Color(0xFF795B2C), fontSize = 10.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp))
+            Text(lrpmTag, color = Color(0xFF795B2C), fontSize = 10.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp))
         }
         MetadataLine("Author", hymn.author)
         MetadataLine("Composer", hymn.composer)
