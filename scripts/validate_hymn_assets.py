@@ -1,4 +1,4 @@
-import json, pathlib, sys
+import json, pathlib, re, sys
 root = pathlib.Path("app/src/main/assets/hymns")
 expected = {"en": "EN", "twi": "TW", "ewe": "EW", "ga": "GA"}
 errors = []
@@ -9,15 +9,18 @@ for filename, code in expected.items():
         hymns = doc["hymns"]
         ids = [h.get("id") for h in hymns]
         tags = [h.get("lrpmTag") for h in hymns]
+        numbers = [h.get("number") for h in hymns]
         if len(ids) != len(set(ids)): errors.append(f"{filename}: duplicate hymn ids")
         if len(tags) != len(set(tags)): errors.append(f"{filename}: duplicate LRPM tags")
+        if len(numbers) != len(set(numbers)): errors.append(f"{filename}: duplicate hymn numbers")
         for index, hymn in enumerate(hymns, 1):
             if not hymn.get("title","").strip(): errors.append(f"{filename} #{index}: missing title")
             if len(hymn.get("lyrics","").strip()) < 40: errors.append(f"{filename} #{index}: missing/incomplete lyrics")
-            if not hymn.get("lrpmTag","").startswith(f"LRPM-HYMN-{code}-"): errors.append(f"{filename} #{index}: invalid LRPM tag")
+            if not re.fullmatch(rf"LRPM\\.HYMN\\.{code}\\.\\d{{3,}}", hymn.get("lrpmTag","")): errors.append(f"{filename} #{index}: invalid uppercase LRPM hymn tag")
             if not hymn.get("lrpmTags"): errors.append(f"{filename} #{index}: missing LRPM theme tags")
+            if any(tag != tag.upper() for tag in hymn.get("lrpmTags", [])): errors.append(f"{filename} #{index}: theme tag is not uppercase")
     except Exception as exc:
         errors.append(f"{filename}: {exc}")
 if errors:
-    print("\n".join(errors)); sys.exit(1)
+    print("\\n".join(errors)); sys.exit(1)
 print("Hymn asset validation passed.")
