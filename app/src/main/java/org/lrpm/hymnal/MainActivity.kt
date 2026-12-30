@@ -90,7 +90,6 @@ private fun LrpmHymnalApp(authCallbackVersion: Int) {
     var memberNumber by remember { mutableStateOf<String?>(null) }
     var accountName by remember { mutableStateOf(LrpmAccountService.currentFullName()) }
     var accountEmail by remember { mutableStateOf(LrpmAccountService.currentEmail()) }
-    var accountPhone by remember { mutableStateOf(LrpmAccountService.currentPhoneNumber()) }
     val scope = rememberCoroutineScope()
     var showSplash by remember { mutableStateOf(true) }
     val splashMessages = listOf(
@@ -101,7 +100,10 @@ private fun LrpmHymnalApp(authCallbackVersion: Int) {
         "Worship in spirit and in truth.",
         "The joy of the Lord is your strength."
     )
-    val splashMessage = splashMessages[(prefs.getInt("splash_entry_count", 0) + (guestId?.length ?: accountName?.length ?: 0)) % splashMessages.size]
+    val entryNumber = prefs.getInt("splash_entry_count", 0)
+    val identityKey = if (signedIn) LrpmAccountService.currentUserId().orEmpty() else guestId ?: "visitor"
+    val splashVariant = Math.floorMod(identityKey.hashCode() + entryNumber, 5)
+    val splashMessage = splashMessages[Math.floorMod(identityKey.hashCode() + entryNumber, splashMessages.size)]
     LaunchedEffect(Unit) {
         prefs.edit().putInt("splash_entry_count", prefs.getInt("splash_entry_count", 0) + 1).apply()
         if (signedIn) {
@@ -150,7 +152,7 @@ private fun LrpmHymnalApp(authCallbackVersion: Int) {
     ) {
         Box(Modifier.fillMaxSize().background(Ivory)) {
             if (showSplash) {
-                SplashScreen(message = splashMessage, displayName = accountName ?: if (guestId != null) "Guest worshipper" else null)
+                SplashScreen(message = splashMessage, displayName = accountName ?: if (guestId != null) "Guest worshipper" else null, variant = splashVariant)
             } else when (screen) {
                 Screen.SETTINGS -> SettingsScreen(
                     selectedLanguage, pendingLanguage,
@@ -180,7 +182,6 @@ private fun LrpmHymnalApp(authCallbackVersion: Int) {
                         prefs.edit().remove("guest_id").apply()
                         accountName = LrpmAccountService.currentFullName()
                         accountEmail = LrpmAccountService.currentEmail()
-                        accountPhone = LrpmAccountService.currentPhoneNumber()
                         screen = Screen.MAIN
                         selectedTab = Tab.PROFILE
                         scope.launch { runCatching { LrpmAccountService.currentMemberNumber()?.let { memberNumber = it.toString() } } }
@@ -217,7 +218,6 @@ private fun LrpmHymnalApp(authCallbackVersion: Int) {
                     memberId = memberNumber?.let { "LRPM-" + it.padStart(6, '0') },
                     accountName = accountName,
                     accountEmail = accountEmail,
-                    accountPhone = accountPhone,
                     guestId = guestId,
                     onLogout = {
                         scope.launch {
@@ -225,8 +225,7 @@ private fun LrpmHymnalApp(authCallbackVersion: Int) {
                             signedIn = false
                             accountName = null
                             accountEmail = null
-                            accountPhone = null
-                            memberNumber = null
+                                    memberNumber = null
                             guestId = null
                             prefs.edit().remove("guest_id").apply()
                             screen = Screen.ACCOUNT
@@ -249,10 +248,17 @@ private fun LrpmHymnalApp(authCallbackVersion: Int) {
 
 
 @Composable
-private fun SplashScreen(message: String, displayName: String?) {
+private fun SplashScreen(message: String, displayName: String?, variant: Int) {
+    val backgrounds = listOf(
+        listOf(Navy, Color(0xFF102746), Color(0xFF061326)),
+        listOf(Color(0xFF101E38), Color(0xFF314968), Color(0xFF071321)),
+        listOf(Color(0xFF171A32), Color(0xFF55452F), Color(0xFF08172C)),
+        listOf(Color(0xFF0B2630), Color(0xFF214B50), Color(0xFF071923)),
+        listOf(Color(0xFF251A35), Color(0xFF49364F), Color(0xFF0A172B))
+    )
     Box(
         Modifier.fillMaxSize().background(
-            Brush.verticalGradient(listOf(Navy, Color(0xFF102746), Color(0xFF061326)))
+            Brush.verticalGradient(backgrounds[Math.floorMod(variant, backgrounds.size)])
         ),
         contentAlignment = Alignment.Center
     ) {
@@ -283,7 +289,7 @@ private fun MainShell(
     selectedTab: Tab, onTab: (Tab) -> Unit, onOpenSettings: () -> Unit,
     onOpenHymns: () -> Unit, onOpenSignIn: () -> Unit,
     hasPlayer: Boolean, isPlaying: Boolean, onPlayer: () -> Unit, favoritesCount: Int,
-    isSignedIn: Boolean, memberId: String?, accountName: String?, accountEmail: String?, accountPhone: String?,
+    isSignedIn: Boolean, memberId: String?, accountName: String?, accountEmail: String?,
     guestId: String?, onLogout: () -> Unit
 ) {
     Scaffold(
@@ -573,7 +579,7 @@ private fun GideonAiScreen() {
 @Composable
 private fun ProfileScreen(
     onSettings: () -> Unit, favoritesCount: Int, onAccount: () -> Unit,
-    isSignedIn: Boolean, memberId: String?, accountName: String?, accountEmail: String?, accountPhone: String?,
+    isSignedIn: Boolean, memberId: String?, accountName: String?, accountEmail: String?,
     guestId: String?, onLogout: () -> Unit
 ) {
     Column(Modifier.fillMaxSize().padding(22.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -588,7 +594,6 @@ private fun ProfileScreen(
                     Text(accountName ?: if (isSignedIn) "LRPM member" else "Guest worshipper", color = Color.White, fontWeight = FontWeight.Bold)
                     Text(if (isSignedIn) (memberId ?: "Member ID loading…") else (guestId ?: "Guest profile"), color = GoldLight, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
                     if (isSignedIn && !accountEmail.isNullOrBlank()) Text(accountEmail, color = Color.White.copy(alpha = .75f), fontSize = 11.sp)
-                    if (isSignedIn && !accountPhone.isNullOrBlank()) Text(accountPhone, color = Color.White.copy(alpha = .75f), fontSize = 11.sp)
                     Text(if (isSignedIn) "Your account is active on this phone." else "Guest profile saved on this phone.", color = Color.White.copy(alpha = .78f), fontSize = 11.sp)
                 }
             }
