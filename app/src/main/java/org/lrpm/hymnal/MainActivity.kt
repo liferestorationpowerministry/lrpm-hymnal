@@ -573,7 +573,7 @@ private fun GideonAiScreen() {
 @Composable
 private fun ProfileScreen(
     onSettings: () -> Unit, favoritesCount: Int, onAccount: () -> Unit,
-    isSignedIn: Boolean, memberId: String?, accountName: String?, accountEmail: String?,
+    isSignedIn: Boolean, memberId: String?, accountName: String?, accountEmail: String?, accountPhone: String?,
     guestId: String?, onLogout: () -> Unit
 ) {
     Column(Modifier.fillMaxSize().padding(22.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
