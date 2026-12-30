@@ -590,6 +590,10 @@ private fun HomeScreen(onHymns: () -> Unit, onFavorites: () -> Unit, onSelectLan
                         Text("Today’s Scripture", fontWeight = FontWeight.Bold, color = Navy)
                         Text(dailyReading, color = Ink, fontSize = 13.sp)
                         Text("A moment to pause, reflect and sing.", color = Muted, fontSize = 11.sp)
+                        val shareContext = LocalContext.current
+                        TextButton(onClick = {
+                            shareContext.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_TEXT, dailyReading + "\\n\\nLRPM HYMNAL · LIFE RESTORATION POWER MINISTRY") }, "Share Scripture"))
+                        }) { Icon(Icons.Filled.Share, null); Spacer(Modifier.width(5.dp)); Text("Share Scripture") }
                     }
                 }
             }
@@ -605,6 +609,8 @@ private fun HomeWorshipTools() {
     var savedDate by remember { mutableStateOf(prefs.getString("checklist_date", "") ?: "") }
     var worshipChecks by remember { mutableStateOf(if (savedDate == today) prefs.getString("checklist_items", "") ?: "" else "") }
     var intention by remember { mutableStateOf(prefs.getString("worship_intention", "") ?: "") }
+    var focus by remember { mutableStateOf(prefs.getString("worship_focus", "Praise") ?: "Praise") }
+    var reflection by remember { mutableStateOf(prefs.getString("worship_reflection", "") ?: "") }
     var streak by remember { mutableIntStateOf(prefs.getInt("worship_streak", 0)) }
     val tasks = listOf("Read or meditate on Scripture", "Sing or reflect on a hymn", "Spend time in prayer", "Encourage someone today")
     val completed = tasks.count { worshipChecks.split("|").contains(it) }
@@ -651,8 +657,17 @@ private fun HomeWorshipTools() {
         Surface(color = Color(0xFFF4EBD8), shape = RoundedCornerShape(18.dp)) {
             Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("My worship intention", color = Navy, fontWeight = FontWeight.Bold)
-                Text("What would you like to focus on in worship today?", color = Muted, fontSize = 11.sp)
-                OutlinedTextField(value = intention, onValueChange = { intention = it; prefs.edit().putString("worship_intention", it).apply() }, modifier = Modifier.fillMaxWidth(), placeholder = { Text("e.g. Gratitude, faith, healing…") }, minLines = 2, maxLines = 3, shape = RoundedCornerShape(13.dp))
+                Text("Choose a focus for today's worship", color = Muted, fontSize = 11.sp)
+                androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                    items(listOf("Praise", "Gratitude", "Faith", "Hope", "Prayer", "Service", "Peace")) { option ->
+                        FilterChip(selected = focus == option, onClick = { focus = option; prefs.edit().putString("worship_focus", option).apply() }, label = { Text(option, fontSize = 11.sp) })
+                    }
+                }
+                Text("Personal intention", color = Navy, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
+                OutlinedTextField(value = intention, onValueChange = { intention = it; prefs.edit().putString("worship_intention", it).apply() }, modifier = Modifier.fillMaxWidth(), placeholder = { Text("What are you bringing before God today?") }, minLines = 2, maxLines = 3, shape = RoundedCornerShape(13.dp))
+                Text("Reflection journal · saved on this device", color = Navy, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
+                OutlinedTextField(value = reflection, onValueChange = { reflection = it; prefs.edit().putString("worship_reflection", it).apply() }, modifier = Modifier.fillMaxWidth(), placeholder = { Text("Write a thought, prayer or lesson from today…") }, minLines = 3, maxLines = 5, shape = RoundedCornerShape(13.dp))
+                Text("Focus: $focus · Private to this device", color = Muted, fontSize = 10.sp)
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
