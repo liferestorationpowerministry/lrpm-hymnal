@@ -20,10 +20,10 @@
         "LRPM.THEME.PILGRIMAGE"
       ],
       "tags": [
-        "LRPM-THEME-FAITH",
-        "LRPM-THEME-PILGRIMAGE"
+        "LRPM.THEME.FAITH",
+        "LRPM.THEME.PILGRIMAGE"
       ]
     }
   ],
-  "tagScheme": "LRPM-HYMN-{LANG}-{FOUR_DIGIT_NUMBER}; thematic tags use LRPM-THEME-{THEME}."
+  "tagScheme": "LRPM-HYMN-{LANG}-{FOUR_DIGIT_NUMBER}; thematic tags use LRPM.THEME.{THEME}."
 }

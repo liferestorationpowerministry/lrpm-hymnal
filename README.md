@@ -25,13 +25,13 @@ The current Android loader reads these four JSON assets directly:
 
 | Repository | Entries currently loaded |
 |---|---:|
-| English | 12 |
+| English | 635 |
 | Twi | 1 |
 | Ewe | 0 |
 | Ga | 0 |
-| **Total** | **13** |
+| **Total** | **636** |
 
-These counts describe the JSON files read by the current app loader, not the long-term target. The four repositories are **not yet complete**. Do not add unverified lyrics, guessed original hymn numbers, invented authors/composers, or unlicensed translations. Keep each language independent and record source and rights information for each entry.
+These are the current checked-in JSON asset counts (English 635; Twi 1; Ewe 0; Ga 0). They describe repository content, not a device-tested APK count. The English pack includes entries whose source catalogue labels them public domain in the United States; that label is not Ghana-specific legal clearance. Do not claim all 635 are cleared for unrestricted Ghanaian redistribution. Keep each language independent and preserve source, attribution and rights metadata.
 
 ## Implemented in the current source
 
