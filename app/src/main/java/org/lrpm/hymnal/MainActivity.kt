@@ -111,6 +111,7 @@ private data class Hymn(
     val author: String? = null,
     val composer: String? = null,
     val tune: String? = null,
+    val meter: String? = null,
     val scriptureReference: String? = null,
     val translator: String? = null,
     val year: String? = null,
@@ -246,7 +247,8 @@ private fun LrpmHymnalApp(authCallbackVersion: Int, passwordRecoveryLink: Boolea
                                 author = item.optString("author").takeIf { it.isNotBlank() },
                                 composer = item.optString("composer").takeIf { it.isNotBlank() },
                                 tune = item.optString("tune").takeIf { it.isNotBlank() },
-                                scriptureReference = item.optString("scriptureReference").takeIf { it.isNotBlank() },
+                                meter = item.optString("meter").takeIf { it.isNotBlank() },
+                                scriptureReference = item.optString("scriptureReference", item.optString("scripture")).takeIf { it.isNotBlank() },
                                 translator = item.optString("translator").takeIf { it.isNotBlank() },
                                 year = item.optString("year").takeIf { it.isNotBlank() },
                                 source = item.optString("source").takeIf { it.isNotBlank() },
@@ -1644,6 +1646,7 @@ private fun HymnDetailScreen(hymn: Hymn, favorite: Boolean, canPrevious: Boolean
         MetadataLine("Author", hymn.author)
         MetadataLine("Composer", hymn.composer)
         MetadataLine("Tune", hymn.tune)
+        MetadataLine("Meter", hymn.meter)
         MetadataLine("Scripture reference", hymn.scriptureReference)
         MetadataLine("Translator", hymn.translator)
         MetadataLine("Year", hymn.year)
