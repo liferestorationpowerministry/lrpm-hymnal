@@ -730,6 +730,10 @@ private fun HymnsScreen(
                 "Has composer" -> !it.composer.isNullOrBlank()
                 "Has tune" -> !it.tune.isNullOrBlank()
                 "Has Scripture" -> !it.scriptureReference.isNullOrBlank()
+                "Has history" -> !it.history.isNullOrBlank()
+                "Has source" -> !it.source.isNullOrBlank()
+                "Has number" -> !it.number.isNullOrBlank()
+                "Has translator" -> !it.translator.isNullOrBlank()
                 else -> true
             }
     }
@@ -743,6 +747,11 @@ private fun HymnsScreen(
         "Year (oldest)" -> filtered.sortedBy { it.year?.toIntOrNull() ?: Int.MAX_VALUE }
         "Longest lyrics" -> filtered.sortedByDescending { it.lyrics.length }
         "Shortest lyrics" -> filtered.sortedBy { it.lyrics.length }
+        "Most verses" -> filtered.sortedByDescending { it.lyrics.split(Regex("\\n\\s*\\n")).size }
+        "Fewest verses" -> filtered.sortedBy { it.lyrics.split(Regex("\\n\\s*\\n")).size }
+        "Tune" -> filtered.sortedWith(compareBy({ it.tune.orEmpty().lowercase() }, { it.title.lowercase() }))
+        "Source" -> filtered.sortedWith(compareBy({ it.source.orEmpty().lowercase() }, { it.title.lowercase() }))
+        "Title length" -> filtered.sortedBy { it.title.length }
         else -> filtered.sortedBy { it.title.lowercase() }
     }
     Column(Modifier.fillMaxSize().padding(horizontal = 18.dp)) {
@@ -751,6 +760,7 @@ private fun HymnsScreen(
             Column {
                 Text("Hymn collection", color = Navy, fontSize = 22.sp, fontWeight = FontWeight.Bold)
                 Text(if (category == "Favorites") "All languages" else language, color = Muted, fontSize = 12.sp)
+                Text("Search, organise, save and share your worship library", color = Muted, fontSize = 10.sp)
             }
         }
         OutlinedTextField(
@@ -768,7 +778,7 @@ private fun HymnsScreen(
         }
         Spacer(Modifier.height(8.dp))
         androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-            items(listOf("Any hymn", "Has lyrics", "Has author", "Has composer", "Has tune", "Has Scripture")) { filter ->
+            items(listOf("Any hymn", "Has lyrics", "Has author", "Has composer", "Has tune", "Has Scripture", "Has history", "Has source", "Has number", "Has translator")) { filter ->
                 FilterChip(selected = metadataFilter == filter, onClick = { metadataFilter = filter }, label = { Text(filter, fontSize = 10.sp) })
             }
         }
@@ -789,7 +799,7 @@ private fun HymnsScreen(
             Box {
                 TextButton(onClick = { sortExpanded = true }) { Icon(Icons.Filled.Sort, null, modifier = Modifier.size(16.dp)); Spacer(Modifier.width(4.dp)); Text(sortMode, fontSize = 11.sp) }
                 DropdownMenu(expanded = sortExpanded, onDismissRequest = { sortExpanded = false }) {
-                    listOf("A–Z", "Z–A", "Recently added", "Hymn number", "Category", "Author", "Year (newest)", "Year (oldest)", "Longest lyrics", "Shortest lyrics").forEach { option ->
+                    listOf("A–Z", "Z–A", "Recently added", "Hymn number", "Category", "Author", "Year (newest)", "Year (oldest)", "Longest lyrics", "Shortest lyrics", "Most verses", "Fewest verses", "Tune", "Source", "Title length").forEach { option ->
                         DropdownMenuItem(text = { Text(option) }, onClick = { sortMode = option; sortExpanded = false })
                     }
                 }
