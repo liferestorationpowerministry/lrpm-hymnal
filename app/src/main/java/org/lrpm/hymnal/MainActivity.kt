@@ -1751,6 +1751,32 @@ private fun HymnDetailScreen(hymn: Hymn, favorite: Boolean, canPrevious: Boolean
             Icon(if (favorite) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder, null)
             Spacer(Modifier.width(5.dp)); Text(if (favorite) "Favourited" else "Add to favourites")
         }
+        OutlinedButton(
+            onClick = {
+                val shareText = buildString {
+                    append("Hymn No. ").append(hymn.number ?: "—").append(" · ").append(hymn.title)
+                    append("\n").append(lrpmTag)
+                    append("\n\n").append(hymn.lyrics)
+                    hymn.author?.let { append("\n\nAuthor: ").append(it) }
+                    hymn.composer?.let { append("\nComposer: ").append(it) }
+                    hymn.tune?.let { append("\nTune: ").append(it) }
+                    hymn.meter?.let { append("\nMeter: ").append(it) }
+                    hymn.scriptureReference?.let { append("\nScripture: ").append(it) }
+                    hymn.translator?.let { append("\nTranslator: ").append(it) }
+                    hymn.year?.let { append("\nYear: ").append(it) }
+                    hymn.source?.let { append("\nSource: ").append(it) }
+                    append("\n\nLRPM HYMNAL · LIFE RESTORATION POWER MINISTRY")
+                }
+                val send = Intent(Intent.ACTION_SEND).apply {
+                    type = "text/plain"
+                    putExtra(Intent.EXTRA_TEXT, shareText)
+                }
+                runCatching { context.startActivity(Intent.createChooser(send, "Share complete hymn")) }
+            },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Icon(Icons.Filled.Share, null); Spacer(Modifier.width(7.dp)); Text("Share complete hymn")
+        }
         Button(onClick = onInstrumentalListen, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = Navy)) {
             Icon(Icons.Filled.MusicNote, null); Spacer(Modifier.width(8.dp)); Text("Listen")
         }
