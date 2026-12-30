@@ -18,6 +18,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -569,7 +570,7 @@ private fun MainShell(
                 }
                 drawerItem("My profile", "Guest or registered member details", Icons.Filled.Person) { onTab(Tab.PROFILE) }
                 drawerItem("Ministry", "LRPM identity, services and contacts", Icons.Filled.Church) { onTab(Tab.MINISTRY) }
-                HorizontalDivider(color = Gold.copy(alpha = .25f), modifier = Modifier.padding(horizontal = 18.dp, vertical = 7.dp))
+                Divider(color = Gold.copy(alpha = .25f), modifier = Modifier.padding(horizontal = 18.dp, vertical = 7.dp))
                 drawerItem("Settings", "Language and app preferences", Icons.Filled.Settings, onOpenSettings)
                 drawerItem("Help & support", "Visit the official LRPM website", Icons.Filled.HelpOutline) {
                     runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://lrpm.floot.app"))) }
@@ -662,7 +663,7 @@ private fun MainShell(
                                 Text("HYMN READ-ALOUD", color = GoldLight, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
                                 Text(if (isPlaying) "Reading lyrics aloud" else "Read-aloud paused", color = Color.White, fontSize = 11.sp)
                             }
-                            Icon(Icons.Filled.OpenInFull, "Open read-aloud player", tint = Gold)
+                            Icon(Icons.Filled.PlayArrow, "Open read-aloud player", tint = Gold)
                             IconButton(onClick = onClearPlayer, modifier = Modifier.size(34.dp)) {
                                 Icon(Icons.Filled.Close, "Dismiss mini player", tint = Color.White.copy(alpha = .8f), modifier = Modifier.size(18.dp))
                             }
@@ -1668,6 +1669,7 @@ private fun GideonAvatar() {
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun GideonAiScreen() {
     val context = LocalContext.current
