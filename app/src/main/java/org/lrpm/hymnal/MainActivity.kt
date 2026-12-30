@@ -554,6 +554,7 @@ private fun HomeScreen(onHymns: () -> Unit, onFavorites: () -> Unit, onSelectLan
                 }
             }
         }
+        item { HomeWorshipTools() }
         item { SectionHeading("Your worship space", "Made for personal and congregational worship") }
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -577,6 +578,81 @@ private fun HomeScreen(onHymns: () -> Unit, onFavorites: () -> Unit, onSelectLan
     }
 }
 
+@Composable
+private fun HomeWorshipTools() {
+    val context = LocalContext.current
+    val prefs = remember { context.getSharedPreferences("lrpm_hymnal_worship", android.content.Context.MODE_PRIVATE) }
+    val today = java.time.LocalDate.now().toString()
+    var savedDate by remember { mutableStateOf(prefs.getString("checklist_date", "") ?: "") }
+    var worshipChecks by remember { mutableStateOf(if (savedDate == today) prefs.getString("checklist_items", "") ?: "" else "") }
+    var intention by remember { mutableStateOf(prefs.getString("worship_intention", "") ?: "") }
+    var streak by remember { mutableIntStateOf(prefs.getInt("worship_streak", 0)) }
+    val tasks = listOf("Read or meditate on Scripture", "Sing or reflect on a hymn", "Spend time in prayer", "Encourage someone today")
+    val completed = tasks.count { worshipChecks.split("|").contains(it) }
+    fun saveChecks(next: String) {
+        worshipChecks = next
+        savedDate = today
+        prefs.edit().putString("checklist_date", today).putString("checklist_items", next).apply()
+        if (tasks.all { next.split("|").contains(it) } && prefs.getString("streak_completed_date", "") != today) {
+            val previous = prefs.getString("streak_completed_date", "")
+            val yesterday = java.time.LocalDate.now().minusDays(1).toString()
+            streak = if (previous == yesterday) streak + 1 else 1
+            prefs.edit().putInt("worship_streak", streak).putString("streak_completed_date", today).apply()
+        }
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        SectionHeading("Daily worship journey", "Small, consistent moments with God")
+        Surface(color = Navy, shape = RoundedCornerShape(22.dp)) {
+            Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Filled.LocalFireDepartment, null, tint = GoldLight, modifier = Modifier.size(25.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text("$streak-day worship streak", color = Color.White, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                    Text("$completed/${tasks.size}", color = GoldLight, fontWeight = FontWeight.Bold)
+                }
+                LinearProgressIndicator(progress = { completed.toFloat() / tasks.size }, modifier = Modifier.fillMaxWidth().height(7.dp).clip(RoundedCornerShape(10.dp)), color = Gold, trackColor = Color.White.copy(alpha = .2f))
+                tasks.forEach { task ->
+                    val checked = worshipChecks.split("|").contains(task)
+                    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(Color.White.copy(alpha = .07f)).clickable {
+                        val next = worshipChecks.split("|").filter { it.isNotBlank() }.toMutableSet()
+                        if (checked) next.remove(task) else next.add(task)
+                        saveChecks(next.joinToString("|"))
+                    }.padding(horizontal = 9.dp, vertical = 7.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Checkbox(checked = checked, onCheckedChange = {
+                            val next = worshipChecks.split("|").filter { it.isNotBlank() }.toMutableSet()
+                            if (it) next.add(task) else next.remove(task)
+                            saveChecks(next.joinToString("|"))
+                        }, colors = CheckboxDefaults.colors(checkedColor = Gold, uncheckedColor = Color.White))
+                        Text(task, color = Color.White, fontSize = 12.sp)
+                    }
+                }
+                Text("Your checklist resets automatically each new day. Your streak is stored on this device.", color = Color.White.copy(alpha = .65f), fontSize = 10.sp)
+            }
+        }
+        Surface(color = Color(0xFFF4EBD8), shape = RoundedCornerShape(18.dp)) {
+            Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("My worship intention", color = Navy, fontWeight = FontWeight.Bold)
+                Text("What would you like to focus on in worship today?", color = Muted, fontSize = 11.sp)
+                OutlinedTextField(value = intention, onValueChange = { intention = it; prefs.edit().putString("worship_intention", it).apply() }, modifier = Modifier.fillMaxWidth(), placeholder = { Text("e.g. Gratitude, faith, healing…") }, minLines = 2, maxLines = 3, shape = RoundedCornerShape(13.dp))
+            }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            WorshipMiniCard("Daily focus", "Praise & thanksgiving", Icons.Filled.Celebration, Modifier.weight(1f))
+            WorshipMiniCard("Worship reminder", "Make time to sing", Icons.Filled.NotificationsActive, Modifier.weight(1f))
+        }
+    }
+}
+
+@Composable
+private fun WorshipMiniCard(title: String, subtitle: String, icon: androidx.compose.ui.graphics.vector.ImageVector, modifier: Modifier = Modifier) {
+    Surface(modifier, color = Color.White, shape = RoundedCornerShape(16.dp), border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .25f))) {
+        Column(Modifier.padding(13.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Icon(icon, null, tint = Gold, modifier = Modifier.size(22.dp))
+            Text(title, color = Navy, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+            Text(subtitle, color = Muted, fontSize = 10.sp)
+        }
+    }
+}
 @Composable
 private fun HymnsLanding(onBrowse: (String) -> Unit, hymnCounts: Map<String, Int>) {
     Column(Modifier.fillMaxSize().padding(22.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
@@ -618,13 +694,22 @@ private fun HymnsScreen(
     var sortMode by remember { mutableStateOf("A–Z") }
     val availableCategories = hymns.filter { category == "Favorites" || it.language == language }.map { it.category }.distinct().sorted()
     val categories = listOf("All", "Favorites") + availableCategories.filter { it != "All" && it != "Favorites" }
+    var metadataFilter by remember { mutableStateOf("Any hymn") }
     val filtered = hymns.filter {
         (category == "Favorites" || it.language == language) && (category == "All" || (category == "Favorites" && favorites.contains(it.id)) || it.category == category) &&
             (search.isBlank() || it.title.contains(search, true) || it.firstLine.contains(search, true) ||
                 it.number.orEmpty().contains(search, true) || it.author.orEmpty().contains(search, true) || it.composer.orEmpty().contains(search, true) ||
                 it.tune.orEmpty().contains(search, true) || it.scriptureReference.orEmpty().contains(search, true) ||
                 it.translator.orEmpty().contains(search, true) || it.source.orEmpty().contains(search, true) ||
-                it.lyrics.contains(search, true))
+                it.lyrics.contains(search, true)) &&
+            when (metadataFilter) {
+                "Has lyrics" -> it.lyrics.isNotBlank()
+                "Has author" -> !it.author.isNullOrBlank()
+                "Has composer" -> !it.composer.isNullOrBlank()
+                "Has tune" -> !it.tune.isNullOrBlank()
+                "Has Scripture" -> !it.scriptureReference.isNullOrBlank()
+                else -> true
+            }
     }
     val ordered = when (sortMode) {
         "Z–A" -> filtered.sortedByDescending { it.title.lowercase() }
@@ -652,7 +737,24 @@ private fun HymnsScreen(
                 FilterChip(selected = category == item, onClick = { onCategory(item) }, label = { Text(if (item == "Favorites") "Favorites (${hymns.count { favorites.contains(it.id) }})" else item) })
             }
         }
+        var metadataFilter by remember { mutableStateOf("Any hymn") }
         Spacer(Modifier.height(8.dp))
+        androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+            items(listOf("Any hymn", "Has lyrics", "Has author", "Has composer", "Has tune", "Has Scripture")) { filter ->
+                FilterChip(selected = metadataFilter == filter, onClick = { metadataFilter = filter }, label = { Text(filter, fontSize = 10.sp) })
+            }
+        }
+        Spacer(Modifier.height(4.dp))
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            TextButton(onClick = { if (ordered.isNotEmpty()) onOpen(ordered.random()) }, enabled = ordered.isNotEmpty()) {
+                Icon(Icons.Filled.Shuffle, null, modifier = Modifier.size(16.dp)); Spacer(Modifier.width(4.dp)); Text("Surprise me")
+            }
+            Spacer(Modifier.weight(1f))
+            TextButton(onClick = { onSearch(""); onCategory("All"); metadataFilter = "Any hymn" }) {
+                Icon(Icons.Filled.FilterAltOff, null, modifier = Modifier.size(16.dp)); Text("Reset")
+            }
+        }
+        Spacer(Modifier.height(4.dp))
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text(if (category == "Favorites") "${filtered.size} saved hymns across all languages" else "${filtered.size} results · ${hymns.count { it.language == language }} in $language", color = Muted, fontSize = 11.sp, modifier = Modifier.weight(1f))
             var sortExpanded by remember { mutableStateOf(false) }
