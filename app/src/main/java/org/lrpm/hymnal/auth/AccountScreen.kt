@@ -24,6 +24,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -43,7 +44,10 @@ private val AuthGold = Color(0xFFD8B56D)
 private val AuthIvory = Color(0xFFFFFCF5)
 
 @Composable
-fun AccountScreen(onBack: () -> Unit, onSignedIn: () -> Unit) {
+fun AccountScreen(authCallbackVersion: Int, onBack: () -> Unit, onSignedIn: () -> Unit) {
+    LaunchedEffect(authCallbackVersion) {
+        if (authCallbackVersion > 0 && LrpmAccountService.isSignedIn()) onSignedIn()
+    }
     var mode by remember { mutableStateOf("signin") }
     var fullName by remember { mutableStateOf("") }
     var username by remember { mutableStateOf("") }
@@ -158,6 +162,7 @@ fun AccountScreen(onBack: () -> Unit, onSignedIn: () -> Unit) {
                     message = null
                     try {
                         LrpmAccountService.signInWithGoogle()
+                        message = "Continue in the Google sign-in window. Return here after approval."
                     } catch (e: Exception) {
                         message = e.message ?: "Google sign-in is not available yet."
                     } finally {
