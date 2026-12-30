@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.lrpm.hymnal.auth.AccountScreen
 import org.lrpm.hymnal.auth.LrpmAccountService
+import org.lrpm.hymnal.auth.HymnalAnnouncement
 
 private val Navy = Color(0xFF08172C)
 private val NavyLight = Color(0xFF142B49)
@@ -174,6 +175,13 @@ private fun LrpmHymnalApp(authCallbackVersion: Int) {
         prefs.edit().putString("recent_hymn_ids", recentHymnIds.joinToString("|")).apply()
     }
     val hymns = remember { mutableStateListOf<Hymn>() }
+    val announcements = remember { mutableStateListOf<HymnalAnnouncement>() }
+    LaunchedEffect(Unit) {
+        runCatching { LrpmAccountService.fetchPublishedAnnouncements() }.onSuccess { rows ->
+            announcements.clear()
+            announcements.addAll(rows)
+        }
+    }
     LaunchedEffect(Unit) {
         if (hymns.isEmpty()) {
             listOf("en" to "English", "twi" to "Twi", "ewe" to "Ewe", "ga" to "Ga").forEach { (code, language) ->
@@ -348,6 +356,7 @@ private fun LrpmHymnalApp(authCallbackVersion: Int) {
                     featuredHymn = hymns.getOrNull(java.time.LocalDate.now().dayOfYear % (hymns.size.coerceAtLeast(1))),
                     hymnCounts = hymns.groupingBy { it.language }.eachCount(),
                     hymnsTotal = hymns.size,
+                    announcements = announcements,
                     isSignedIn = signedIn,
                     memberId = memberNumber?.let { "LRPM-" + it.padStart(6, '0') },
                     accountName = accountName,
@@ -422,7 +431,7 @@ private fun MainShell(
     onOpenHymns: () -> Unit, onOpenFavorites: () -> Unit, onSelectHymnLanguage: (String) -> Unit, onOpenSignIn: () -> Unit,
     hasPlayer: Boolean, isPlaying: Boolean, onPlayer: () -> Unit, favoritesCount: Int,
     recentHymns: List<Hymn>, onOpenRecentHymn: (Hymn) -> Unit, featuredHymn: Hymn?,
-    hymnCounts: Map<String, Int>, hymnsTotal: Int,
+    hymnCounts: Map<String, Int>, hymnsTotal: Int, announcements: List<HymnalAnnouncement>,
     isSignedIn: Boolean, memberId: String?, accountName: String?, accountEmail: String?,
     guestId: String?, onLogout: () -> Unit
 ) {
@@ -456,7 +465,7 @@ private fun MainShell(
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             when (selectedTab) {
-                Tab.HOME -> HomeScreen(onOpenHymns, onOpenFavorites, onSelectHymnLanguage, onOpenSettings, favoritesCount, accountName, guestId, recentHymns, onOpenRecentHymn, featuredHymn, hymnCounts, hymnsTotal)
+                Tab.HOME -> HomeScreen(onOpenHymns, onOpenFavorites, onSelectHymnLanguage, onOpenSettings, favoritesCount, accountName, guestId, recentHymns, onOpenRecentHymn, featuredHymn, hymnCounts, hymnsTotal, announcements)
                 Tab.HYMNS -> HymnsLanding(onSelectHymnLanguage, hymnCounts)
                 Tab.GIDEON_AI -> GideonAiScreen()
                 Tab.PROFILE -> ProfileScreen(
@@ -487,7 +496,7 @@ private fun MainShell(
 }
 
 @Composable
-private fun HomeScreen(onHymns: () -> Unit, onFavorites: () -> Unit, onSelectLanguage: (String) -> Unit, onSettings: () -> Unit, favorites: Int, accountName: String?, guestId: String?, recentHymns: List<Hymn>, onOpenRecentHymn: (Hymn) -> Unit, featuredHymn: Hymn?, hymnCounts: Map<String, Int>, hymnsTotal: Int) {
+private fun HomeScreen(onHymns: () -> Unit, onFavorites: () -> Unit, onSelectLanguage: (String) -> Unit, onSettings: () -> Unit, favorites: Int, accountName: String?, guestId: String?, recentHymns: List<Hymn>, onOpenRecentHymn: (Hymn) -> Unit, featuredHymn: Hymn?, hymnCounts: Map<String, Int>, hymnsTotal: Int, announcements: List<HymnalAnnouncement>) {
     val greeting = when (java.time.LocalTime.now().hour) { in 5..11 -> "Good morning"; in 12..16 -> "Good afternoon"; else -> "Good evening" }
     val dailyReadings = listOf(
         "The LORD is my shepherd; I shall not want. — Psalm 23:1 (KJV)",
@@ -528,6 +537,30 @@ private fun HomeScreen(onHymns: () -> Unit, onFavorites: () -> Unit, onSelectLan
                     Button(onClick = onHymns, colors = ButtonDefaults.buttonColors(containerColor = Gold, contentColor = Navy)) {
                         Text("Explore hymns", fontWeight = FontWeight.Bold)
                         Spacer(Modifier.width(8.dp)); Icon(Icons.Filled.ArrowForward, null)
+                    }
+                }
+            }
+        }
+        if (announcements.isNotEmpty()) item {
+            Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
+                SectionHeading("Ministry announcements", "Updates from LIFE RESTORATION POWER MINISTRY")
+                announcements.take(5).forEach { announcement ->
+                    Surface(
+                        modifier = Modifier.fillMaxWidth().clickable {
+                            val target = announcement.actionUrl.orEmpty()
+                            val uri = android.net.Uri.parse(target)
+                            if (uri.scheme == "https" || uri.scheme == "http") {
+                                context.startActivity(Intent(Intent.ACTION_VIEW, uri))
+                            }
+                        },
+                        color = Color.White, shape = RoundedCornerShape(16.dp),
+                        border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .25f))
+                    ) {
+                        Column(Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                            Text(announcement.title, color = Navy, fontWeight = FontWeight.Bold)
+                            if (announcement.body.isNotBlank()) Text(announcement.body, color = Ink, fontSize = 12.sp, lineHeight = 18.sp)
+                            Text("LIFE RESTORATION POWER MINISTRY", color = Color(0xFF9A7437), fontSize = 9.sp, fontWeight = FontWeight.Bold)
+                        }
                     }
                 }
             }
