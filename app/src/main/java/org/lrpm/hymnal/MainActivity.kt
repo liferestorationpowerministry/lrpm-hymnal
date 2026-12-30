@@ -117,7 +117,10 @@ private data class Hymn(
     val year: String? = null,
     val source: String? = null,
     val lyrics: String = "",
-    val history: String? = null
+    val history: String? = null,
+    val license: String? = null,
+    val licenseVersion: String? = null,
+    val licenseUrl: String? = null
 )
 
 // The list intentionally starts empty: no unverified or third-party hymn lyrics are bundled.
@@ -253,7 +256,10 @@ private fun LrpmHymnalApp(authCallbackVersion: Int, passwordRecoveryLink: Boolea
                                 year = item.optString("year").takeIf { it.isNotBlank() },
                                 source = item.optString("source").takeIf { it.isNotBlank() },
                                 lyrics = lyrics,
-                                history = item.optString("history").takeIf { it.isNotBlank() }
+                                history = item.optString("history").takeIf { it.isNotBlank() },
+                                license = item.optString("license").takeIf { it.isNotBlank() },
+                                licenseVersion = item.optString("licenseVersion").takeIf { it.isNotBlank() },
+                                licenseUrl = item.optString("licenseUrl").takeIf { it.isNotBlank() }
                             )
                         )
                     }
@@ -1677,6 +1683,12 @@ private fun HymnDetailScreen(hymn: Hymn, favorite: Boolean, canPrevious: Boolean
         MetadataLine("Translator", hymn.translator)
         MetadataLine("Year", hymn.year)
         MetadataLine("Source", hymn.source)
+        MetadataLine("Licence", listOfNotNull(hymn.license, hymn.licenseVersion).joinToString(" ").takeIf { it.isNotBlank() })
+        if (!hymn.licenseUrl.isNullOrBlank()) {
+            TextButton(onClick = {
+                runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(hymn.licenseUrl))) }
+            }) { Text("View licence terms", color = Color(0xFF795B2C), fontSize = 12.sp) }
+        }
         if (!hymn.history.isNullOrBlank()) {
             Spacer(Modifier.height(14.dp))
             Text("History", color = Navy, fontWeight = FontWeight.SemiBold)
