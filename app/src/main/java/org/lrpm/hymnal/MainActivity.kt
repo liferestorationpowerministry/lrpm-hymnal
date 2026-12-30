@@ -497,6 +497,7 @@ private fun MainShell(
 
 @Composable
 private fun HomeScreen(onHymns: () -> Unit, onFavorites: () -> Unit, onSelectLanguage: (String) -> Unit, onSettings: () -> Unit, favorites: Int, accountName: String?, guestId: String?, recentHymns: List<Hymn>, onOpenRecentHymn: (Hymn) -> Unit, featuredHymn: Hymn?, hymnCounts: Map<String, Int>, hymnsTotal: Int, announcements: List<HymnalAnnouncement>) {
+    val context = LocalContext.current
     val greeting = when (java.time.LocalTime.now().hour) { in 5..11 -> "Good morning"; in 12..16 -> "Good afternoon"; else -> "Good evening" }
     val dailyReadings = listOf(
         "The LORD is my shepherd; I shall not want. — Psalm 23:1 (KJV)",
