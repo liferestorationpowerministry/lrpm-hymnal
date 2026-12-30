@@ -14,13 +14,13 @@ for filename, code in expected.items():
         if len(tags) != len(set(tags)): errors.append(f"{filename}: duplicate LRPM tags")
         if len(numbers) != len(set(numbers)): errors.append(f"{filename}: duplicate hymn numbers")
         for index, hymn in enumerate(hymns, 1):
-            if not hymn.get("title","").strip(): errors.append(f"{filename} #{index}: missing title")
-            if len(hymn.get("lyrics","").strip()) < 40: errors.append(f"{filename} #{index}: missing/incomplete lyrics")
-            if not re.fullmatch(rf"LRPM\\.HYMN\\.{code}\\.\\d{{3,}}", hymn.get("lrpmTag","")): errors.append(f"{filename} #{index}: invalid uppercase LRPM hymn tag")
+            if not hymn.get("title", "").strip(): errors.append(f"{filename} #{index}: missing title")
+            if len(hymn.get("lyrics", "").strip()) < 40: errors.append(f"{filename} #{index}: missing/incomplete lyrics")
+            if not re.fullmatch(rf"LRPM\.HYMN\.{code}\.\d{{3,}}", hymn.get("lrpmTag", "")): errors.append(f"{filename} #{index}: invalid uppercase LRPM hymn tag")
             if not hymn.get("lrpmTags"): errors.append(f"{filename} #{index}: missing LRPM theme tags")
             if any(tag != tag.upper() for tag in hymn.get("lrpmTags", [])): errors.append(f"{filename} #{index}: theme tag is not uppercase")
     except Exception as exc:
         errors.append(f"{filename}: {exc}")
 if errors:
-    print("\\n".join(errors)); sys.exit(1)
+    print("\n".join(errors)); sys.exit(1)
 print("Hymn asset validation passed.")
