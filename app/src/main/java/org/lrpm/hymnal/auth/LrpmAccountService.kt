@@ -17,6 +17,13 @@ import kotlinx.serialization.json.put
 @Serializable
 private data class MemberNumberRow(@SerialName("member_number") val memberNumber: Long)
 
+@Serializable
+private data class HymnalFavoriteRow(
+    @SerialName("auth_uid") val authUid: String,
+    @SerialName("hymnbook_id") val hymnbookId: String,
+    @SerialName("hymn_number") val hymnNumber: String
+)
+
 object LrpmAccountService {
     private const val AUTH_REDIRECT = "lrpmhymnal://auth-callback"
 
@@ -81,6 +88,42 @@ object LrpmAccountService {
             .select { filter { eq("auth_uid", uid) } }
             .decodeList<MemberNumberRow>()
             .firstOrNull()?.memberNumber
+    }
+
+    suspend fun fetchHymnalFavorites(): Set<Pair<String, String>> {
+        val uid = currentUserId() ?: return emptySet()
+        return client.from("lrpm_hymnal_favorites")
+            .select { filter { eq("auth_uid", uid) } }
+            .decodeList<HymnalFavoriteRow>()
+            .map { it.hymnbookId to it.hymnNumber }
+            .toSet()
+    }
+
+    suspend fun setHymnalFavorite(language: String, hymnNumber: String, saved: Boolean) {
+        val uid = currentUserId() ?: return
+        val table = client.from("lrpm_hymnal_favorites")
+        if (saved) {
+            table.upsert(HymnalFavoriteRow(uid, language, hymnNumber))
+        } else {
+            table.delete {
+                filter {
+                    eq("auth_uid", uid)
+                    eq("hymnbook_id", language)
+                    eq("hymn_number", hymnNumber)
+                }
+            }
+        }
+    }
+
+    suspend fun recordHymnalHistory(language: String, hymnNumber: String) {
+        val uid = currentUserId() ?: return
+        client.from("lrpm_hymnal_history").insert(
+            buildJsonObject {
+                put("auth_uid", uid)
+                put("hymnbook_id", language)
+                put("hymn_number", hymnNumber)
+            }
+        )
     }
 
     suspend fun signOut() {
