@@ -141,7 +141,9 @@ private fun LrpmHymnalApp(authCallbackVersion: Int, passwordRecoveryLink: Boolea
     val entryNumber = prefs.getInt("splash_entry_count", 0)
     val identityKey = if (signedIn) LrpmAccountService.currentUserId().orEmpty() else guestId ?: "visitor"
     val splashVariant = Math.floorMod(identityKey.hashCode() + entryNumber, 20)
-    val splashMessage = splashMessages[Math.floorMod(identityKey.hashCode() + entryNumber, splashMessages.size)]
+    val seasonalSplash = seasonalSplashContent(java.time.LocalDate.now())
+    val splashMessage = seasonalSplash?.second ?: splashMessages[Math.floorMod(identityKey.hashCode() + entryNumber, splashMessages.size)]
+    val splashLabel = seasonalSplash?.first ?: "A SEASON OF WORSHIP"
     LaunchedEffect(Unit) {
         prefs.edit().putInt("splash_entry_count", prefs.getInt("splash_entry_count", 0) + 1).putLong("last_opened_at", System.currentTimeMillis()).apply()
         if (signedIn) {
@@ -309,7 +311,7 @@ private fun LrpmHymnalApp(authCallbackVersion: Int, passwordRecoveryLink: Boolea
     ) {
         BoxWithConstraints(Modifier.fillMaxSize().background(Ivory)) {
             if (showSplash) {
-                SplashScreen(message = splashMessage, displayName = accountName ?: if (guestId != null) "Guest" else null, variant = splashVariant)
+                SplashScreen(message = splashMessage, displayName = accountName ?: if (guestId != null) "Guest" else null, variant = splashVariant, seasonLabel = splashLabel)
             } else when (screen) {
                 Screen.SCRIPTURE -> ScriptureWelcomeScreen(
                     onContinue = {
@@ -499,6 +501,37 @@ private fun LrpmHymnalApp(authCallbackVersion: Int, passwordRecoveryLink: Boolea
 }
 
 
+private fun seasonalSplashContent(today: java.time.LocalDate): Pair<String, String>? {
+    val month = today.monthValue
+    val day = today.dayOfMonth
+    if (month == 12 && day in 20..26) {
+        return "CHRISTMAS WORSHIP EDITION" to "Merry Christmas! May the joy of Christ fill your heart with songs of praise."
+    }
+    if ((month == 12 && day >= 27) || (month == 1 && day <= 7)) {
+        return "NEW YEAR WORSHIP EDITION" to "Happy New Year in Advance! May God crown the coming year with His goodness."
+    }
+    val year = today.year
+    val a = year % 19
+    val b = year / 100
+    val c = year % 100
+    val d = b / 4
+    val e = b % 4
+    val f = (b + 8) / 25
+    val g = (b - f + 1) / 3
+    val h = (19 * a + b - d - g + 15) % 30
+    val i = c / 4
+    val k = c % 4
+    val l = (32 + 2 * e + 2 * i - h - k) % 7
+    val m = (a + 11 * h + 22 * l) / 451
+    val easterMonth = (h + l - 7 * m + 114) / 31
+    val easterDay = ((h + l - 7 * m + 114) % 31) + 1
+    val easter = java.time.LocalDate.of(year, easterMonth, easterDay)
+    if (!today.isBefore(easter.minusDays(2)) && !today.isAfter(easter.plusDays(1))) {
+        return "EASTER WORSHIP EDITION" to "He is risen! Celebrate the risen Christ with songs of hope and praise."
+    }
+    return null
+}
+
 @Composable
 private fun ScriptureWelcomeScreen(onContinue: () -> Unit) {
     Column(
@@ -540,7 +573,7 @@ private fun ScriptureWelcomeScreen(onContinue: () -> Unit) {
 }
 
 @Composable
-private fun SplashScreen(message: String, displayName: String?, variant: Int) {
+private fun SplashScreen(message: String, displayName: String?, variant: Int, seasonLabel: String) {
     val backgrounds = listOf(
         listOf(Navy, Color(0xFF102746), Color(0xFF061326)),
         listOf(Color(0xFF101E38), Color(0xFF314968), Color(0xFF071321)),
@@ -576,6 +609,7 @@ private fun SplashScreen(message: String, displayName: String?, variant: Int) {
                 modifier = Modifier.size(124.dp).clip(RoundedCornerShape(28.dp))
             )
             Text("LRPM HYMNAL", color = Ivory, fontSize = 27.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 2.sp)
+            Text(seasonLabel, color = GoldLight, fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.5.sp)
             displayName?.let { Text("Welcome, $it", color = GoldLight, fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
             Text(message, color = Color.White, fontSize = 15.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(horizontal = 28.dp))
             Text("LIFE RESTORATION POWER MINISTRY", color = Color.White.copy(alpha = .7f), fontSize = 10.sp, letterSpacing = 1.4.sp)
