@@ -336,6 +336,8 @@ private fun LrpmHymnalApp(authCallbackVersion: Int, passwordRecoveryLink: Boolea
                 Screen.HYMN_DETAIL -> selectedHymn?.let { hymn ->
                     val hymnIndex = hymns.indexOfFirst { it.id == hymn.id }
                     HymnDetailScreen(hymn, favorites.contains(hymn.id),
+                        canPrevious = hymnIndex > 0,
+                        canNext = hymnIndex >= 0 && hymnIndex < hymns.lastIndex,
                         onFavorite = { toggleFavorite(hymn.id) },
                         onReadAloud = { hasOpenedPlayer = true; playing = true; screen = Screen.PLAYER },
                         onInstrumentalListen = { playing = false; hasOpenedPlayer = false; screen = Screen.INSTRUMENTAL_LISTEN },
@@ -1494,7 +1496,7 @@ private fun HymnsScreen(
 }
 
 @Composable
-private fun HymnDetailScreen(hymn: Hymn, favorite: Boolean, onFavorite: () -> Unit, onReadAloud: () -> Unit, onInstrumentalListen: () -> Unit, onPrevious: () -> Unit, onNext: () -> Unit, onShare: () -> Unit, onCopy: () -> Unit, onBack: () -> Unit) {
+private fun HymnDetailScreen(hymn: Hymn, favorite: Boolean, canPrevious: Boolean, canNext: Boolean, onFavorite: () -> Unit, onReadAloud: () -> Unit, onInstrumentalListen: () -> Unit, onPrevious: () -> Unit, onNext: () -> Unit, onShare: () -> Unit, onCopy: () -> Unit, onBack: () -> Unit) {
     val context = LocalContext.current
     val notePrefs = remember { context.getSharedPreferences("lrpm_hymnal_hymn_notes", android.content.Context.MODE_PRIVATE) }
     var personalNote by remember(hymn.id) { mutableStateOf(notePrefs.getString(hymn.id, "") ?: "") }
@@ -1669,10 +1671,10 @@ private fun HymnDetailScreen(hymn: Hymn, favorite: Boolean, onFavorite: () -> Un
         Divider(color = Gold.copy(alpha = .35f), thickness = 1.dp)
         Text("Hymn actions", color = Navy, fontWeight = FontWeight.Bold, fontSize = 16.sp)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = onPrevious, modifier = Modifier.weight(1f)) {
+            OutlinedButton(onClick = onPrevious, enabled = canPrevious, modifier = Modifier.weight(1f)) {
                 Icon(Icons.Filled.ChevronLeft, null); Spacer(Modifier.width(3.dp)); Text("Previous")
             }
-            OutlinedButton(onClick = onNext, modifier = Modifier.weight(1f)) {
+            OutlinedButton(onClick = onNext, enabled = canNext, modifier = Modifier.weight(1f)) {
                 Text("Next"); Spacer(Modifier.width(3.dp)); Icon(Icons.Filled.ChevronRight, null)
             }
         }
