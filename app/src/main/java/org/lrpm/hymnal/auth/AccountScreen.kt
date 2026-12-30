@@ -37,7 +37,6 @@ fun AccountScreen(
     var mode by remember { mutableStateOf("register") }
     var fullName by remember { mutableStateOf("") }
     var username by remember { mutableStateOf("") }
-    var phoneNumber by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var confirmPassword by remember { mutableStateOf("") }
@@ -69,8 +68,6 @@ fun AccountScreen(
                 label = { Text("Full name") }, singleLine = true)
             OutlinedTextField(username, { username = it }, modifier = Modifier.fillMaxWidth(),
                 label = { Text("Username") }, singleLine = true)
-            OutlinedTextField(phoneNumber, { phoneNumber = it }, modifier = Modifier.fillMaxWidth(),
-                label = { Text("Phone number (optional)") }, singleLine = true)
         }
         OutlinedTextField(email, { email = it }, modifier = Modifier.fillMaxWidth(),
             label = { Text("Email address") }, singleLine = true)
@@ -91,9 +88,13 @@ fun AccountScreen(
                     try {
                         if (mode == "register") {
                             if (password != confirmPassword) error("The passwords do not match.")
-                            LrpmAccountService.register(fullName, username, phoneNumber, email, password)
-                            onRegistrationSubmitted()
-                            message = "Registration received. Please verify your email before signing in."
+                            LrpmAccountService.register(fullName, username, email, password)
+                            if (LrpmAccountService.isSignedIn()) {
+                                onSignedIn()
+                            } else {
+                                onRegistrationSubmitted()
+                                message = "Registration received. Check your email and verify your address before signing in."
+                            }
                         } else {
                             LrpmAccountService.signIn(email, password)
                             onSignedIn()
@@ -134,27 +135,7 @@ fun AccountScreen(
             }, enabled = !busy) { Text("Forgot password?", color = AuthGold) }
         }
 
-        OutlinedButton(
-            onClick = {
-                scope.launch {
-                    busy = true
-                    message = null
-                    try {
-                        LrpmAccountService.signInWithGoogle()
-                        message = "Continue in the Google sign-in window. Return here after approval."
-                    } catch (e: Exception) {
-                        message = e.message ?: "Google sign-in is not available yet."
-                    } finally {
-                        busy = false
-                    }
-                }
-            },
-            enabled = !busy, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(15.dp)
-        ) {
-            Icon(Icons.Default.Person, contentDescription = null, tint = AuthGold)
-            Spacer(Modifier.width(8.dp))
-            Text("Continue with Google", color = Color.White)
-        }
+        Text("Google sign-in will be added after the ministry Google OAuth credentials are configured.", color = Color(0xFFD7DFE9), fontSize = 11.sp)
 
         Spacer(Modifier.weight(1f))
         TextButton(onClick = onGuest, modifier = Modifier.fillMaxWidth()) {
