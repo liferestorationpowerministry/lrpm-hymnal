@@ -16,6 +16,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.LaunchedEffect
+import kotlinx.coroutines.delay
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -67,6 +69,8 @@ private data class Hymn(
 @Composable
 private fun LrpmHymnalApp() {
     val context = LocalContext.current
+    var showSplash by remember { mutableStateOf(true) }
+    LaunchedEffect(Unit) { delay(1800); showSplash = false }
     var selectedTab by remember { mutableStateOf(Tab.HOME) }
     var screen by remember { mutableStateOf(Screen.MAIN) }
     var selectedLanguage by remember { mutableStateOf("English") }
@@ -89,7 +93,9 @@ private fun LrpmHymnalApp() {
         background = Ivory, surface = Ivory, onSurface = Ink
     )) {
         Box(Modifier.fillMaxSize().background(Ivory)) {
-            when (screen) {
+            if (showSplash) {
+                SplashScreen()
+            } else when (screen) {
                 Screen.SETTINGS -> SettingsScreen(
                     selectedLanguage, pendingLanguage,
                     onPending = { pendingLanguage = it },
@@ -165,6 +171,35 @@ private fun LrpmHymnalApp() {
                 )
             }
         }
+    }
+}
+
+
+@Composable
+private fun SplashScreen() {
+    Box(
+        Modifier.fillMaxSize().background(
+            Brush.verticalGradient(listOf(Navy, Color(0xFF102746), Color(0xFF061326)))
+        ),
+        contentAlignment = Alignment.Center
+    ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            Box(
+                Modifier.size(124.dp).clip(CircleShape).border(1.5.dp, GoldLight, CircleShape)
+                    .background(Brush.linearGradient(listOf(Color(0xFF284B70), Color(0xFF10233C), Color(0xFF725B35)))),
+                contentAlignment = Alignment.Center
+            ) {
+                Text("LRPM", color = GoldLight, fontSize = 25.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 2.sp)
+            }
+            Text("LRPM HYMNAL", color = Ivory, fontSize = 27.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 2.sp)
+            Text("Songs of faith • Worship • Praise", color = GoldLight, fontSize = 13.sp)
+            Text("LIFE RESTORATION POWER MINISTRY", color = Color.White.copy(alpha = .7f), fontSize = 10.sp, letterSpacing = 1.4.sp)
+        }
+        Text(
+            "Restoring Lives. Raising Destinies. Releasing Power.",
+            color = Color.White.copy(alpha = .65f), fontSize = 10.sp,
+            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 32.dp)
+        )
     }
 }
 
