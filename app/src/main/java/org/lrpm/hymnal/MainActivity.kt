@@ -1152,7 +1152,8 @@ private fun HymnDetailScreen(hymn: Hymn, favorite: Boolean, onFavorite: () -> Un
         }
         if (showWorshipSets) {
             val sets = readWorshipSets()
-            val names = (0 until sets.length()).map { sets.names().asSequence().toList().getOrNull(it) }.filterNotNull().sorted()
+            val nameArray = sets.names()
+            val names = if (nameArray == null) emptyList() else (0 until nameArray.length()).map { nameArray.optString(it) }.filter { it.isNotBlank() }.sorted()
             AlertDialog(
                 onDismissRequest = { showWorshipSets = false },
                 title = { Text("Add to worship set") },
