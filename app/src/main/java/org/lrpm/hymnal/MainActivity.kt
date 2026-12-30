@@ -18,6 +18,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.*
@@ -34,10 +35,12 @@ import androidx.compose.runtime.LaunchedEffect
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.util.UUID
+import kotlin.math.roundToInt
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -48,6 +51,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.layout.ContentScale
 import org.lrpm.hymnal.auth.AccountScreen
@@ -296,7 +300,7 @@ private fun LrpmHymnalApp(authCallbackVersion: Int, passwordRecoveryLink: Boolea
             labelLarge = androidx.compose.ui.text.TextStyle(fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.SemiBold)
         )
     ) {
-        Box(Modifier.fillMaxSize().background(Ivory)) {
+        BoxWithConstraints(Modifier.fillMaxSize().background(Ivory)) {
             if (showSplash) {
                 SplashScreen(message = splashMessage, displayName = accountName ?: if (guestId != null) "Guest" else null, variant = splashVariant)
             } else when (screen) {
@@ -421,27 +425,51 @@ private fun LrpmHymnalApp(authCallbackVersion: Int, passwordRecoveryLink: Boolea
                     }
                 )
             }
-            // Global GIDEON shortcut: fixed to the app window, never part of a scrolling page.
-            // It stays above the five-tab navigation and is hidden only on the GIDEON AI destination.
+            // Global draggable GIDEON shortcut. Coordinates are clamped to the app window;
+            // on main tabs its lower boundary is above the bottom navigation at all times.
+            val density = androidx.compose.ui.platform.LocalDensity.current
+            val bubbleSizePx = with(density) { 58.dp.roundToPx() }
+            val edgeMarginPx = with(density) { 12.dp.roundToPx() }
+            val bottomClearancePx = with(density) {
+                if (screen == Screen.MAIN) 96.dp.roundToPx() else 18.dp.roundToPx()
+            }
+            val maxBubbleX = (with(density) { maxWidth.roundToPx() } - bubbleSizePx - edgeMarginPx).coerceAtLeast(edgeMarginPx)
+            val maxBubbleY = (with(density) { maxHeight.roundToPx() } - bubbleSizePx - bottomClearancePx).coerceAtLeast(edgeMarginPx)
+            var bubblePosition by remember { mutableStateOf<IntOffset?>(null) }
+            val defaultBubblePosition = IntOffset(maxBubbleX, maxBubbleY)
             if (!showSplash && (signedIn || guestId != null) &&
                 !(screen == Screen.MAIN && selectedTab == Tab.GIDEON_AI)
             ) {
+                val currentBubblePosition = (bubblePosition ?: defaultBubblePosition).let {
+                    IntOffset(
+                        it.x.coerceIn(edgeMarginPx, maxBubbleX),
+                        it.y.coerceIn(edgeMarginPx, maxBubbleY)
+                    )
+                }
                 FloatingActionButton(
                     onClick = {
                         selectedTab = Tab.GIDEON_AI
                         screen = Screen.MAIN
                     },
                     modifier = Modifier
-                        .align(Alignment.BottomEnd)
-                        .padding(
-                            end = 18.dp,
-                            bottom = if (screen == Screen.MAIN) 104.dp else 24.dp
-                        ),
+                        .offset { currentBubblePosition }
+                        .size(58.dp)
+                        .pointerInput(screen, maxWidth, maxHeight) {
+                            detectDragGestures { change, dragAmount ->
+                                change.consume()
+                                val latest = bubblePosition ?: defaultBubblePosition
+                                bubblePosition = IntOffset(
+                                    (latest.x + dragAmount.x.roundToInt()).coerceIn(edgeMarginPx, maxBubbleX),
+                                    (latest.y + dragAmount.y.roundToInt()).coerceIn(edgeMarginPx, maxBubbleY)
+                                )
+                            }
+                        }
+                        .border(1.dp, GoldLight, CircleShape),
                     containerColor = Gold,
                     contentColor = Navy,
-                    shape = RoundedCornerShape(18.dp)
+                    shape = CircleShape
                 ) {
-                    Icon(Icons.Filled.AutoAwesome, contentDescription = "Open GIDEON AI")
+                    Icon(Icons.Filled.AutoAwesome, contentDescription = "Drag or open GIDEON AI")
                 }
             }
             if (languageDialog) {
