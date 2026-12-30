@@ -41,6 +41,8 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil.compose.AsyncImage
+import androidx.compose.ui.layout.ContentScale
 import org.lrpm.hymnal.auth.AccountScreen
 import org.lrpm.hymnal.auth.LrpmAccountService
 import org.lrpm.hymnal.auth.HymnalAnnouncement
@@ -499,7 +501,7 @@ private fun MainShell(
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             when (selectedTab) {
-                Tab.HOME -> HomeScreen(onOpenHymns, onOpenFavorites, onSelectHymnLanguage, onOpenSettings, favoritesCount, accountName, guestId, recentHymns, onOpenRecentHymn, featuredHymn, hymnCounts, hymnsTotal, announcements)
+                Tab.HOME -> HomeScreen(onOpenHymns, onOpenFavorites, onSelectHymnLanguage, onOpenSettings, { onTab(Tab.GIDEON_AI) }, { onTab(Tab.PROFILE) }, favoritesCount, accountName, guestId, recentHymns, onOpenRecentHymn, featuredHymn, hymnCounts, hymnsTotal, announcements)
                 Tab.HYMNS -> HymnsLanding(onSelectHymnLanguage, hymnCounts)
                 Tab.GIDEON_AI -> GideonAiScreen()
                 Tab.PROFILE -> ProfileScreen(
@@ -530,9 +532,18 @@ private fun MainShell(
 }
 
 @Composable
-private fun HomeScreen(onHymns: () -> Unit, onFavorites: () -> Unit, onSelectLanguage: (String) -> Unit, onSettings: () -> Unit, favorites: Int, accountName: String?, guestId: String?, recentHymns: List<Hymn>, onOpenRecentHymn: (Hymn) -> Unit, featuredHymn: Hymn?, hymnCounts: Map<String, Int>, hymnsTotal: Int, announcements: List<HymnalAnnouncement>) {
-    val context = LocalContext.current
-    val greeting = when (java.time.LocalTime.now().hour) { in 5..11 -> "Good morning"; in 12..16 -> "Good afternoon"; else -> "Good evening" }
+private fun HomeScreen(
+    onHymns: () -> Unit, onFavorites: () -> Unit, onSelectLanguage: (String) -> Unit,
+    onSettings: () -> Unit, onGideon: () -> Unit, onProfile: () -> Unit,
+    favorites: Int, accountName: String?, guestId: String?,
+    recentHymns: List<Hymn>, onOpenRecentHymn: (Hymn) -> Unit, featuredHymn: Hymn?,
+    hymnCounts: Map<String, Int>, hymnsTotal: Int, announcements: List<HymnalAnnouncement>
+) {
+    val greeting = when (java.time.LocalTime.now().hour) {
+        in 5..11 -> "Good morning"
+        in 12..16 -> "Good afternoon"
+        else -> "Good evening"
+    }
     val dailyReadings = listOf(
         "The LORD is my shepherd; I shall not want. — Psalm 23:1 (KJV)",
         "O sing unto the LORD a new song: sing unto the LORD, all the earth. — Psalm 96:1 (KJV)",
@@ -542,116 +553,123 @@ private fun HomeScreen(onHymns: () -> Unit, onFavorites: () -> Unit, onSelectLan
         "Serve the LORD with gladness: come before his presence with singing. — Psalm 100:2 (KJV)",
         "Great is the LORD, and greatly to be praised. — Psalm 48:1 (KJV)"
     )
-    // The Scripture of the day stays the same until the next local calendar day.
     val dailyReading = dailyReadings[Math.floorMod(java.time.LocalDate.now().dayOfYear, dailyReadings.size)]
-    LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    LazyColumn(
+        contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 14.dp, bottom = 26.dp),
+        verticalArrangement = Arrangement.spacedBy(18.dp)
+    ) {
         item {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text("LIFE RESTORATION POWER MINISTRY", color = Muted, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
-                    Text("LRPM HYMNAL", color = Navy, fontSize = 26.sp, fontWeight = FontWeight.ExtraBold)
-                    Text("$greeting${accountName?.takeIf { it.isNotBlank() }?.let { ", $it" } ?: if (guestId != null) ", Guest" else ", welcome"}", color = Muted, fontSize = 12.sp)
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    Text("LIFE RESTORATION POWER MINISTRY", color = Muted, fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                    Text("LRPM HYMNAL", color = Navy, fontSize = 25.sp, fontWeight = FontWeight.ExtraBold)
+                    Text("$greeting${accountName?.takeIf { it.isNotBlank() }?.let { ", $it" } ?: if (guestId != null) ", Guest" else ""}", color = Muted, fontSize = 12.sp)
                 }
+                IconButton(onClick = onHymns) { Icon(Icons.Filled.Search, "Search hymns", tint = Navy) }
+                IconButton(onClick = onProfile) { Icon(Icons.Filled.Person, "Your profile", tint = Navy) }
                 IconButton(onClick = onSettings) { Icon(Icons.Filled.Settings, "Settings", tint = Navy) }
             }
         }
         item {
-            Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(
-                Brush.linearGradient(listOf(Navy, Color(0xFF1B385C), Color(0xFF5C4A2D)))
-            ).padding(24.dp)) {
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text("SING WITH FAITH. WORSHIP WITH JOY.", color = GoldLight, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
-                    Text("A home for the songs\nof our faith.", color = Color.White, fontSize = 27.sp, fontWeight = FontWeight.Bold, lineHeight = 33.sp)
-                    Text("Browse $hymnsTotal verified hymns available offline. More language collections will appear as their texts are cleared for use.", color = Color.White.copy(alpha = .82f), fontSize = 14.sp)
-                    Button(onClick = onHymns, colors = ButtonDefaults.buttonColors(containerColor = Gold, contentColor = Navy)) {
-                        Text("Explore hymns", fontWeight = FontWeight.Bold)
-                        Spacer(Modifier.width(8.dp)); Icon(Icons.Filled.ArrowForward, null)
-                    }
-                }
-            }
-        }
-        if (announcements.isNotEmpty()) item {
-            Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
-                SectionHeading("Ministry announcements", "Updates from LIFE RESTORATION POWER MINISTRY")
-                announcements.take(5).forEach { announcement ->
-                    Surface(
-                        modifier = Modifier.fillMaxWidth().clickable {
-                            val target = announcement.actionUrl.orEmpty()
-                            val uri = android.net.Uri.parse(target)
-                            if (uri.scheme == "https" || uri.scheme == "http") {
-                                context.startActivity(Intent(Intent.ACTION_VIEW, uri))
-                            }
-                        },
-                        color = Color.White, shape = RoundedCornerShape(16.dp),
-                        border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .25f))
-                    ) {
-                        Column(Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                            Text(announcement.title, color = Navy, fontWeight = FontWeight.Bold)
-                            if (announcement.body.isNotBlank()) Text(announcement.body, color = Ink, fontSize = 12.sp, lineHeight = 18.sp)
-                            Text("LIFE RESTORATION POWER MINISTRY", color = Color(0xFF9A7437), fontSize = 9.sp, fontWeight = FontWeight.Bold)
+            Box(
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(
+                    Brush.linearGradient(listOf(Color(0xFF071426), Color(0xFF173657), Color(0xFF66512F)))
+                ).padding(22.dp)
+            ) {
+                Column(verticalArrangement = Arrangement.spacedBy(11.dp)) {
+                    Text("WELCOME TO A PLACE OF WORSHIP", color = GoldLight, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.1.sp)
+                    Text("Sing with faith.\nWorship with joy.", color = Color.White, fontSize = 28.sp, fontWeight = FontWeight.Bold, lineHeight = 34.sp)
+                    Text("A home for the songs of our faith, created to help you worship, learn and grow in the Word of God.", color = Color.White.copy(alpha = .84f), fontSize = 13.sp, lineHeight = 19.sp)
+                    Row(horizontalArrangement = Arrangement.spacedBy(9.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Button(onClick = onHymns, colors = ButtonDefaults.buttonColors(containerColor = Gold, contentColor = Navy)) {
+                            Text("Explore hymns", fontWeight = FontWeight.Bold)
+                            Spacer(Modifier.width(5.dp)); Icon(Icons.Filled.ArrowForward, null)
                         }
+                        Text("OFFLINE COLLECTION", color = Color.White.copy(alpha = .75f), fontSize = 9.sp, fontWeight = FontWeight.SemiBold)
                     }
                 }
             }
         }
-        if (featuredHymn != null) item {
-            Surface(Modifier.fillMaxWidth().clickable { onOpenRecentHymn(featuredHymn) }, color = Color(0xFFF4EBD8), shape = RoundedCornerShape(20.dp)) {
-                Row(Modifier.padding(17.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Filled.AutoAwesome, null, tint = Color(0xFF9A7437), modifier = Modifier.size(28.dp))
-                    Spacer(Modifier.width(12.dp))
+        item {
+            Surface(
+                Modifier.fillMaxWidth().clickable(onClick = onHymns),
+                color = Color.White, shape = RoundedCornerShape(17.dp),
+                border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .35f))
+            ) {
+                Row(Modifier.padding(horizontal = 15.dp, vertical = 13.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Filled.Search, null, tint = Gold)
+                    Spacer(Modifier.width(11.dp))
                     Column(Modifier.weight(1f)) {
-                        Text("Hymn of the day", color = Color(0xFF9A7437), fontWeight = FontWeight.Bold, fontSize = 11.sp)
-                        Text(featuredHymn.title, color = Navy, fontWeight = FontWeight.Bold)
-                        Text("${featuredHymn.language} · ${featuredHymn.category}", color = Muted, fontSize = 11.sp)
+                        Text("Search the hymn collection", color = Navy, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+                        Text("Find a hymn by title, number or remembered words", color = Muted, fontSize = 10.sp)
                     }
                     Icon(Icons.Filled.ChevronRight, null, tint = Muted)
                 }
             }
         }
-        item {
-            SectionHeading("Choose your hymn language", "Open a collection. Offline texts appear as each language is verified.")
+        if (featuredHymn != null) item {
+            Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
+                SectionHeading("Hymn of the Day", "A hymn selected from the available collection")
+                Surface(
+                    Modifier.fillMaxWidth().clickable { onOpenRecentHymn(featuredHymn) },
+                    color = Color(0xFFF3EBD9), shape = RoundedCornerShape(20.dp),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .35f))
+                ) {
+                    Row(Modifier.padding(17.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.size(48.dp).clip(RoundedCornerShape(14.dp)).background(Navy), contentAlignment = Alignment.Center) {
+                            Icon(Icons.Filled.MusicNote, null, tint = GoldLight, modifier = Modifier.size(26.dp))
+                        }
+                        Spacer(Modifier.width(12.dp))
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                            Text("TODAY'S FEATURED HYMN", color = Color(0xFF9A7437), fontSize = 9.sp, fontWeight = FontWeight.Bold)
+                            Text(listOfNotNull(featuredHymn.number?.let { "No. $it" }, featuredHymn.title).joinToString(" · "), color = Navy, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                            Text("${featuredHymn.language} · ${featuredHymn.category}", color = Muted, fontSize = 10.sp)
+                            Text(featuredHymn.firstLine, color = Ink, fontSize = 11.sp, maxLines = 2)
+                            val credits = listOfNotNull(featuredHymn.author, featuredHymn.composer).distinct()
+                            if (credits.isNotEmpty()) Text(credits.joinToString(" · "), color = Muted, fontSize = 9.sp)
+                        }
+                        Icon(Icons.Filled.ChevronRight, null, tint = Muted)
+                    }
+                }
+            }
         }
         item {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                listOf(
-                    listOf("English", "Twi"),
-                    listOf("Ewe", "Ga")
-                ).forEach { row ->
+                SectionHeading("Explore by language", "Four separate hymn collections")
+                listOf("English", "Twi", "Ewe", "Ga").chunked(2).forEach { pair ->
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        row.forEach { language ->
+                        pair.forEach { language ->
                             Surface(
-                                modifier = Modifier.weight(1f).clickable { onSelectLanguage(language) },
-                                color = Color.White,
-                                shape = RoundedCornerShape(17.dp),
-                                border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .38f))
+                                Modifier.weight(1f).clickable { onSelectLanguage(language) },
+                                color = Color.White, shape = RoundedCornerShape(16.dp),
+                                border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .32f))
                             ) {
-                                Row(Modifier.padding(horizontal = 13.dp, vertical = 15.dp), verticalAlignment = Alignment.CenterVertically) {
-                                    Icon(Icons.Filled.LibraryMusic, null, tint = Gold, modifier = Modifier.size(20.dp))
-                                    Spacer(Modifier.width(8.dp))
-                                    Column(Modifier.weight(1f)) {
-                                        Text(language, color = Navy, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
-                                        Text(if ((hymnCounts[language] ?: 0) > 0) "${hymnCounts[language]} hymns · offline" else "Texts being verified", color = Muted, fontSize = 10.sp)
+                                Row(Modifier.padding(13.dp), verticalAlignment = Alignment.CenterVertically) {
+                                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                        Text(language, color = Navy, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                                        Text("${hymnCounts[language] ?: 0} hymns", color = Muted, fontSize = 10.sp)
+                                        Text(if ((hymnCounts[language] ?: 0) > 0) "Available offline" else "Collection in preparation", color = Muted, fontSize = 9.sp)
                                     }
-                                    Spacer(Modifier.weight(1f))
-                                    Icon(Icons.Filled.ChevronRight, null, tint = Muted, modifier = Modifier.size(17.dp))
+                                    Icon(Icons.Filled.LibraryMusic, null, tint = Gold, modifier = Modifier.size(21.dp))
                                 }
                             }
                         }
                     }
                 }
+                Text("$hymnsTotal verified hymns currently available", color = Muted, fontSize = 10.sp)
             }
         }
         if (recentHymns.isNotEmpty()) item {
             Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
-                SectionHeading("Recently opened", "Pick up where you left off")
-                recentHymns.take(5).forEach { hymn ->
+                SectionHeading("Continue worship", "Recently opened hymns")
+                recentHymns.take(4).forEach { hymn ->
                     Surface(Modifier.fillMaxWidth().clickable { onOpenRecentHymn(hymn) }, color = Color.White, shape = RoundedCornerShape(14.dp)) {
                         Row(Modifier.padding(horizontal = 14.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Filled.History, null, tint = Gold)
                             Spacer(Modifier.width(10.dp))
                             Column(Modifier.weight(1f)) {
                                 Text(hymn.title, color = Navy, fontWeight = FontWeight.SemiBold, maxLines = 1)
-                                Text("${hymn.language} · ${hymn.firstLine}", color = Muted, fontSize = 11.sp, maxLines = 1)
+                                Text("${hymn.language} · ${hymn.firstLine}", color = Muted, fontSize = 10.sp, maxLines = 1)
                             }
                             Icon(Icons.Filled.ChevronRight, null, tint = Muted)
                         }
@@ -660,37 +678,55 @@ private fun HomeScreen(onHymns: () -> Unit, onFavorites: () -> Unit, onSelectLan
             }
         }
         item {
-            Surface(Modifier.fillMaxWidth().clickable(onClick = onFavorites), color = Navy, shape = RoundedCornerShape(18.dp)) {
-                Row(Modifier.fillMaxWidth().padding(17.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f)) {
-                        Text("Your saved worship", color = GoldLight, fontWeight = FontWeight.Bold)
-                        Text("$favorites favourite hymns saved on this device", color = Color.White.copy(alpha = .82f), fontSize = 12.sp)
-                    }
-                    Icon(Icons.Filled.Favorite, null, tint = GoldLight, modifier = Modifier.size(26.dp))
+            Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
+                SectionHeading("Your personal library", "Keep the hymns that matter close")
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    FeatureTile("Favourites", "$favorites saved", Icons.Filled.Favorite, Modifier.weight(1f), onFavorites)
+                    FeatureTile("My worship", "Prayer and worship tools", Icons.Filled.AutoAwesome, Modifier.weight(1f), onGideon)
                 }
             }
         }
-        item { HomeWorshipTools() }
-        item { SectionHeading("Your worship space", "Made for personal and congregational worship") }
         item {
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                FeatureTile("Hymn library", "Browse by language", Icons.Filled.LibraryMusic, Modifier.weight(1f), onHymns)
-                FeatureTile("My favourites", "$favorites saved", Icons.Filled.Favorite, Modifier.weight(1f), onFavorites)
+            Surface(
+                Modifier.fillMaxWidth().clickable(onClick = onGideon),
+                color = Navy, shape = RoundedCornerShape(20.dp)
+            ) {
+                Row(Modifier.padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Filled.AutoAwesome, null, tint = GoldLight, modifier = Modifier.size(30.dp))
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text("Meet GIDEON AI", color = GoldLight, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                        Text("Explore hymns, Scripture and worship with your AI companion.", color = Color.White.copy(alpha = .82f), fontSize = 11.sp)
+                    }
+                    Icon(Icons.Filled.ArrowForward, null, tint = GoldLight)
+                }
             }
         }
         item {
-            Surface(color = Color(0xFFF4EBD8), shape = RoundedCornerShape(20.dp)) {
-                Row(Modifier.padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Filled.AutoAwesome, null, tint = Color(0xFF9A7437), modifier = Modifier.size(30.dp))
-                    Spacer(Modifier.width(12.dp))
-                    Column {
-                        Text("Today’s Scripture", fontWeight = FontWeight.Bold, color = Navy)
-                        Text(dailyReading, color = Ink, fontSize = 13.sp)
-                        Text("A moment to pause, reflect and sing.", color = Muted, fontSize = 11.sp)
-                        val shareContext = LocalContext.current
-                        TextButton(onClick = {
-                            shareContext.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_TEXT, dailyReading + "\\n\\nLRPM HYMNAL · LIFE RESTORATION POWER MINISTRY") }, "Share Scripture"))
-                        }) { Icon(Icons.Filled.Share, null); Spacer(Modifier.width(5.dp)); Text("Share Scripture") }
+            Surface(color = Color(0xFFF3EBD9), shape = RoundedCornerShape(18.dp)) {
+                Column(Modifier.padding(17.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                    Text("A WORD FOR TODAY", color = Color(0xFF9A7437), fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                    Text(dailyReading, color = Navy, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, lineHeight = 19.sp)
+                    Text("Pause, reflect and let the Word guide your worship.", color = Muted, fontSize = 10.sp)
+                }
+            }
+        }
+        if (announcements.isNotEmpty()) item {
+            Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
+                SectionHeading("Ministry announcements", "Updates from LIFE RESTORATION POWER MINISTRY")
+                announcements.take(3).forEach { announcement ->
+                    Surface(Modifier.fillMaxWidth().clickable {
+                        val target = announcement.actionUrl.orEmpty()
+                        val uri = android.net.Uri.parse(target)
+                        if (uri.scheme == "https" || uri.scheme == "http") {
+                            runCatching { LocalContext.current.startActivity(Intent(Intent.ACTION_VIEW, uri)) }
+                        }
+                    }, color = Color.White, shape = RoundedCornerShape(14.dp),
+                        border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .22f))) {
+                        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(announcement.title, color = Navy, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                            if (announcement.body.isNotBlank()) Text(announcement.body, color = Ink, fontSize = 11.sp, lineHeight = 16.sp)
+                        }
                     }
                 }
             }
@@ -1667,52 +1703,133 @@ private fun SettingsScreen(current: String, pending: String, onPending: (String)
 
 @Composable
 private fun MinistryScreen() {
-    LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    val context = LocalContext.current
+    val ministrySite = "https://lrpm.floot.app"
+    val phone = "+233551656753"
+    val whatsapp = "https://wa.me/233551656753"
+    val facebook = "https://www.facebook.com/share/1EZrGpAJ3S/"
+    val instagram = "https://www.instagram.com/Life_Restoration_PM/"
+    val tiktok = "https://www.tiktok.com/@liferestorationpo"
+    val map = "https://maps.app.goo.gl/h15Y71bJjVgDuumx9"
+    fun openLink(url: String) {
+        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url))) }
+    }
+    LazyColumn(contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 16.dp, bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         item {
-            Text("LIFE RESTORATION", color = Gold, fontWeight = FontWeight.Bold, letterSpacing = 2.sp, fontSize = 11.sp)
-            Text("POWER MINISTRY", color = Navy, fontWeight = FontWeight.ExtraBold, fontSize = 27.sp)
-            Text("Restoring Lives. Raising Destinies. Releasing Power.", color = Muted, fontSize = 13.sp)
+            Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                Text("LIFE RESTORATION POWER MINISTRY", color = Muted, fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp)
+                Text("Our Ministry", color = Navy, fontSize = 28.sp, fontWeight = FontWeight.ExtraBold)
+                Text("Restoring Lives. Raising Destinies. Releasing Power.", color = Muted, fontSize = 12.sp)
+            }
         }
         item {
-            // Crystalline ministry panel: layered translucent surfaces, fine gold edge and luminous highlight.
-            Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(
-                Brush.linearGradient(listOf(Color(0xFF07172D), Color(0xFF1D3B5D), Color(0xFF6D5938)))
-            ).border(1.dp, Gold.copy(alpha = .65f), RoundedCornerShape(28.dp)).padding(22.dp)) {
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Icon(Icons.Filled.AutoAwesome, null, tint = GoldLight, modifier = Modifier.size(34.dp))
-                    Text("A ministry of restoration and purpose", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                    Text("Founded on 28 November 2019", color = GoldLight, fontSize = 13.sp)
-                    Text("Founder & Prophetess in Charge", color = Color.White.copy(alpha = .7f), fontSize = 11.sp)
-                    Text("Prophetess Mama Rosalina Agbekpornu", color = Color.White, fontWeight = FontWeight.SemiBold)
+            Box(
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp))
+                    .background(Brush.linearGradient(listOf(Color(0xFF061326), Color(0xFF102C4A), Color(0xFF6D542E))))
+                    .border(1.dp, Gold.copy(alpha = .72f), RoundedCornerShape(26.dp))
+                    .padding(20.dp)
+            ) {
+                Column(verticalArrangement = Arrangement.spacedBy(11.dp)) {
+                    Text("A MINISTRY OF RESTORATION & PURPOSE", color = GoldLight, fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.1.sp)
+                    Text("Restoring lives.\nRaising destinies.\nReleasing power.", color = Color.White, fontSize = 25.sp, fontWeight = FontWeight.Bold, lineHeight = 31.sp)
+                    Text("Established 28 November 2019", color = GoldLight, fontSize = 11.sp)
+                    Text("A Christ-centred family of faith, prayer, worship and the Word of God.", color = Color.White.copy(alpha = .82f), fontSize = 12.sp, lineHeight = 18.sp)
                 }
             }
         }
-        item { Text("Worship with us", color = Navy, fontSize = 19.sp, fontWeight = FontWeight.Bold) }
         item {
-            val services = listOf("Wednesday" to "7:00 PM – 9:00 PM", "Thursday" to "9:00 AM – 1:00 PM", "Friday" to "7:00 PM – 9:00 PM", "Sunday" to "9:00 AM – 12:30 PM")
             Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
-                services.forEach { (day, time) ->
-                    Surface(color = Color.White, shape = RoundedCornerShape(16.dp)) {
-                        Row(Modifier.fillMaxWidth().padding(15.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Filled.Schedule, null, tint = Gold)
-                            Spacer(Modifier.width(12.dp)); Text(day, Modifier.weight(1f), color = Navy, fontWeight = FontWeight.SemiBold)
-                            Text(time, color = Muted, fontSize = 12.sp)
+                Text("OUR FOUNDER & PROPHETESS IN CHARGE", color = Color(0xFF9A7437), fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                Surface(
+                    Modifier.fillMaxWidth(), color = Color(0xFF0A1B31), shape = RoundedCornerShape(24.dp),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .65f)), shadowElevation = 8.dp
+                ) {
+                    Column {
+                        AsyncImage(
+                            model = "https://lrpm.floot.app/_cdn/static/437c46f7-4301-426c-97f9-801f1067f761-prophetess-mama-rosalina-agbekpornu.jpg",
+                            contentDescription = "Prophetess Mama Rosalina Agbekpornu, Founder and Prophetess in Charge of LRPM",
+                            modifier = Modifier.fillMaxWidth().height(270.dp).clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)),
+                            contentScale = ContentScale.Crop
+                        )
+                        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                            Text("PROPHETESS IN CHARGE", color = GoldLight, fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                            Text("Prophetess Mama Rosalina Agbekpornu", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                            Text("Founder of LIFE RESTORATION POWER MINISTRY", color = Color.White.copy(alpha = .78f), fontSize = 11.sp)
+                            Text("Leading with faith, prayer, the teaching of Scripture and a heart for the restoration and spiritual growth of people.", color = Color.White.copy(alpha = .82f), fontSize = 12.sp, lineHeight = 18.sp)
                         }
                     }
                 }
             }
         }
         item {
-            Surface(color = Color(0xFFF3EBD9), shape = RoundedCornerShape(18.dp)) {
-                Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("Visit us", color = Navy, fontWeight = FontWeight.Bold)
-                    Text("Okominibre, Off Tebu Road, Kasoa, Ghana", color = Ink, fontSize = 13.sp)
-                    Text("Established 28 November 2019", color = Muted, fontSize = 12.sp)
-                    Text("Website: lrpm.floot.app", color = Navy, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+            Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
+                Text("WORSHIP WITH US", color = Color(0xFF9A7437), fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                val services = listOf("Wednesday" to "7:00 PM – 9:00 PM", "Thursday" to "9:00 AM – 1:00 PM", "Friday" to "7:00 PM – 9:00 PM", "Sunday" to "9:00 AM – 12:30 PM")
+                services.forEach { (day, time) ->
+                    Surface(color = Color.White, shape = RoundedCornerShape(15.dp), border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .2f))) {
+                        Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Filled.Schedule, null, tint = Gold)
+                            Spacer(Modifier.width(11.dp))
+                            Text(day, Modifier.weight(1f), color = Navy, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+                            Text(time, color = Muted, fontSize = 11.sp)
+                        }
+                    }
                 }
             }
         }
-        item { Text("App development", color = Muted, fontSize = 11.sp); Text("GIDEON GALLEY-FIADONU · IT Department", color = Navy, fontSize = 12.sp, fontWeight = FontWeight.Bold) }
+        item {
+            Surface(color = Color(0xFFF3EBD9), shape = RoundedCornerShape(19.dp)) {
+                Column(Modifier.padding(17.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+                    Text("VISIT LIFE RESTORATION POWER MINISTRY", color = Color(0xFF8D6B36), fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = .8.sp)
+                    Text("Okominibre, Off Tebu Road, Kasoa, Ghana", color = Navy, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                    OutlinedButton(onClick = { openLink(map) }, modifier = Modifier.fillMaxWidth()) {
+                        Icon(Icons.Filled.LocationOn, null); Spacer(Modifier.width(7.dp)); Text("Get directions")
+                    }
+                    OutlinedButton(onClick = { openLink("tel:$phone") }, modifier = Modifier.fillMaxWidth()) {
+                        Icon(Icons.Filled.Call, null); Spacer(Modifier.width(7.dp)); Text("Call 055 165 6753")
+                    }
+                    OutlinedButton(onClick = { openLink(whatsapp) }, modifier = Modifier.fillMaxWidth()) {
+                        Icon(Icons.Filled.Chat, null); Spacer(Modifier.width(7.dp)); Text("Chat on WhatsApp")
+                    }
+                    TextButton(onClick = { openLink(ministrySite) }, modifier = Modifier.fillMaxWidth()) {
+                        Text("Visit official ministry website  ↗")
+                    }
+                }
+            }
+        }
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
+                Text("CONNECT WITH THE MINISTRY", color = Color(0xFF9A7437), fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                listOf(
+                    Triple("Facebook", facebook, Icons.Filled.Facebook),
+                    Triple("Instagram", instagram, Icons.Filled.CameraAlt),
+                    Triple("TikTok", tiktok, Icons.Filled.MusicVideo)
+                ).forEach { (label, url, icon) ->
+                    Surface(Modifier.fillMaxWidth().clickable { openLink(url) }, color = Color.White, shape = RoundedCornerShape(14.dp), border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .25f))) {
+                        Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Icon(icon, null, tint = Gold)
+                            Spacer(Modifier.width(11.dp))
+                            Text(label, Modifier.weight(1f), color = Navy, fontWeight = FontWeight.SemiBold)
+                            Icon(Icons.Filled.OpenInNew, null, tint = Muted)
+                        }
+                    }
+                }
+            }
+        }
+        item {
+            Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Navy).border(1.dp, Gold.copy(alpha = .55f), RoundedCornerShape(20.dp)).padding(17.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("GIVE TOWARDS THE WORK", color = GoldLight, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                    Text("MTN Mobile Money", color = Color.White.copy(alpha = .8f), fontSize = 11.sp)
+                    Text("054 688 8663", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                    Text("Account name: MARY MAMA SOSOO", color = GoldLight, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                    Text("Please verify the recipient name and number before confirming a transfer.", color = Color.White.copy(alpha = .65f), fontSize = 10.sp)
+                }
+            }
+        }
+        item {
+            Text("GIDEON GALLEY-FIADONU · IT Department", color = Muted, fontSize = 10.sp, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+        }
     }
 }
 
