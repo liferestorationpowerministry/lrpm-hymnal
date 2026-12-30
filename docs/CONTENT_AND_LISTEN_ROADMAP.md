@@ -1,0 +1,35 @@
+# LRPM HYMNAL — Hymn repositories and Listen audio
+
+## Repository inventory
+
+The current app keeps lyrics in four independent bundled JSON files. Current bundled counts remain English 12, Twi 1, Ewe 0, Ga 0. Source discovery is not the same as permission to redistribute.
+
+See `content/hymn-repositories.json` for source counts and rights status, and `app/src/main/assets/listen/english-midi-catalog.json` for the 507 English public-domain-labelled MIDI entries.
+
+## Listen matching rules
+
+1. Every audio record must have a stable hymn ID and a source record.
+2. English MIDI records in the catalogue are tied to the exact WorshipCommons song ID and title.
+3. A Twi, Ewe or Ga hymn may reuse a tune only after its tune name, meter and relationship to the original hymn are confirmed from a trustworthy source.
+4. Never select audio by approximate title alone.
+5. Never substitute speech, a random instrumental, or a different hymn's recording.
+6. MIDI files are note/event data, not ready-made MP3 recordings. The Android app needs a native SoundFont/MIDI engine, a licensed SoundFont, and a proper foreground playback service before the Listen button can play them.
+7. Instrument choice must be applied to the MIDI synthesizer's program/instrument selection; tempo and key changes must affect the actual playback, not only the settings display.
+8. Lyrics stay bundled and available offline. Audio may be streamed or downloaded with user-controlled Wi-Fi/mobile-data settings.
+
+## Rights gate
+
+- WorshipCommons labels its PD material as public domain in the United States on a best-effort basis; it warns that other countries may differ. Check Ghana rights before bundling or redistributing any track or lyric.
+- The Rejnac Twi repository has an MIT licence file, but the underlying translations and hymnal source rights still need explicit verification.
+- The official Ewe hymnal identifies itself as © 2026 Ghana Volta Mission; the English hymn text and tunes are © 1985 Review & Herald. Obtain written permission before copying.
+- A 695-hymn Ga Lala Wolo edition is documented as published in 2019; no permission to redistribute its contents has been established here.
+- Do not scrape or package the official Ewe website's audio as if it were an instrumental recording or freely licensed.
+
+## Next engineering steps
+
+- Integrate a native MIDI/SoundFont engine with a redistributable SoundFont and confirm its Android ABI/build compatibility.
+- Download MIDI tracks on demand, verify HTTP response, file signature, size and checksum, and cache only after a user chooses download.
+- Build a matching table for Twi/Ewe/Ga using verified tune names and meter.
+- Add foreground Media3/MediaSession controls, seek/progress, pause/resume/stop/cancel, background playback, and the agreed mini-mini player.
+- Add lyric line/verse timing only when timing data is actually available; never fake synchronization.
+- Expand the four lyric collections only after per-item text, attribution, translation, and rights verification.

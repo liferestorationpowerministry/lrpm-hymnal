@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-30",
+  "note": "Source discovery and cataloguing only. Do not bundle third-party lyric text or audio until the exact item’s rights are cleared for Ghana and LRPM distribution.",
+  "collections": [
+    {
+      "language": "English",
+      "appAsset": "app/src/main/assets/hymns/en.json",
+      "currentlyBundled": 12,
+      "discovered": {
+        "source": "ChurchApps WorshipCommonsContent",
+        "url": "https://github.com/ChurchApps/WorshipCommonsContent",
+        "englishCatalogRecords": 683,
+        "publicDomainLabelledInUS": 518,
+        "publicDomainMidiFiles": 507
+      },
+      "status": "Large source catalog identified. 507 exact hymn MIDI tracks indexed separately. Lyrics are not imported in bulk until Ghana rights checks are completed."
+    },
+    {
+      "language": "Twi",
+      "appAsset": "app/src/main/assets/hymns/twi.json",
+      "currentlyBundled": 1,
+      "discovered": {
+        "source": "Rejnac Foundation Memeneda Akwanhwefo Nnwom",
+        "url": "https://github.com/rejnac-foundation/twi-hymnal",
+        "reportedHymnRecords": 770,
+        "licenseFile": "MIT"
+      },
+      "status": "Dataset discovered. MIT repository licence does not by itself prove the compiler owns every underlying hymnal translation. Obtain rights-holder confirmation before importing all lyrics."
+    },
+    {
+      "language": "Ewe",
+      "appAsset": "app/src/main/assets/hymns/ewe.json",
+      "currentlyBundled": 0,
+      "discovered": {
+        "source": "Official Adventist Ewe Hymnal",
+        "url": "https://hymnal.adventistewehymns.org/",
+        "onlineHymns": 333,
+        "rightsNotice": "© 2026 Ghana Volta Mission; English hymn text and tunes © 1985 Review & Herald"
+      },
+      "status": "Official collection found, but copyrighted. Do not copy lyrics or recordings into LRPM without written permission. Website audio is not assumed to be instrumental or reusable."
+    },
+    {
+      "language": "Ga",
+      "appAsset": "app/src/main/assets/hymns/ga.json",
+      "currentlyBundled": 0,
+      "discovered": {
+        "source": "Seventh-day Adventist Ga Lala Wolo history",
+        "url": "https://encyclopedia.adventist.org/article?id=CIBK",
+        "documentedHymnCount": 695,
+        "publication": "2019"
+      },
+      "status": "A 695-hymn collection is historically documented; a redistributable full text/audio repository and licence have not been verified. Do not substitute Dangme."
+    }
+  ],
+  "listen": {
+    "indexedTracks": 507,
+    "indexedLanguage": "English",
+    "format": "Standard MIDI",
+    "source": "https://github.com/ChurchApps/WorshipCommonsContent",
+    "status": "A hymn-specific MIDI index is prepared. The Android app still needs a native SoundFont/MIDI engine and playback-service integration before these tracks can play.",
+    "localLanguageMatching": "Twi, Ewe and Ga audio must be matched by verified tune name, meter and source hymn identity—not by title similarity alone."
+  }
+}
