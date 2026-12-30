@@ -96,11 +96,11 @@ fun AccountScreen(
         if (mode == "register") {
             OutlinedTextField(fullName, { fullName = it }, modifier = Modifier.fillMaxWidth(),
                 label = { Text("Full name") }, singleLine = true)
-            OutlinedTextField(username, { username = it }, modifier = Modifier.fillMaxWidth(),
-                label = { Text("Username") }, singleLine = true)
+            OutlinedTextField(username, { username = it.lowercase().filter { ch -> ch.isLetterOrDigit() || ch == '_' }.take(24) }, modifier = Modifier.fillMaxWidth(),
+                label = { Text("Username (3–24 letters, numbers or _)") }, singleLine = true)
         }
         if (mode != "reset") {
-            OutlinedTextField(email, { email = it.trimStart() }, modifier = Modifier.fillMaxWidth(),
+            OutlinedTextField(email, { email = it.trim().lowercase() }, modifier = Modifier.fillMaxWidth(),
                 label = { Text("Email address") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email))
         }
         OutlinedTextField(password, { password = it }, modifier = Modifier.fillMaxWidth(),
@@ -124,8 +124,12 @@ fun AccountScreen(
                     try {
                         when (mode) {
                             "register" -> {
+                                if (fullName.trim().length < 2) error("Enter your full name.")
+                                if (!username.matches(Regex("^[a-z0-9_]{3,24}$"))) error("Username must be 3–24 characters using letters, numbers or underscores.")
+                                if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email.trim()).matches()) error("Enter a valid email address.")
+                                if (password.length < 8) error("Use a password with at least 8 characters.")
                                 if (password != confirmPassword) error("The passwords do not match.")
-                                LrpmAccountService.register(fullName, username, email, password)
+                                LrpmAccountService.register(fullName.trim(), username.trim().lowercase(), email.trim().lowercase(), password)
                                 if (LrpmAccountService.isSignedIn()) {
                                     onSignedIn()
                                 } else {
@@ -134,6 +138,7 @@ fun AccountScreen(
                                 }
                             }
                             "reset" -> {
+                                if (password.length < 8) error("Use a password with at least 8 characters.")
                                 if (password != confirmPassword) error("The passwords do not match.")
                                 LrpmAccountService.updatePassword(password)
                                 password = ""
@@ -142,7 +147,9 @@ fun AccountScreen(
                                 onPasswordResetCompleted()
                             }
                             else -> {
-                                LrpmAccountService.signIn(email, password)
+                                if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email.trim()).matches()) error("Enter a valid email address.")
+                                if (password.isBlank()) error("Enter your password.")
+                                LrpmAccountService.signIn(email.trim().lowercase(), password)
                                 onSignedIn()
                             }
                         }
@@ -186,7 +193,8 @@ fun AccountScreen(
                     busy = true
                     message = null
                     try {
-                        LrpmAccountService.sendPasswordReset(email)
+                        if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email.trim()).matches()) error("Enter a valid email address first.")
+                        LrpmAccountService.sendPasswordReset(email.trim().lowercase())
                         message = "If the address is registered, a password reset email will arrive shortly."
                     } catch (e: Exception) {
                         message = e.message ?: "Could not send the reset email."
