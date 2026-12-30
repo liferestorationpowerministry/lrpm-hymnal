@@ -379,7 +379,7 @@ private fun LrpmHymnalApp(authCallbackVersion: Int, passwordRecoveryLink: Boolea
                     hymn = selectedHymn, playing = playing,
                     onToggle = { playing = !playing },
                     onStop = { playing = false; hasOpenedPlayer = false; screen = Screen.HYMN_DETAIL },
-                    onClose = { playing = false; hasOpenedPlayer = false; screen = Screen.MAIN }
+                    onClose = { playing = false; screen = Screen.MAIN }
                 )
                 Screen.MAIN -> MainShell(
                     selectedTab = selectedTab,
@@ -392,6 +392,7 @@ private fun LrpmHymnalApp(authCallbackVersion: Int, passwordRecoveryLink: Boolea
                     hasPlayer = hasOpenedPlayer,
                     isPlaying = playing,
                     onPlayer = { screen = Screen.PLAYER },
+                    onClearPlayer = { playing = false; hasOpenedPlayer = false },
                     favoritesCount = favorites.size,
                     recentHymns = recentHymns,
                     onOpenRecentHymn = openHymn,
@@ -471,7 +472,7 @@ private fun SplashScreen(message: String, displayName: String?, variant: Int) {
 private fun MainShell(
     selectedTab: Tab, onTab: (Tab) -> Unit, onOpenSettings: () -> Unit,
     onOpenHymns: () -> Unit, onOpenFavorites: () -> Unit, onSelectHymnLanguage: (String) -> Unit, onOpenSignIn: () -> Unit,
-    hasPlayer: Boolean, isPlaying: Boolean, onPlayer: () -> Unit, favoritesCount: Int,
+    hasPlayer: Boolean, isPlaying: Boolean, onPlayer: () -> Unit, onClearPlayer: () -> Unit, favoritesCount: Int,
     recentHymns: List<Hymn>, onOpenRecentHymn: (Hymn) -> Unit, featuredHymn: Hymn?,
     hymnCounts: Map<String, Int>, hymnsTotal: Int, announcements: List<HymnalAnnouncement>,
     isSignedIn: Boolean, memberId: String?, accountName: String?, accountEmail: String?,
@@ -661,7 +662,10 @@ private fun MainShell(
                                 Text("HYMN READ-ALOUD", color = GoldLight, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
                                 Text(if (isPlaying) "Reading lyrics aloud" else "Read-aloud paused", color = Color.White, fontSize = 11.sp)
                             }
-                            Icon(if (isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow, null, tint = Gold)
+                            Icon(Icons.Filled.OpenInFull, "Open read-aloud player", tint = Gold)
+                            IconButton(onClick = onClearPlayer, modifier = Modifier.size(34.dp)) {
+                                Icon(Icons.Filled.Close, "Dismiss mini player", tint = Color.White.copy(alpha = .8f), modifier = Modifier.size(18.dp))
+                            }
                         }
                     }
                 }
