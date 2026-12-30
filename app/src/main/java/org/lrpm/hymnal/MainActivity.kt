@@ -114,7 +114,22 @@ private fun LrpmHymnalApp(authCallbackVersion: Int) {
     }
     var selectedTab by remember { mutableStateOf(Tab.HOME) }
     var screen by remember { mutableStateOf(if (signedIn || guestId != null) Screen.MAIN else Screen.ACCOUNT) }
-    var selectedLanguage by remember { mutableStateOf("English") }
+    LaunchedEffect(authCallbackVersion) {
+        // Give the Supabase SDK a moment to restore its saved session before choosing the entry screen.
+        delay(350)
+        if (LrpmAccountService.isSignedIn()) {
+            signedIn = true
+            screen = Screen.MAIN
+            guestId = null
+            prefs.edit().remove("guest_id").apply()
+            accountName = LrpmAccountService.currentFullName()
+            accountEmail = LrpmAccountService.currentEmail()
+            runCatching {
+                LrpmAccountService.currentMemberNumber()?.let { memberNumber = it.toString() }
+            }
+        }
+    }
+    var selectedLanguage by remember { mutableStateOf(prefs.getString("app_language", "English") ?: "English") }
     var pendingLanguage by remember { mutableStateOf("English") }
     var languageDialog by remember { mutableStateOf(false) }
     var selectedHymn by remember { mutableStateOf<Hymn?>(null) }
@@ -157,7 +172,7 @@ private fun LrpmHymnalApp(authCallbackVersion: Int) {
                 Screen.SETTINGS -> SettingsScreen(
                     selectedLanguage, pendingLanguage,
                     onPending = { pendingLanguage = it },
-                    onConfirm = { selectedLanguage = pendingLanguage; screen = Screen.MAIN },
+                    onConfirm = { selectedLanguage = pendingLanguage; prefs.edit().putString("app_language", pendingLanguage).apply(); screen = Screen.MAIN },
                     onBack = { screen = Screen.MAIN }
                 )
                 Screen.HYMNS_LIST -> HymnsScreen(
@@ -238,7 +253,7 @@ private fun LrpmHymnalApp(authCallbackVersion: Int) {
                     onDismissRequest = { languageDialog = false },
                     title = { Text("Confirm language change") },
                     text = { Text("Change the app language to $pendingLanguage? This affects the app interface, not hymn-language availability.") },
-                    confirmButton = { TextButton(onClick = { selectedLanguage = pendingLanguage; languageDialog = false }) { Text("Confirm") } },
+                    confirmButton = { TextButton(onClick = { selectedLanguage = pendingLanguage; prefs.edit().putString("app_language", pendingLanguage).apply(); languageDialog = false }) { Text("Confirm") } },
                     dismissButton = { TextButton(onClick = { pendingLanguage = selectedLanguage; languageDialog = false }) { Text("Cancel") } }
                 )
             }
