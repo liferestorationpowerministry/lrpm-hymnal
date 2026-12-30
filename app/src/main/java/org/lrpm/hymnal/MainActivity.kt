@@ -838,7 +838,7 @@ private fun MainShell(
                     Text("SOURCE & LICENCES", color = Gold, fontWeight = FontWeight.Bold, fontSize = 12.sp)
                     Text("Sources include Project Gutenberg and WorshipCommonsContent; each hymn retains its credited authorship and applicable source/licence details. LRPM claims no ownership of third-party works.", color = Ink, fontSize = 12.sp)
                     Text("CREDIT", color = Gold, fontWeight = FontWeight.Bold, fontSize = 12.sp)
-                    Text("Source: github.com/ChurchApps/WorshipCommonsContent · All rights remain with their respective creators/rightsholders; LRPM claims no ownership.", color = Ink, fontSize = 11.sp)
+                    Text("Source: ChurchApps WorshipCommonsContent (GitHub). Hymns remain the works of their respective authors and rights holders; LRPM claims no ownership.", color = Ink, fontSize = 11.sp)
                     Text("ACCOUNT PRIVACY", color = Gold, fontWeight = FontWeight.Bold, fontSize = 12.sp)
                     Text("Account information supports sign-in and account features in LRPM HYMNAL. Hymn texts in the bundled collections remain available offline.", color = Ink, fontSize = 12.sp)
                 }
