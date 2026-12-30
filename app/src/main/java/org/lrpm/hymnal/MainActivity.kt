@@ -98,7 +98,7 @@ private enum class Tab(val label: String) {
     HOME("Home"), HYMNS("Hymns"), GIDEON_AI("GIDEON AI"), PROFILE("Profile"), MINISTRY("Ministry")
 }
 
-private enum class Screen { MAIN, SCRIPTURE, SETTINGS, HYMNS_LIST, HYMN_DETAIL, PLAYER, ACCOUNT }
+private enum class Screen { MAIN, SCRIPTURE, SETTINGS, HYMNS_LIST, HYMN_DETAIL, PLAYER, INSTRUMENTAL_LISTEN, ACCOUNT }
 
 private data class Hymn(
     val id: String,
@@ -334,9 +334,13 @@ private fun LrpmHymnalApp(authCallbackVersion: Int, passwordRecoveryLink: Boolea
                     onBack = { screen = Screen.MAIN }
                 )
                 Screen.HYMN_DETAIL -> selectedHymn?.let { hymn ->
+                    val hymnIndex = hymns.indexOfFirst { it.id == hymn.id }
                     HymnDetailScreen(hymn, favorites.contains(hymn.id),
                         onFavorite = { toggleFavorite(hymn.id) },
-                        onListen = { hasOpenedPlayer = true; playing = true; screen = Screen.PLAYER },
+                        onReadAloud = { hasOpenedPlayer = true; playing = true; screen = Screen.PLAYER },
+                        onInstrumentalListen = { playing = false; hasOpenedPlayer = false; screen = Screen.INSTRUMENTAL_LISTEN },
+                        onPrevious = { if (hymnIndex > 0) selectedHymn = hymns[hymnIndex - 1] },
+                        onNext = { if (hymnIndex >= 0 && hymnIndex < hymns.lastIndex) selectedHymn = hymns[hymnIndex + 1] },
                         onShare = {
                             val shareText = buildString {
                                 append(hymn.title).append("\n\n").append(hymn.lyrics)
@@ -399,8 +403,9 @@ private fun LrpmHymnalApp(authCallbackVersion: Int, passwordRecoveryLink: Boolea
                     hymn = selectedHymn, playing = playing,
                     onToggle = { playing = !playing },
                     onStop = { playing = false; hasOpenedPlayer = false; screen = Screen.HYMN_DETAIL },
-                    onClose = { playing = false; screen = Screen.MAIN }
+                    onClose = { playing = false; hasOpenedPlayer = false; screen = Screen.HYMN_DETAIL }
                 )
+                Screen.INSTRUMENTAL_LISTEN -> InstrumentalListenScreen(hymn = selectedHymn, onBack = { screen = Screen.HYMN_DETAIL })
                 Screen.MAIN -> MainShell(
                     selectedTab = selectedTab,
                     onTab = { selectedTab = it },
@@ -1489,7 +1494,7 @@ private fun HymnsScreen(
 }
 
 @Composable
-private fun HymnDetailScreen(hymn: Hymn, favorite: Boolean, onFavorite: () -> Unit, onListen: () -> Unit, onShare: () -> Unit, onCopy: () -> Unit, onBack: () -> Unit) {
+private fun HymnDetailScreen(hymn: Hymn, favorite: Boolean, onFavorite: () -> Unit, onReadAloud: () -> Unit, onInstrumentalListen: () -> Unit, onPrevious: () -> Unit, onNext: () -> Unit, onShare: () -> Unit, onCopy: () -> Unit, onBack: () -> Unit) {
     val context = LocalContext.current
     val notePrefs = remember { context.getSharedPreferences("lrpm_hymnal_hymn_notes", android.content.Context.MODE_PRIVATE) }
     var personalNote by remember(hymn.id) { mutableStateOf(notePrefs.getString(hymn.id, "") ?: "") }
@@ -1661,21 +1666,30 @@ private fun HymnDetailScreen(hymn: Hymn, favorite: Boolean, onFavorite: () -> Un
             )
         }
         Spacer(Modifier.height(18.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            OutlinedButton(onClick = onFavorite, modifier = Modifier.weight(1f)) {
-                Icon(if (favorite) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder, null)
-                Spacer(Modifier.width(6.dp)); Text(if (favorite) "Saved" else "Favourite")
+        Divider(color = Gold.copy(alpha = .35f), thickness = 1.dp)
+        Text("Hymn actions", color = Navy, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedButton(onClick = onPrevious, modifier = Modifier.weight(1f)) {
+                Icon(Icons.Filled.ChevronLeft, null); Spacer(Modifier.width(3.dp)); Text("Previous")
             }
-            Button(onClick = onListen, modifier = Modifier.weight(1f), colors = ButtonDefaults.buttonColors(containerColor = Navy)) {
-                Icon(Icons.Filled.RecordVoiceOver, null); Spacer(Modifier.width(6.dp)); Text("Read aloud")
+            OutlinedButton(onClick = onNext, modifier = Modifier.weight(1f)) {
+                Text("Next"); Spacer(Modifier.width(3.dp)); Icon(Icons.Filled.ChevronRight, null)
             }
         }
-        OutlinedButton(
-            onClick = {},
-            enabled = false,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Icon(Icons.Filled.MusicNote, null); Spacer(Modifier.width(7.dp)); Text("Instrumental Listen · matched recording unavailable")
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedButton(onClick = onFavorite, modifier = Modifier.weight(1f)) {
+                Icon(if (favorite) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder, null)
+                Spacer(Modifier.width(5.dp)); Text(if (favorite) "Favourited" else "Add to favourites")
+            }
+            OutlinedButton(onClick = onShare, modifier = Modifier.weight(1f)) {
+                Icon(Icons.Filled.Share, null); Spacer(Modifier.width(5.dp)); Text("Share")
+            }
+        }
+        Button(onClick = onInstrumentalListen, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = Navy)) {
+            Icon(Icons.Filled.MusicNote, null); Spacer(Modifier.width(8.dp)); Text("Listen · Instrumental")
+        }
+        OutlinedButton(onClick = onReadAloud, modifier = Modifier.fillMaxWidth()) {
+            Icon(Icons.Filled.RecordVoiceOver, null); Spacer(Modifier.width(8.dp)); Text("Read aloud")
         }
     }
 }
@@ -1684,6 +1698,52 @@ private fun HymnDetailScreen(hymn: Hymn, favorite: Boolean, onFavorite: () -> Un
 private fun MetadataLine(label: String, value: String?) {
     if (!value.isNullOrBlank()) Row(Modifier.padding(top = 6.dp)) {
         Text("$label: ", color = Muted, fontSize = 13.sp); Text(value, color = Ink, fontSize = 13.sp)
+    }
+}
+
+@Composable
+private fun InstrumentalListenScreen(hymn: Hymn?, onBack: () -> Unit) {
+    var instrument by remember(hymn?.id) { mutableStateOf("Piano") }
+    var tempo by remember(hymn?.id) { mutableFloatStateOf(100f) }
+    val instruments = listOf("Piano", "Keyboard", "Organ", "Guitar", "Violin", "Flute", "Strings", "Brass", "Cello", "Harp", "Saxophone", "Drums")
+    Column(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Navy, NavyLight))).verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(22.dp), verticalArrangement = Arrangement.spacedBy(15.dp)) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = onBack) { Icon(Icons.Filled.ArrowBack, "Back to hymn", tint = Color.White) }
+            Text("INSTRUMENTAL LISTEN", color = GoldLight, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+        }
+        Text(hymn?.title ?: "Selected hymn", color = Color.White, fontSize = 25.sp, fontWeight = FontWeight.Bold)
+        Text(hymn?.language ?: "", color = GoldLight, fontSize = 13.sp)
+        Surface(color = Color.White.copy(alpha = .08f), shape = RoundedCornerShape(20.dp), border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .45f))) {
+            Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Icon(Icons.Filled.MusicNote, null, tint = GoldLight, modifier = Modifier.size(42.dp))
+                Text("Choose an instrumental sound", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                Text("Choose the sound and preferred tempo for this hymn.", color = Color.White.copy(alpha = .72f), fontSize = 11.sp)
+                instruments.chunked(3).forEach { group ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        group.forEach { name ->
+                            FilterChip(selected = instrument == name, onClick = { instrument = name }, label = { Text(name, fontSize = 10.sp) },
+                                colors = FilterChipDefaults.filterChipColors(selectedContainerColor = Gold, selectedLabelColor = Navy, labelColor = Color.White))
+                        }
+                    }
+                }
+                Text("Tempo · ${tempo.roundToInt()} BPM", color = GoldLight, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+                Slider(value = tempo, onValueChange = { tempo = it }, valueRange = 50f..160f,
+                    colors = SliderDefaults.colors(thumbColor = Gold, activeTrackColor = Gold))
+            }
+        }
+        Surface(color = Color(0xFF3A2E1B), shape = RoundedCornerShape(16.dp), border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .55f))) {
+            Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("MATCHED RECORDING NOT AVAILABLE", color = GoldLight, fontWeight = FontWeight.Bold, fontSize = 11.sp, letterSpacing = .7.sp)
+                Text("A verified instrumental arrangement for this exact hymn has not yet been added. Playback is not started and no unrelated music will be substituted.", color = Color.White, fontSize = 12.sp, lineHeight = 18.sp)
+                Text("Instrument: $instrument · Tempo preference: ${tempo.roundToInt()} BPM", color = GoldLight, fontSize = 11.sp)
+            }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            OutlinedButton(onClick = onBack, modifier = Modifier.weight(1f)) { Text("Return to hymn", color = GoldLight) }
+            Button(onClick = {}, enabled = false, modifier = Modifier.weight(1f), colors = ButtonDefaults.buttonColors(containerColor = Gold, disabledContainerColor = Gold.copy(alpha = .35f))) {
+                Icon(Icons.Filled.PlayArrow, null); Spacer(Modifier.width(5.dp)); Text("Play", color = Navy)
+            }
+        }
     }
 }
 
