@@ -1013,25 +1013,181 @@ private fun PlayerScreen(hymn: Hymn?, playing: Boolean, onToggle: () -> Unit, on
     }
 }
 
+private data class GideonChatMessage(val role: String, val text: String)
+private data class GideonArchivedChat(val id: String, val title: String, val messages: List<GideonChatMessage>)
+
+private fun readGideonMessages(raw: String?): List<GideonChatMessage> = runCatching {
+    val array = org.json.JSONArray(raw ?: "[]")
+    (0 until array.length()).mapNotNull { i ->
+        val item = array.optJSONObject(i) ?: return@mapNotNull null
+        val text = item.optString("text")
+        if (text.isBlank()) null else GideonChatMessage(item.optString("role", "assistant"), text)
+    }
+}.getOrDefault(emptyList())
+
+private fun writeGideonMessages(messages: List<GideonChatMessage>): String =
+    org.json.JSONArray().apply {
+        messages.forEach { put(org.json.JSONObject().put("role", it.role).put("text", it.text)) }
+    }.toString()
+
+private fun readGideonArchive(raw: String?): List<GideonArchivedChat> = runCatching {
+    val array = org.json.JSONArray(raw ?: "[]")
+    (0 until array.length()).mapNotNull { i ->
+        val item = array.optJSONObject(i) ?: return@mapNotNull null
+        val messages = readGideonMessages(item.optJSONArray("messages")?.toString())
+        if (messages.isEmpty()) null else GideonArchivedChat(
+            item.optString("id", i.toString()),
+            item.optString("title", "Worship conversation"),
+            messages
+        )
+    }
+}.getOrDefault(emptyList())
+
+private fun writeGideonArchive(chats: List<GideonArchivedChat>): String =
+    org.json.JSONArray().apply {
+        chats.forEach { chat ->
+            put(org.json.JSONObject().put("id", chat.id).put("title", chat.title)
+                .put("messages", org.json.JSONArray(writeGideonMessages(chat.messages))))
+        }
+    }.toString()
+
 @Composable
 private fun GideonAiScreen() {
-    Column(Modifier.fillMaxSize().padding(22.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Text("GIDEON AI", color = Navy, fontSize = 27.sp, fontWeight = FontWeight.Bold)
-        Text("A thoughtful companion for exploring hymn meaning, Scripture references and worship preparation.", color = Muted)
-        Surface(color = Navy, shape = RoundedCornerShape(24.dp)) {
-            Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Icon(Icons.Filled.AutoAwesome, null, tint = Gold, modifier = Modifier.size(34.dp))
-                Text("Ask about a hymn or Scripture", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 18.sp)
-                Text("GIDEON AI will be connected after its ministry-approved AI service and safety settings are configured.", color = Color.White.copy(alpha = .75f), fontSize = 13.sp)
+    val context = LocalContext.current
+    val prefs = remember { context.getSharedPreferences("lrpm_hymnal_gideon", android.content.Context.MODE_PRIVATE) }
+    val messages = remember {
+        mutableStateListOf<GideonChatMessage>().apply {
+            addAll(readGideonMessages(prefs.getString("active_messages", "[]")))
+        }
+    }
+    var archive by remember { mutableStateOf(readGideonArchive(prefs.getString("chat_archive", "[]"))) }
+    var sessionTitle by remember { mutableStateOf(prefs.getString("active_title", "New conversation") ?: "New conversation") }
+    var input by remember { mutableStateOf("") }
+    var busy by remember { mutableStateOf(false) }
+    var historyOpen by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+
+    LaunchedEffect(messages.toList()) {
+        prefs.edit().putString("active_messages", writeGideonMessages(messages.toList()))
+            .putString("active_title", sessionTitle).apply()
+    }
+    fun archiveCurrent() {
+        if (messages.isNotEmpty()) {
+            val title = messages.firstOrNull { it.role == "user" }?.text?.take(54) ?: sessionTitle
+            archive = listOf(GideonArchivedChat(java.util.UUID.randomUUID().toString(), title, messages.toList())) + archive
+            prefs.edit().putString("chat_archive", writeGideonArchive(archive)).apply()
+        }
+    }
+    fun startNewChat() {
+        archiveCurrent()
+        messages.clear()
+        sessionTitle = "New conversation"
+        prefs.edit().putString("active_messages", "[]").putString("active_title", sessionTitle).apply()
+    }
+    fun sendMessage() {
+        val question = input.trim()
+        if (question.isBlank() || busy) return
+        if (messages.isEmpty()) sessionTitle = question.take(54)
+        messages.add(GideonChatMessage("user", question))
+        input = ""
+        scope.launch {
+            busy = true
+            try {
+                val answer = GideonAiService.ask(question)
+                messages.add(GideonChatMessage("assistant", answer))
+            } catch (error: Exception) {
+                messages.add(GideonChatMessage("assistant", error.message ?: "Gideon could not connect. Please try again."))
+            } finally {
+                busy = false
             }
         }
-        Text("Suggested study themes", color = Navy, fontWeight = FontWeight.Bold)
-        listOf("The theology of praise", "Hymns about the Holy Spirit", "Scriptures for thanksgiving").forEach {
-            Surface(color = Color.White, shape = RoundedCornerShape(14.dp)) {
-                Row(Modifier.fillMaxWidth().padding(15.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Filled.MenuBook, null, tint = Gold); Spacer(Modifier.width(12.dp)); Text(it, color = Ink)
+    }
+
+    Column(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text("GIDEON AI", color = Navy, fontSize = 25.sp, fontWeight = FontWeight.Bold)
+                Text("Your LRPM hymn and worship study companion", color = Muted, fontSize = 11.sp)
+            }
+            TextButton(onClick = { historyOpen = true }) {
+                Icon(Icons.Filled.History, null); Spacer(Modifier.width(4.dp)); Text("History")
+            }
+            IconButton(onClick = { if (!busy) startNewChat() }, enabled = !busy) {
+                Icon(Icons.Filled.Add, "New conversation", tint = Navy)
+            }
+        }
+        Surface(color = Color(0xFFF4EBD8), shape = RoundedCornerShape(14.dp)) {
+            Row(Modifier.fillMaxWidth().padding(11.dp), verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Filled.AutoAwesome, null, tint = Color(0xFF9A7437))
+                Spacer(Modifier.width(8.dp))
+                Text(sessionTitle, color = Navy, fontSize = 11.sp, maxLines = 1, modifier = Modifier.weight(1f))
+                Text("Private on this device", color = Muted, fontSize = 9.sp)
+            }
+        }
+        if (messages.isEmpty()) {
+            Column(Modifier.weight(1f).fillMaxWidth(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+                Icon(Icons.Filled.AutoAwesome, null, tint = Gold, modifier = Modifier.size(52.dp))
+                Text("Peace be with you.", color = Navy, fontSize = 21.sp, fontWeight = FontWeight.Bold)
+                Text("Ask Gideon about a hymn, its meaning, Scripture, worship or devotional preparation.", color = Muted, textAlign = TextAlign.Center, fontSize = 13.sp, modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp))
+                listOf("Explain the meaning of a hymn", "Find Scriptures about thanksgiving", "Help me prepare a worship service").forEach { suggestion ->
+                    OutlinedButton(onClick = { input = suggestion }, modifier = Modifier.fillMaxWidth()) { Text(suggestion, fontSize = 11.sp) }
                 }
             }
+        } else {
+            LazyColumn(Modifier.weight(1f).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(9.dp), contentPadding = PaddingValues(vertical = 6.dp)) {
+                items(messages) { message ->
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = if (message.role == "user") Arrangement.End else Arrangement.Start) {
+                        Surface(
+                            color = if (message.role == "user") Navy else Color.White,
+                            shape = RoundedCornerShape(17.dp),
+                            border = if (message.role == "user") null else androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .25f)),
+                            modifier = Modifier.widthIn(max = 330.dp)
+                        ) {
+                            Text(message.text, color = if (message.role == "user") Color.White else Ink, fontSize = 13.sp, lineHeight = 20.sp, modifier = Modifier.padding(13.dp))
+                        }
+                    }
+                }
+                if (busy) item { LinearProgressIndicator(Modifier.fillMaxWidth(), color = Gold) }
+            }
+        }
+        Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedTextField(
+                value = input, onValueChange = { input = it }, modifier = Modifier.weight(1f),
+                placeholder = { Text("Ask Gideon…") }, minLines = 1, maxLines = 4,
+                shape = RoundedCornerShape(18.dp), enabled = !busy
+            )
+            FilledIconButton(onClick = { sendMessage() }, enabled = input.isNotBlank() && !busy,
+                colors = IconButtonDefaults.filledIconButtonColors(containerColor = Navy, contentColor = GoldLight)) {
+                Icon(Icons.Filled.Send, "Send question")
+            }
+        }
+        if (historyOpen) {
+            AlertDialog(
+                onDismissRequest = { historyOpen = false },
+                title = { Text("Previous conversations") },
+                text = {
+                    if (archive.isEmpty()) Text("Your previous conversations will appear here when you start a new chat.", color = Muted)
+                    else LazyColumn(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.heightIn(max = 360.dp)) {
+                        items(archive) { chat ->
+                            TextButton(onClick = {
+                                if (messages.isNotEmpty()) archiveCurrent()
+                                messages.clear()
+                                messages.addAll(chat.messages)
+                                sessionTitle = chat.title
+                                archive = archive.filterNot { it.id == chat.id }
+                                prefs.edit().putString("chat_archive", writeGideonArchive(archive)).apply()
+                                historyOpen = false
+                            }, modifier = Modifier.fillMaxWidth()) {
+                                Column(Modifier.fillMaxWidth()) {
+                                    Text(chat.title, color = Navy, maxLines = 1)
+                                    Text("${chat.messages.size} messages", color = Muted, fontSize = 10.sp)
+                                }
+                            }
+                        }
+                    }
+                },
+                confirmButton = { TextButton(onClick = { historyOpen = false }) { Text("Close") } }
+            )
         }
     }
 }
