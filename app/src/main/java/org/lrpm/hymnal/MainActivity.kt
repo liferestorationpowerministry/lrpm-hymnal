@@ -292,6 +292,7 @@ private fun LrpmHymnalApp(authCallbackVersion: Int) {
                     favoritesCount = favorites.size,
                     recentHymns = recentHymns,
                     onOpenRecentHymn = openHymn,
+                    featuredHymn = hymns.getOrNull(java.time.LocalDate.now().dayOfYear % (hymns.size.coerceAtLeast(1))),
                     hymnCounts = hymns.groupingBy { it.language }.eachCount(),
                     hymnsTotal = hymns.size,
                     isSignedIn = signedIn,
@@ -367,7 +368,7 @@ private fun MainShell(
     selectedTab: Tab, onTab: (Tab) -> Unit, onOpenSettings: () -> Unit,
     onOpenHymns: () -> Unit, onOpenFavorites: () -> Unit, onSelectHymnLanguage: (String) -> Unit, onOpenSignIn: () -> Unit,
     hasPlayer: Boolean, isPlaying: Boolean, onPlayer: () -> Unit, favoritesCount: Int,
-    recentHymns: List<Hymn>, onOpenRecentHymn: (Hymn) -> Unit,
+    recentHymns: List<Hymn>, onOpenRecentHymn: (Hymn) -> Unit, featuredHymn: Hymn?,
     hymnCounts: Map<String, Int>, hymnsTotal: Int,
     isSignedIn: Boolean, memberId: String?, accountName: String?, accountEmail: String?,
     guestId: String?, onLogout: () -> Unit
@@ -402,7 +403,7 @@ private fun MainShell(
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             when (selectedTab) {
-                Tab.HOME -> HomeScreen(onOpenHymns, onOpenFavorites, onSelectHymnLanguage, onOpenSettings, favoritesCount, accountName, guestId, recentHymns, onOpenRecentHymn, hymnCounts, hymnsTotal)
+                Tab.HOME -> HomeScreen(onOpenHymns, onOpenFavorites, onSelectHymnLanguage, onOpenSettings, favoritesCount, accountName, guestId, recentHymns, onOpenRecentHymn, featuredHymn, hymnCounts, hymnsTotal)
                 Tab.HYMNS -> HymnsLanding(onSelectHymnLanguage, hymnCounts)
                 Tab.GIDEON_AI -> GideonAiScreen()
                 Tab.PROFILE -> ProfileScreen(
@@ -433,7 +434,7 @@ private fun MainShell(
 }
 
 @Composable
-private fun HomeScreen(onHymns: () -> Unit, onFavorites: () -> Unit, onSelectLanguage: (String) -> Unit, onSettings: () -> Unit, favorites: Int, accountName: String?, guestId: String?, recentHymns: List<Hymn>, onOpenRecentHymn: (Hymn) -> Unit, hymnCounts: Map<String, Int>, hymnsTotal: Int) {
+private fun HomeScreen(onHymns: () -> Unit, onFavorites: () -> Unit, onSelectLanguage: (String) -> Unit, onSettings: () -> Unit, favorites: Int, accountName: String?, guestId: String?, recentHymns: List<Hymn>, onOpenRecentHymn: (Hymn) -> Unit, featuredHymn: Hymn?, hymnCounts: Map<String, Int>, hymnsTotal: Int) {
     val greeting = when (java.time.LocalTime.now().hour) { in 5..11 -> "Good morning"; in 12..16 -> "Good afternoon"; else -> "Good evening" }
     val dailyReadings = listOf(
         "The LORD is my shepherd; I shall not want. — Psalm 23:1 (KJV)",
@@ -468,6 +469,20 @@ private fun HomeScreen(onHymns: () -> Unit, onFavorites: () -> Unit, onSelectLan
                         Text("Explore hymns", fontWeight = FontWeight.Bold)
                         Spacer(Modifier.width(8.dp)); Icon(Icons.Filled.ArrowForward, null)
                     }
+                }
+            }
+        }
+        if (featuredHymn != null) item {
+            Surface(Modifier.fillMaxWidth().clickable { onOpenRecentHymn(featuredHymn) }, color = Color(0xFFF4EBD8), shape = RoundedCornerShape(20.dp)) {
+                Row(Modifier.padding(17.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Filled.AutoAwesome, null, tint = Color(0xFF9A7437), modifier = Modifier.size(28.dp))
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text("Hymn of the day", color = Color(0xFF9A7437), fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                        Text(featuredHymn.title, color = Navy, fontWeight = FontWeight.Bold)
+                        Text("${featuredHymn.language} · ${featuredHymn.category}", color = Muted, fontSize = 11.sp)
+                    }
+                    Icon(Icons.Filled.ChevronRight, null, tint = Muted)
                 }
             }
         }
@@ -594,13 +609,20 @@ private fun HymnsScreen(
     category: String, onCategory: (String) -> Unit, hymns: List<Hymn>,
     favorites: List<String>, onOpen: (Hymn) -> Unit, onBack: () -> Unit
 ) {
-    val categories = listOf("All", "Favorites", "Praise", "Worship", "Thanksgiving", "Prayer", "Communion", "Christmas", "Easter", "Faith", "Hope", "Comfort", "Guidance", "General")
+    var sortMode by remember { mutableStateOf("A–Z") }
+    val availableCategories = hymns.filter { category == "Favorites" || it.language == language }.map { it.category }.distinct().sorted()
+    val categories = listOf("All", "Favorites") + availableCategories.filter { it != "All" && it != "Favorites" }
     val filtered = hymns.filter {
         (category == "Favorites" || it.language == language) && (category == "All" || (category == "Favorites" && favorites.contains(it.id)) || it.category == category) &&
             (search.isBlank() || it.title.contains(search, true) || it.firstLine.contains(search, true) ||
                 it.author.orEmpty().contains(search, true) || it.composer.orEmpty().contains(search, true) ||
                 it.translator.orEmpty().contains(search, true) || it.source.orEmpty().contains(search, true) ||
                 it.lyrics.contains(search, true))
+    }
+    val ordered = when (sortMode) {
+        "Z–A" -> filtered.sortedByDescending { it.title.lowercase() }
+        "Recently added" -> filtered.sortedByDescending { it.id }
+        else -> filtered.sortedBy { it.title.lowercase() }
     }
     Column(Modifier.fillMaxSize().padding(horizontal = 18.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -624,7 +646,18 @@ private fun HymnsScreen(
             }
         }
         Spacer(Modifier.height(8.dp))
-        Text(if (category == "Favorites") "${filtered.size} saved hymns across all languages" else "${filtered.size} hymns shown · ${hymns.count { it.language == language }} in $language", color = Muted, fontSize = 11.sp)
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text(if (category == "Favorites") "${filtered.size} saved hymns across all languages" else "${filtered.size} results · ${hymns.count { it.language == language }} in $language", color = Muted, fontSize = 11.sp, modifier = Modifier.weight(1f))
+            var sortExpanded by remember { mutableStateOf(false) }
+            Box {
+                TextButton(onClick = { sortExpanded = true }) { Icon(Icons.Filled.Sort, null, modifier = Modifier.size(16.dp)); Spacer(Modifier.width(4.dp)); Text(sortMode, fontSize = 11.sp) }
+                DropdownMenu(expanded = sortExpanded, onDismissRequest = { sortExpanded = false }) {
+                    listOf("A–Z", "Z–A", "Recently added").forEach { option ->
+                        DropdownMenuItem(text = { Text(option) }, onClick = { sortMode = option; sortExpanded = false })
+                    }
+                }
+            }
+        }
         Spacer(Modifier.height(8.dp))
         if (filtered.isEmpty()) {
             Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
@@ -636,7 +669,7 @@ private fun HymnsScreen(
             }
         } else {
             LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                items(filtered, key = { it.id }) { hymn ->
+                items(ordered, key = { it.id }) { hymn ->
                     Surface(Modifier.fillMaxWidth().clickable { onOpen(hymn) }, color = Color.White, shape = RoundedCornerShape(16.dp)) {
                         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Filled.MusicNote, null, tint = Gold)
