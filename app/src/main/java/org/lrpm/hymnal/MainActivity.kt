@@ -104,6 +104,7 @@ private data class Hymn(
     val id: String,
     val number: String? = null,
     val lrpmTag: String? = null,
+    val tags: List<String> = emptyList(),
     val title: String,
     val firstLine: String,
     val language: String,
@@ -243,6 +244,9 @@ private fun LrpmHymnalApp(authCallbackVersion: Int, passwordRecoveryLink: Boolea
                                 id = item.optString("id", "$code-${index + 1}"),
                                 number = item.optString("number").takeIf { it.isNotBlank() },
                                 lrpmTag = item.optString("lrpmTag").takeIf { it.isNotBlank() },
+                                tags = (item.optJSONArray("lrpmTags") ?: item.optJSONArray("tags"))?.let { tagArray ->
+                                    (0 until tagArray.length()).map { tagArray.optString(it) }.filter { it.isNotBlank() }.distinct()
+                                } ?: emptyList(),
                                 title = title,
                                 firstLine = item.optString("firstLine", lyrics.lineSequence().firstOrNull().orEmpty()),
                                 language = language,
@@ -1373,7 +1377,7 @@ private fun HymnsScreen(
         (category == "Favorites" || it.language == language) && (category == "All" || (category == "Favorites" && favorites.contains(it.id)) || it.category == category) &&
             (matchesQuery(it.title) || matchesQuery(it.firstLine) || matchesQuery(it.number) || matchesQuery(it.author) ||
                 matchesQuery(it.composer) || matchesQuery(it.tune) || matchesQuery(it.scriptureReference) ||
-                matchesQuery(it.translator) || matchesQuery(it.source) || matchesQuery(it.year) || matchesQuery(it.history) || matchesQuery(it.category) || matchesQuery(it.lrpmTag) || matchesQuery(it.lyrics)) &&
+                matchesQuery(it.translator) || matchesQuery(it.source) || matchesQuery(it.year) || matchesQuery(it.history) || matchesQuery(it.category) || matchesQuery(it.lrpmTag) || matchesQuery(it.tags.joinToString(" ")) || matchesQuery(it.lyrics)) &&
             when (metadataFilter) {
                 "Has lyrics" -> it.lyrics.isNotBlank()
                 "Has author" -> !it.author.isNullOrBlank()
