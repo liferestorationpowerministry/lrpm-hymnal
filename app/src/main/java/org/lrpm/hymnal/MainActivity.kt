@@ -539,6 +539,7 @@ private fun HomeScreen(
     recentHymns: List<Hymn>, onOpenRecentHymn: (Hymn) -> Unit, featuredHymn: Hymn?,
     hymnCounts: Map<String, Int>, hymnsTotal: Int, announcements: List<HymnalAnnouncement>
 ) {
+    val context = LocalContext.current
     val greeting = when (java.time.LocalTime.now().hour) {
         in 5..11 -> "Good morning"
         in 12..16 -> "Good afternoon"
@@ -686,6 +687,7 @@ private fun HomeScreen(
                 }
             }
         }
+        item { HomeWorshipTools() }
         item {
             Surface(
                 Modifier.fillMaxWidth().clickable(onClick = onGideon),
@@ -719,7 +721,7 @@ private fun HomeScreen(
                         val target = announcement.actionUrl.orEmpty()
                         val uri = android.net.Uri.parse(target)
                         if (uri.scheme == "https" || uri.scheme == "http") {
-                            runCatching { LocalContext.current.startActivity(Intent(Intent.ACTION_VIEW, uri)) }
+                            runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, uri)) }
                         }
                     }, color = Color.White, shape = RoundedCornerShape(14.dp),
                         border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .22f))) {
@@ -1801,9 +1803,9 @@ private fun MinistryScreen() {
             Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
                 Text("CONNECT WITH THE MINISTRY", color = Color(0xFF9A7437), fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
                 listOf(
-                    Triple("Facebook", facebook, Icons.Filled.Facebook),
+                    Triple("Facebook", facebook, Icons.Filled.Public),
                     Triple("Instagram", instagram, Icons.Filled.CameraAlt),
-                    Triple("TikTok", tiktok, Icons.Filled.MusicVideo)
+                    Triple("TikTok", tiktok, Icons.Filled.PlayCircle)
                 ).forEach { (label, url, icon) ->
                     Surface(Modifier.fillMaxWidth().clickable { openLink(url) }, color = Color.White, shape = RoundedCornerShape(14.dp), border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .25f))) {
                         Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
