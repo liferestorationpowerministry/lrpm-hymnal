@@ -831,12 +831,12 @@ private fun LocalPrayerList() {
     val prefs = remember { context.getSharedPreferences("lrpm_hymnal_prayers", android.content.Context.MODE_PRIVATE) }
     val prayers = remember {
         mutableStateListOf<String>().apply {
-            addAll(prefs.getString("items", "").orEmpty().split("\\n").filter { it.isNotBlank() })
+            addAll(prefs.getString("items", "").orEmpty().split("\n").filter { it.isNotBlank() })
         }
     }
     var draft by remember { mutableStateOf("") }
     var expanded by remember { mutableStateOf(false) }
-    fun persist() = prefs.edit().putString("items", prayers.joinToString("\\n")).apply()
+    fun persist() = prefs.edit().putString("items", prayers.joinToString("\n")).apply()
     Surface(color = Color(0xFFF4EBD8), shape = RoundedCornerShape(18.dp)) {
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
