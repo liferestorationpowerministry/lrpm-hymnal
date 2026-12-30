@@ -74,12 +74,15 @@ private enum class Screen { MAIN, SETTINGS, HYMNS_LIST, HYMN_DETAIL, PLAYER, ACC
 
 private data class Hymn(
     val id: String,
+    val number: String? = null,
     val title: String,
     val firstLine: String,
     val language: String,
     val category: String,
     val author: String? = null,
     val composer: String? = null,
+    val tune: String? = null,
+    val scriptureReference: String? = null,
     val translator: String? = null,
     val year: String? = null,
     val source: String? = null,
@@ -180,12 +183,15 @@ private fun LrpmHymnalApp(authCallbackVersion: Int) {
                         hymns.add(
                             Hymn(
                                 id = item.optString("id", "$code-${index + 1}"),
+                                number = item.optString("number").takeIf { it.isNotBlank() },
                                 title = title,
                                 firstLine = item.optString("firstLine", lyrics.lineSequence().firstOrNull().orEmpty()),
                                 language = language,
                                 category = item.optString("category", "General"),
                                 author = item.optString("author").takeIf { it.isNotBlank() },
                                 composer = item.optString("composer").takeIf { it.isNotBlank() },
+                                tune = item.optString("tune").takeIf { it.isNotBlank() },
+                                scriptureReference = item.optString("scriptureReference").takeIf { it.isNotBlank() },
                                 translator = item.optString("translator").takeIf { it.isNotBlank() },
                                 year = item.optString("year").takeIf { it.isNotBlank() },
                                 source = item.optString("source").takeIf { it.isNotBlank() },
@@ -615,7 +621,8 @@ private fun HymnsScreen(
     val filtered = hymns.filter {
         (category == "Favorites" || it.language == language) && (category == "All" || (category == "Favorites" && favorites.contains(it.id)) || it.category == category) &&
             (search.isBlank() || it.title.contains(search, true) || it.firstLine.contains(search, true) ||
-                it.author.orEmpty().contains(search, true) || it.composer.orEmpty().contains(search, true) ||
+                it.number.orEmpty().contains(search, true) || it.author.orEmpty().contains(search, true) || it.composer.orEmpty().contains(search, true) ||
+                it.tune.orEmpty().contains(search, true) || it.scriptureReference.orEmpty().contains(search, true) ||
                 it.translator.orEmpty().contains(search, true) || it.source.orEmpty().contains(search, true) ||
                 it.lyrics.contains(search, true))
     }
@@ -634,7 +641,7 @@ private fun HymnsScreen(
         }
         OutlinedTextField(
             value = search, onValueChange = onSearch, modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("Search title, first line, author…") },
+            placeholder = { Text("Search number, title, lyrics, author, tune, Scripture…") },
             leadingIcon = { Icon(Icons.Filled.Search, null) },
             trailingIcon = { if (search.isNotBlank()) IconButton(onClick = { onSearch("") }) { Icon(Icons.Filled.Close, "Clear search") } },
             singleLine = true, shape = RoundedCornerShape(16.dp)
@@ -675,7 +682,7 @@ private fun HymnsScreen(
                             Icon(Icons.Filled.MusicNote, null, tint = Gold)
                             Spacer(Modifier.width(12.dp))
                             Column(Modifier.weight(1f)) {
-                                Text(hymn.title, color = Navy, fontWeight = FontWeight.SemiBold)
+                                Text(listOfNotNull(hymn.number?.let { "$it." }, hymn.title).joinToString(" "), color = Navy, fontWeight = FontWeight.SemiBold)
                                 Text(hymn.firstLine, color = Muted, fontSize = 12.sp, maxLines = 1)
                                 Text(hymn.category, color = Muted.copy(alpha = .85f), fontSize = 10.sp, maxLines = 1)
                             }
@@ -703,8 +710,11 @@ private fun HymnDetailScreen(hymn: Hymn, favorite: Boolean, onFavorite: () -> Un
         Spacer(Modifier.height(18.dp))
         Text("Hymn information", color = Navy, fontWeight = FontWeight.Bold, fontSize = 17.sp)
         Text(hymn.category, color = Muted, fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))
+        MetadataLine("Hymn number", hymn.number)
         MetadataLine("Author", hymn.author)
         MetadataLine("Composer", hymn.composer)
+        MetadataLine("Tune", hymn.tune)
+        MetadataLine("Scripture reference", hymn.scriptureReference)
         MetadataLine("Translator", hymn.translator)
         MetadataLine("Year", hymn.year)
         MetadataLine("Source", hymn.source)
