@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -26,6 +27,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardType
@@ -278,13 +280,11 @@ private fun SplashScreen(message: String, displayName: String?, variant: Int) {
         contentAlignment = Alignment.Center
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Box(
-                Modifier.size(124.dp).clip(CircleShape).border(1.5.dp, GoldLight, CircleShape)
-                    .background(Brush.linearGradient(listOf(Color(0xFF284B70), Color(0xFF10233C), Color(0xFF725B35)))),
-                contentAlignment = Alignment.Center
-            ) {
-                Text("LRPM", color = GoldLight, fontSize = 25.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 2.sp)
-            }
+            Image(
+                painter = painterResource(id = org.lrpm.hymnal.R.drawable.lrpm_hymnal_foreground),
+                contentDescription = "LRPM Bible emblem",
+                modifier = Modifier.size(124.dp).clip(RoundedCornerShape(28.dp))
+            )
             Text("LRPM HYMNAL", color = Ivory, fontSize = 27.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 2.sp)
             displayName?.let { Text("Welcome, $it", color = GoldLight, fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
             Text(message, color = Color.White, fontSize = 15.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(horizontal = 28.dp))
