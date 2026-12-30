@@ -836,7 +836,7 @@ private fun MainShell(
                     Text("THIRD-PARTY OWNERSHIP", color = Gold, fontWeight = FontWeight.Bold, fontSize = 12.sp)
                     Text("Hymn words, translations and arrangements remain the work and property of their respective authors and rights holders. LRPM HYMNAL does not claim ownership.", color = Ink, fontSize = 12.sp)
                     Text("SOURCE & CREDIT", color = Gold, fontWeight = FontWeight.Bold, fontSize = 12.sp)
-                    Text("English collection sources include Project Gutenberg and ChurchApps WorshipCommonsContent (github.com/ChurchApps/WorshipCommonsContent). Author, translator and available licence credits appear with each hymn.", color = Ink, fontSize = 11.sp)
+                    Text("Hymns remain their creators’ work; LRPM claims no ownership. Sources: Project Gutenberg and ChurchApps WorshipCommonsContent.", color = Ink, fontSize = 11.sp)
                     Text("ACCOUNT PRIVACY", color = Gold, fontWeight = FontWeight.Bold, fontSize = 12.sp)
                     Text("Account information supports sign-in and account features in LRPM HYMNAL. Bundled hymn texts remain available offline.", color = Ink, fontSize = 12.sp)
                 }
@@ -2463,10 +2463,10 @@ private fun HymnCreditsScreen(onBack: () -> Unit) {
             Text("Hymn Credits & Rights", color = Navy, fontSize = 23.sp, fontWeight = FontWeight.Bold)
         }
         Text(
-            "These hymns remain the works of their respective writers and rights holders; LRPM does not claim ownership. Writer and licence credits remain with each hymn.",
+            "Hymns remain their creators’ work; LRPM claims no ownership. Available writer, translator and licence credits are retained.",
             color = Navy, fontSize = 14.sp, lineHeight = 21.sp
         )
-        Text("Source: ChurchApps WorshipCommonsContent.", color = Muted, fontSize = 11.sp)
+        Text("Sources include Project Gutenberg and ChurchApps WorshipCommonsContent.", color = Muted, fontSize = 11.sp)
     }
 }
 
