@@ -1744,9 +1744,24 @@ private fun MinistryScreen() {
             Box(
                 Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp))
                     .background(Brush.linearGradient(listOf(Color(0xFF061326), Color(0xFF102C4A), Color(0xFF6D542E))))
-                    .border(1.dp, Gold.copy(alpha = .78f), RoundedCornerShape(26.dp))
+                    .border(1.dp, Gold.copy(alpha = .88f), RoundedCornerShape(26.dp))
                     .padding(20.dp)
             ) {
+                // Subtle faceted glass geometry gives the ministry banner its crystalline finish.
+                androidx.compose.foundation.Canvas(Modifier.matchParentSize()) {
+                    val w = size.width
+                    val h = size.height
+                    val facetOne = androidx.compose.ui.graphics.Path().apply {
+                        moveTo(w * .62f, 0f); lineTo(w, 0f); lineTo(w, h * .62f); close()
+                    }
+                    val facetTwo = androidx.compose.ui.graphics.Path().apply {
+                        moveTo(w * .78f, h * .38f); lineTo(w, h * .62f); lineTo(w, h); lineTo(w * .48f, h); close()
+                    }
+                    drawPath(facetOne, Color.White.copy(alpha = .055f))
+                    drawPath(facetTwo, Gold.copy(alpha = .075f))
+                    drawLine(Color.White.copy(alpha = .12f), androidx.compose.ui.geometry.Offset(w * .62f, 0f), androidx.compose.ui.geometry.Offset(w, h * .62f), 1.dp.toPx())
+                    drawLine(Gold.copy(alpha = .18f), androidx.compose.ui.geometry.Offset(w * .48f, h), androidx.compose.ui.geometry.Offset(w, h * .62f), 1.dp.toPx())
+                }
                 Column(verticalArrangement = Arrangement.spacedBy(11.dp)) {
                     Text("A MINISTRY OF RESTORATION & PURPOSE", color = GoldLight, fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.1.sp)
                     Text("Restoring lives.\nRaising destinies.\nReleasing power.", color = Color.White, fontSize = 25.sp, fontWeight = FontWeight.Bold, lineHeight = 31.sp)
@@ -1851,6 +1866,36 @@ private fun MinistryScreen() {
                 }
                 OutlinedButton(onClick = { copyText("Ministry social links", "Facebook: $facebook\nInstagram: $instagram\nTikTok: $tiktok") }, modifier = Modifier.fillMaxWidth()) {
                     Icon(Icons.Filled.ContentCopy, null); Spacer(Modifier.width(7.dp)); Text("Copy all social media links")
+                }
+            }
+        }
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
+                Text("PRAYER & CONNECTION", color = Color(0xFF9A7437), fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                Surface(
+                    Modifier.fillMaxWidth(),
+                    color = Color.White,
+                    shape = RoundedCornerShape(20.dp),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .42f)),
+                    shadowElevation = 3.dp
+                ) {
+                    Column(Modifier.padding(17.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Text("You are welcome here.", color = Navy, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                        Text("Connect with the ministry, ask for prayer, or invite someone to worship with you.", color = Muted, fontSize = 12.sp, lineHeight = 18.sp)
+                        OutlinedButton(
+                            onClick = {
+                                val message = android.net.Uri.encode("Hello LRPM. I would like to share a prayer request.")
+                                openLink("https://wa.me/233551656753?text=$message")
+                            },
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Icon(Icons.Filled.Chat, null); Spacer(Modifier.width(7.dp)); Text("Send a prayer request")
+                        }
+                        OutlinedButton(onClick = { shareMinistry() }, modifier = Modifier.fillMaxWidth()) {
+                            Icon(Icons.Filled.PersonAdd, null); Spacer(Modifier.width(7.dp)); Text("Invite someone to LRPM")
+                        }
+                        Text("For your safety, share only information you are comfortable sending through WhatsApp.", color = Muted, fontSize = 10.sp)
+                    }
                 }
             }
         }
