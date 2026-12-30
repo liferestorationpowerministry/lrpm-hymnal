@@ -435,7 +435,7 @@ private fun HomeScreen(onHymns: () -> Unit, onSelectLanguage: (String) -> Unit, 
             ).padding(24.dp)) {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text("SING WITH FAITH. WORSHIP WITH JOY.", color = GoldLight, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
-                    Text("A home for the songs\\nof our faith.", color = Color.White, fontSize = 27.sp, fontWeight = FontWeight.Bold, lineHeight = 33.sp)
+                    Text("A home for the songs\nof our faith.", color = Color.White, fontSize = 27.sp, fontWeight = FontWeight.Bold, lineHeight = 33.sp)
                     Text("Explore ministry-approved hymns in English, Twi, Ewe and Ga.", color = Color.White.copy(alpha = .82f), fontSize = 14.sp)
                     Button(onClick = onHymns, colors = ButtonDefaults.buttonColors(containerColor = Gold, contentColor = Navy)) {
                         Text("Explore hymns", fontWeight = FontWeight.Bold)
@@ -546,9 +546,9 @@ private fun HymnsScreen(
     category: String, onCategory: (String) -> Unit, hymns: List<Hymn>,
     favorites: List<String>, onOpen: (Hymn) -> Unit, onBack: () -> Unit
 ) {
-    val categories = listOf("All", "Praise", "Worship", "Thanksgiving", "Prayer", "Communion", "Christmas", "Easter", "Faith", "Hope", "Comfort", "General")
+    val categories = listOf("All", "Favorites", "Praise", "Worship", "Thanksgiving", "Prayer", "Communion", "Christmas", "Easter", "Faith", "Hope", "Comfort", "General")
     val filtered = hymns.filter {
-        it.language == language && (category == "All" || it.category == category) &&
+        it.language == language && (category == "All" || (category == "Favorites" && favorites.contains(it.id)) || it.category == category) &&
             (search.isBlank() || it.title.contains(search, true) || it.firstLine.contains(search, true) ||
                 it.author.orEmpty().contains(search, true) || it.composer.orEmpty().contains(search, true) ||
                 it.translator.orEmpty().contains(search, true) || it.source.orEmpty().contains(search, true) ||
@@ -565,13 +565,14 @@ private fun HymnsScreen(
         OutlinedTextField(
             value = search, onValueChange = onSearch, modifier = Modifier.fillMaxWidth(),
             placeholder = { Text("Search title, first line, author…") },
-            leadingIcon = { Icon(Icons.Filled.Search, null) }, singleLine = true,
-            shape = RoundedCornerShape(16.dp)
+            leadingIcon = { Icon(Icons.Filled.Search, null) },
+            trailingIcon = { if (search.isNotBlank()) IconButton(onClick = { onSearch("") }) { Icon(Icons.Filled.Close, "Clear search") } },
+            singleLine = true, shape = RoundedCornerShape(16.dp)
         )
         Spacer(Modifier.height(12.dp))
         androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             items(categories) { item ->
-                FilterChip(selected = category == item, onClick = { onCategory(item) }, label = { Text(item) })
+                FilterChip(selected = category == item, onClick = { onCategory(item) }, label = { Text(if (item == "Favorites") "Favorites (${hymns.count { favorites.contains(it.id) }})" else item) })
             }
         }
         Spacer(Modifier.height(8.dp))
@@ -607,7 +608,7 @@ private fun HymnsScreen(
 
 @Composable
 private fun HymnDetailScreen(hymn: Hymn, favorite: Boolean, onFavorite: () -> Unit, onListen: () -> Unit, onBack: () -> Unit) {
-    Column(Modifier.fillMaxSize().padding(22.dp)) {
+    Column(Modifier.fillMaxSize().verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(22.dp)) {
         IconButton(onClick = onBack) { Icon(Icons.Filled.ArrowBack, "Back") }
         Spacer(Modifier.height(16.dp))
         Text(hymn.language.uppercase(), color = Gold, fontWeight = FontWeight.Bold, letterSpacing = 1.5.sp)
@@ -621,7 +622,7 @@ private fun HymnDetailScreen(hymn: Hymn, favorite: Boolean, onFavorite: () -> Un
             Text("About this hymn", color = Navy, fontWeight = FontWeight.Bold)
             Text(hymn.history!!, color = Ink, fontSize = 13.sp, modifier = Modifier.padding(top = 6.dp))
         }
-        Spacer(Modifier.weight(1f))
+        Spacer(Modifier.height(20.dp))
         Text("Hymn details", color = Navy, fontWeight = FontWeight.Bold)
         MetadataLine("Author", hymn.author)
         MetadataLine("Composer", hymn.composer)
