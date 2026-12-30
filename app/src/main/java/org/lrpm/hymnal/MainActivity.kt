@@ -155,6 +155,38 @@ private fun LrpmHymnalApp(authCallbackVersion: Int) {
             .edit().putStringSet("favorites", favorites.toSet()).apply()
     }
     val hymns = remember { mutableStateListOf<Hymn>() }
+    LaunchedEffect(Unit) {
+        if (hymns.isEmpty()) {
+            listOf("en" to "English", "twi" to "Twi", "ewe" to "Ewe", "ga" to "Ga").forEach { (code, language) ->
+                runCatching {
+                    val root = context.assets.open("hymns/$code.json").bufferedReader().use { org.json.JSONObject(it.readText()) }
+                    val rows = root.optJSONArray("hymns") ?: org.json.JSONArray()
+                    for (index in 0 until rows.length()) {
+                        val item = rows.optJSONObject(index) ?: continue
+                        val title = item.optString("title", "").trim()
+                        if (title.isBlank()) continue
+                        val lyrics = item.optString("lyrics", "")
+                        hymns.add(
+                            Hymn(
+                                id = item.optString("id", "$code-${index + 1}"),
+                                title = title,
+                                firstLine = item.optString("firstLine", lyrics.lineSequence().firstOrNull().orEmpty()),
+                                language = language,
+                                category = item.optString("category", "General"),
+                                author = item.optString("author").takeIf { it.isNotBlank() },
+                                composer = item.optString("composer").takeIf { it.isNotBlank() },
+                                translator = item.optString("translator").takeIf { it.isNotBlank() },
+                                year = item.optString("year").takeIf { it.isNotBlank() },
+                                source = item.optString("source").takeIf { it.isNotBlank() },
+                                lyrics = lyrics,
+                                history = item.optString("history").takeIf { it.isNotBlank() }
+                            )
+                        )
+                    }
+                }
+            }
+        }
+    }
 
     MaterialTheme(
         colorScheme = lightColorScheme(
@@ -343,7 +375,7 @@ private fun MainShell(
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             when (selectedTab) {
-                Tab.HOME -> HomeScreen(onOpenHymns, onOpenSettings, favoritesCount, accountName, guestId)
+                Tab.HOME -> HomeScreen(onOpenHymns, onSelectHymnLanguage, onOpenSettings, favoritesCount, accountName, guestId)
                 Tab.HYMNS -> HymnsLanding(onSelectHymnLanguage)
                 Tab.GIDEON_AI -> GideonAiScreen()
                 Tab.PROFILE -> ProfileScreen(
@@ -374,7 +406,7 @@ private fun MainShell(
 }
 
 @Composable
-private fun HomeScreen(onHymns: () -> Unit, onSettings: () -> Unit, favorites: Int, accountName: String?, guestId: String?) {
+private fun HomeScreen(onHymns: () -> Unit, onSelectLanguage: (String) -> Unit, onSettings: () -> Unit, favorites: Int, accountName: String?, guestId: String?) {
     val greeting = when (java.time.LocalTime.now().hour) { in 5..11 -> "Good morning"; in 12..16 -> "Good afternoon"; else -> "Good evening" }
     val dailyReadings = listOf(
         "The LORD is my shepherd; I shall not want. — Psalm 23:1 (KJV)",
@@ -409,6 +441,47 @@ private fun HomeScreen(onHymns: () -> Unit, onSettings: () -> Unit, favorites: I
                         Text("Explore hymns", fontWeight = FontWeight.Bold)
                         Spacer(Modifier.width(8.dp)); Icon(Icons.Filled.ArrowForward, null)
                     }
+                }
+            }
+        }
+        item {
+            SectionHeading("Choose your hymn language", "Open a collection directly. Each language has its own catalogue.")
+        }
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                listOf(
+                    listOf("English", "Twi"),
+                    listOf("Ewe", "Ga")
+                ).forEach { row ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        row.forEach { language ->
+                            Surface(
+                                modifier = Modifier.weight(1f).clickable { onSelectLanguage(language) },
+                                color = Color.White,
+                                shape = RoundedCornerShape(17.dp),
+                                border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .38f))
+                            ) {
+                                Row(Modifier.padding(horizontal = 13.dp, vertical = 15.dp), verticalAlignment = Alignment.CenterVertically) {
+                                    Icon(Icons.Filled.LibraryMusic, null, tint = Gold, modifier = Modifier.size(20.dp))
+                                    Spacer(Modifier.width(8.dp))
+                                    Text(language, color = Navy, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+                                    Spacer(Modifier.weight(1f))
+                                    Icon(Icons.Filled.ChevronRight, null, tint = Muted, modifier = Modifier.size(17.dp))
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        item {
+            Surface(color = Navy, shape = RoundedCornerShape(18.dp)) {
+                Row(Modifier.fillMaxWidth().padding(17.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Your saved worship", color = GoldLight, fontWeight = FontWeight.Bold)
+                        Text("$favorites favourite hymns saved on this device", color = Color.White.copy(alpha = .82f), fontSize = 12.sp)
+                    }
+                    Icon(Icons.Filled.Favorite, null, tint = GoldLight, modifier = Modifier.size(26.dp))
                 }
             }
         }
@@ -473,7 +546,7 @@ private fun HymnsScreen(
     category: String, onCategory: (String) -> Unit, hymns: List<Hymn>,
     favorites: List<String>, onOpen: (Hymn) -> Unit, onBack: () -> Unit
 ) {
-    val categories = listOf("All", "Praise", "Worship", "Thanksgiving", "Prayer", "Communion", "Christmas", "Easter", "Faith", "Hope", "Comfort")
+    val categories = listOf("All", "Praise", "Worship", "Thanksgiving", "Prayer", "Communion", "Christmas", "Easter", "Faith", "Hope", "Comfort", "General")
     val filtered = hymns.filter {
         it.language == language && (category == "All" || it.category == category) &&
             (search.isBlank() || it.title.contains(search, true) || it.firstLine.contains(search, true) ||
@@ -502,14 +575,14 @@ private fun HymnsScreen(
             }
         }
         Spacer(Modifier.height(8.dp))
-        Text("${filtered.size} verified hymns in this view", color = Muted, fontSize = 11.sp)
+        Text("${filtered.size} hymns shown · ${hymns.count { it.language == language }} in this language", color = Muted, fontSize = 11.sp)
         Spacer(Modifier.height(8.dp))
         if (filtered.isEmpty()) {
             Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Icon(Icons.Filled.LibraryMusic, null, tint = Gold, modifier = Modifier.size(48.dp))
                     Text("Your $language collection is being prepared", color = Navy, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
-                    Text("No verified hymns are available in this collection yet. We will not fill it with copied or unverified library content.", color = Muted, textAlign = TextAlign.Center, fontSize = 13.sp)
+                    Text(if (search.isNotBlank()) "No hymns match \"$search\". Try another title, line or composer." else "This collection is ready for ministry-approved hymn texts. No unverified words will be displayed.", color = Muted, textAlign = TextAlign.Center, fontSize = 13.sp)
                 }
             }
         } else {
