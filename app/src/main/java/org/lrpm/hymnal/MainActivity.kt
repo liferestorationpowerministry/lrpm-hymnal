@@ -311,7 +311,7 @@ private fun LrpmHymnalApp(authCallbackVersion: Int, passwordRecoveryLink: Boolea
     ) {
         BoxWithConstraints(Modifier.fillMaxSize().background(Ivory)) {
             if (showSplash) {
-                SplashScreen(message = splashMessage, displayName = accountName ?: if (guestId != null) "Guest" else null, variant = splashVariant, seasonLabel = splashLabel)
+                SplashScreen(message = splashMessage, displayName = accountName ?: if (guestId != null) "Guest worshipper" else null, variant = splashVariant, seasonLabel = splashLabel)
             } else when (screen) {
                 Screen.SCRIPTURE -> ScriptureWelcomeScreen(
                     onContinue = {
@@ -882,7 +882,7 @@ private fun HomeScreen(
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                     Text("LIFE RESTORATION POWER MINISTRY", color = Muted, fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
                     Text("LRPM HYMNAL", color = Navy, fontSize = 25.sp, fontWeight = FontWeight.ExtraBold)
-                    Text("$greeting${accountName?.takeIf { it.isNotBlank() }?.let { ", $it" } ?: if (guestId != null) ", Guest" else ""}", color = Muted, fontSize = 12.sp)
+                    Text("$greeting${accountName?.takeIf { it.isNotBlank() }?.let { ", $it" } ?: if (guestId != null) ", Guest worshipper" else ""}", color = Muted, fontSize = 12.sp)
                 }
                 IconButton(onClick = onHymns) { Icon(Icons.Filled.Search, "Search hymns", tint = Navy) }
                 IconButton(onClick = onProfile) { Icon(Icons.Filled.Person, "Your profile", tint = Navy) }
@@ -2108,10 +2108,10 @@ private fun ProfileScreen(
                 }
                 Spacer(Modifier.width(14.dp))
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(accountName ?: if (isSignedIn) "LRPM member" else "Guest", color = Color.White, fontWeight = FontWeight.Bold)
+                    Text(accountName ?: if (isSignedIn) "LRPM member" else "Guest worshipper", color = Color.White, fontWeight = FontWeight.Bold)
                     Text(if (isSignedIn) (memberId ?: "Member ID loading…") else (guestId ?: "Guest profile"), color = GoldLight, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
                     if (isSignedIn && !accountEmail.isNullOrBlank()) Text(accountEmail, color = Color.White.copy(alpha = .75f), fontSize = 11.sp)
-                    Text(if (isSignedIn) "Your account is active on this phone." else "Guest profile saved on this phone.", color = Color.White.copy(alpha = .78f), fontSize = 11.sp)
+                    Text(if (isSignedIn) "Permanent LRPM account" else "Temporary guest identity · saved on this phone", color = Color.White.copy(alpha = .78f), fontSize = 11.sp)
                 }
             }
         }
@@ -2122,8 +2122,14 @@ private fun ProfileScreen(
         }
         ProfileAction("My favourites", "$favoritesCount hymns saved on this device", Icons.Filled.Favorite, onFavorites)
         ProfileAction("Settings", "Language and app preferences", Icons.Filled.Settings, onSettings)
-        Text("Your hymnal remains available offline.", color = Muted, fontSize = 12.sp)
-        Text("Developer: GIDEON GALLEY-FIADONU", color = Muted, fontSize = 11.sp)
+        Surface(color = Color(0xFFF5F0E5), shape = RoundedCornerShape(16.dp), border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .28f))) {
+            Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text("ACCOUNT & PRIVACY", color = Color(0xFF9A7437), fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = .8.sp)
+                Text(if (isSignedIn) "Your permanent member ID identifies your LRPM HYMNAL account. Your email is shown above; no phone number is displayed here." else "Your temporary guest ID is stored on this phone. When you create or sign in to a permanent account, the guest identity is cleared.", color = Navy, fontSize = 12.sp, lineHeight = 17.sp)
+            }
+        }
+        Text("Your bundled hymn collection remains available offline.", color = Muted, fontSize = 12.sp)
+        Text("GIDEON GALLEY-FIADONU · IT DEPARTMENT", color = Muted, fontSize = 10.sp)
     }
 }
 
