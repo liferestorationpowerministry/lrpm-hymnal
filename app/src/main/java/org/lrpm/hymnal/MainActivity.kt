@@ -1723,9 +1723,14 @@ private fun MinistryScreen() {
         android.widget.Toast.makeText(context, "$label copied", android.widget.Toast.LENGTH_SHORT).show()
     }
     fun shareMinistry() {
-        val details = "LIFE RESTORATION POWER MINISTRY\nRestoring Lives. Raising Destinies. Releasing Power.\nOkominibre, Off Tebu Road, Kasoa, Ghana\nServices: Wed 7–9 PM, Thu 9 AM–1 PM, Fri 7–9 PM, Sun 9 AM–12:30 PM\nWebsite: $ministrySite\nPhone: 055 165 6753"
+        val details = "LIFE RESTORATION POWER MINISTRY\nRestoring Lives. Raising Destinies. Releasing Power.\nFounder & Prophetess in Charge: Prophetess Mama Rosalina Agbekpornu\nOkominibre, Off Tebu Road, Kasoa, Ghana\nServices: Wed 7–9 PM, Thu 9 AM–1 PM, Fri 7–9 PM, Sun 9 AM–12:30 PM\nPhone/WhatsApp: 055 165 6753\nWebsite: $ministrySite\nFacebook: $facebook\nInstagram: $instagram\nTikTok: $tiktok\nMTN MoMo: $momoNumber\nAccount name: $momoRecipient"
         val send = Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_TEXT, details) }
         context.startActivity(Intent.createChooser(send, "Share LRPM"))
+    }
+    fun shareServiceSchedule() {
+        val schedule = "LRPM SERVICE SCHEDULE\nWednesday: 7:00 PM – 9:00 PM\nThursday: 9:00 AM – 1:00 PM\nFriday: 7:00 PM – 9:00 PM\nSunday: 9:00 AM – 12:30 PM\n\nLIFE RESTORATION POWER MINISTRY\nOkominibre, Off Tebu Road, Kasoa, Ghana"
+        val send = Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_TEXT, schedule) }
+        context.startActivity(Intent.createChooser(send, "Share service schedule"))
     }
     LazyColumn(contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 16.dp, bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         item {
@@ -1792,6 +1797,9 @@ private fun MinistryScreen() {
                         }
                     }
                 }
+                OutlinedButton(onClick = { shareServiceSchedule() }, modifier = Modifier.fillMaxWidth()) {
+                    Icon(Icons.Filled.Share, null); Spacer(Modifier.width(7.dp)); Text("Share weekly service schedule")
+                }
             }
         }
         item {
@@ -1808,8 +1816,14 @@ private fun MinistryScreen() {
                     OutlinedButton(onClick = { openLink("tel:$phone") }, modifier = Modifier.fillMaxWidth()) {
                         Icon(Icons.Filled.Call, null); Spacer(Modifier.width(7.dp)); Text("Call 055 165 6753")
                     }
+                    OutlinedButton(onClick = { copyText("Ministry phone number", "055 165 6753") }, modifier = Modifier.fillMaxWidth()) {
+                        Icon(Icons.Filled.ContentCopy, null); Spacer(Modifier.width(7.dp)); Text("Copy phone number")
+                    }
                     OutlinedButton(onClick = { openLink(whatsapp) }, modifier = Modifier.fillMaxWidth()) {
                         Icon(Icons.Filled.Chat, null); Spacer(Modifier.width(7.dp)); Text("Chat on WhatsApp")
+                    }
+                    OutlinedButton(onClick = { shareMinistry() }, modifier = Modifier.fillMaxWidth()) {
+                        Icon(Icons.Filled.Share, null); Spacer(Modifier.width(7.dp)); Text("Share ministry contact card")
                     }
                     TextButton(onClick = { openLink(ministrySite) }, modifier = Modifier.fillMaxWidth()) {
                         Text("Visit official ministry website  ↗")
@@ -1834,6 +1848,9 @@ private fun MinistryScreen() {
                             Icon(Icons.Filled.OpenInNew, null, tint = Muted)
                         }
                     }
+                }
+                OutlinedButton(onClick = { copyText("Ministry social links", "Facebook: $facebook\nInstagram: $instagram\nTikTok: $tiktok") }, modifier = Modifier.fillMaxWidth()) {
+                    Icon(Icons.Filled.ContentCopy, null); Spacer(Modifier.width(7.dp)); Text("Copy all social media links")
                 }
             }
         }
