@@ -263,7 +263,8 @@ private fun LrpmHymnalApp(authCallbackVersion: Int) {
                     selectedTab = selectedTab,
                     onTab = { selectedTab = it },
                     onOpenSettings = { pendingLanguage = selectedLanguage; screen = Screen.SETTINGS },
-                    onOpenHymns = { screen = Screen.HYMNS_LIST },
+                    onOpenHymns = { selectedCategory = "All"; screen = Screen.HYMNS_LIST },
+                    onOpenFavorites = { selectedCategory = "Favorites"; search = ""; screen = Screen.HYMNS_LIST },
                     onSelectHymnLanguage = { selectedHymnLanguage = it; selectedCategory = "All"; search = ""; screen = Screen.HYMNS_LIST },
                     onOpenSignIn = { screen = Screen.ACCOUNT },
                     hasPlayer = hasOpenedPlayer,
@@ -343,7 +344,7 @@ private fun SplashScreen(message: String, displayName: String?, variant: Int) {
 @Composable
 private fun MainShell(
     selectedTab: Tab, onTab: (Tab) -> Unit, onOpenSettings: () -> Unit,
-    onOpenHymns: () -> Unit, onSelectHymnLanguage: (String) -> Unit, onOpenSignIn: () -> Unit,
+    onOpenHymns: () -> Unit, onOpenFavorites: () -> Unit, onSelectHymnLanguage: (String) -> Unit, onOpenSignIn: () -> Unit,
     hasPlayer: Boolean, isPlaying: Boolean, onPlayer: () -> Unit, favoritesCount: Int,
     hymnCounts: Map<String, Int>, hymnsTotal: Int,
     isSignedIn: Boolean, memberId: String?, accountName: String?, accountEmail: String?,
@@ -379,7 +380,7 @@ private fun MainShell(
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             when (selectedTab) {
-                Tab.HOME -> HomeScreen(onOpenHymns, onSelectHymnLanguage, onOpenSettings, favoritesCount, accountName, guestId, hymnCounts, hymnsTotal)
+                Tab.HOME -> HomeScreen(onOpenHymns, onOpenFavorites, onSelectHymnLanguage, onOpenSettings, favoritesCount, accountName, guestId, hymnCounts, hymnsTotal)
                 Tab.HYMNS -> HymnsLanding(onSelectHymnLanguage, hymnCounts)
                 Tab.GIDEON_AI -> GideonAiScreen()
                 Tab.PROFILE -> ProfileScreen(
@@ -410,7 +411,7 @@ private fun MainShell(
 }
 
 @Composable
-private fun HomeScreen(onHymns: () -> Unit, onSelectLanguage: (String) -> Unit, onSettings: () -> Unit, favorites: Int, accountName: String?, guestId: String?, hymnCounts: Map<String, Int>, hymnsTotal: Int) {
+private fun HomeScreen(onHymns: () -> Unit, onFavorites: () -> Unit, onSelectLanguage: (String) -> Unit, onSettings: () -> Unit, favorites: Int, accountName: String?, guestId: String?, hymnCounts: Map<String, Int>, hymnsTotal: Int) {
     val greeting = when (java.time.LocalTime.now().hour) { in 5..11 -> "Good morning"; in 12..16 -> "Good afternoon"; else -> "Good evening" }
     val dailyReadings = listOf(
         "The LORD is my shepherd; I shall not want. — Psalm 23:1 (KJV)",
@@ -440,7 +441,7 @@ private fun HomeScreen(onHymns: () -> Unit, onSelectLanguage: (String) -> Unit, 
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text("SING WITH FAITH. WORSHIP WITH JOY.", color = GoldLight, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
                     Text("A home for the songs\nof our faith.", color = Color.White, fontSize = 27.sp, fontWeight = FontWeight.Bold, lineHeight = 33.sp)
-                    Text("Explore ministry-approved hymns in English, Twi, Ewe and Ga.", color = Color.White.copy(alpha = .82f), fontSize = 14.sp)
+                    Text("Browse $hymnsTotal verified hymns available offline. More language collections will appear as their texts are cleared for use.", color = Color.White.copy(alpha = .82f), fontSize = 14.sp)
                     Button(onClick = onHymns, colors = ButtonDefaults.buttonColors(containerColor = Gold, contentColor = Navy)) {
                         Text("Explore hymns", fontWeight = FontWeight.Bold)
                         Spacer(Modifier.width(8.dp)); Icon(Icons.Filled.ArrowForward, null)
@@ -496,7 +497,7 @@ private fun HomeScreen(onHymns: () -> Unit, onSelectLanguage: (String) -> Unit, 
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 FeatureTile("Hymn library", "Browse by language", Icons.Filled.LibraryMusic, Modifier.weight(1f), onHymns)
-                FeatureTile("My favourites", "$favorites saved", Icons.Filled.Favorite, Modifier.weight(1f), onHymns)
+                FeatureTile("My favourites", "$favorites saved", Icons.Filled.Favorite, Modifier.weight(1f), onFavorites)
             }
         }
         item {
@@ -553,9 +554,9 @@ private fun HymnsScreen(
     category: String, onCategory: (String) -> Unit, hymns: List<Hymn>,
     favorites: List<String>, onOpen: (Hymn) -> Unit, onBack: () -> Unit
 ) {
-    val categories = listOf("All", "Favorites", "Praise", "Worship", "Thanksgiving", "Prayer", "Communion", "Christmas", "Easter", "Faith", "Hope", "Comfort", "General")
+    val categories = listOf("All", "Favorites", "Praise", "Worship", "Thanksgiving", "Prayer", "Communion", "Christmas", "Easter", "Faith", "Hope", "Comfort", "Guidance", "General")
     val filtered = hymns.filter {
-        it.language == language && (category == "All" || (category == "Favorites" && favorites.contains(it.id)) || it.category == category) &&
+        (category == "Favorites" || it.language == language) && (category == "All" || (category == "Favorites" && favorites.contains(it.id)) || it.category == category) &&
             (search.isBlank() || it.title.contains(search, true) || it.firstLine.contains(search, true) ||
                 it.author.orEmpty().contains(search, true) || it.composer.orEmpty().contains(search, true) ||
                 it.translator.orEmpty().contains(search, true) || it.source.orEmpty().contains(search, true) ||
@@ -566,7 +567,7 @@ private fun HymnsScreen(
             IconButton(onClick = onBack) { Icon(Icons.Filled.ArrowBack, "Back") }
             Column {
                 Text("Hymn collection", color = Navy, fontSize = 22.sp, fontWeight = FontWeight.Bold)
-                Text(language, color = Muted, fontSize = 12.sp)
+                Text(if (category == "Favorites") "All languages" else language, color = Muted, fontSize = 12.sp)
             }
         }
         OutlinedTextField(
