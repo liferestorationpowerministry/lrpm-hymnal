@@ -339,7 +339,7 @@ private fun MainShell(
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             when (selectedTab) {
-                Tab.HOME -> HomeScreen(onOpenHymns, onOpenSettings, favoritesCount)
+                Tab.HOME -> HomeScreen(onOpenHymns, onOpenSettings, favoritesCount, accountName, guestId)
                 Tab.HYMNS -> HymnsLanding(onSelectHymnLanguage)
                 Tab.GIDEON_AI -> GideonAiScreen()
                 Tab.PROFILE -> ProfileScreen(
@@ -370,13 +370,25 @@ private fun MainShell(
 }
 
 @Composable
-private fun HomeScreen(onHymns: () -> Unit, onSettings: () -> Unit, favorites: Int) {
+private fun HomeScreen(onHymns: () -> Unit, onSettings: () -> Unit, favorites: Int, accountName: String?, guestId: String?) {
+    val greeting = when (java.time.LocalTime.now().hour) { in 5..11 -> "Good morning"; in 12..16 -> "Good afternoon"; else -> "Good evening" }
+    val dailyReadings = listOf(
+        "The LORD is my shepherd; I shall not want. — Psalm 23:1 (KJV)",
+        "O sing unto the LORD a new song: sing unto the LORD, all the earth. — Psalm 96:1 (KJV)",
+        "I will bless the LORD at all times: his praise shall continually be in my mouth. — Psalm 34:1 (KJV)",
+        "Let every thing that hath breath praise the LORD. — Psalm 150:6 (KJV)",
+        "The joy of the LORD is your strength. — Nehemiah 8:10 (KJV)",
+        "Serve the LORD with gladness: come before his presence with singing. — Psalm 100:2 (KJV)",
+        "Great is the LORD, and greatly to be praised. — Psalm 48:1 (KJV)"
+    )
+    val dailyReading = dailyReadings[java.time.LocalDate.now().dayOfYear % dailyReadings.size]
     LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         item {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text("LIFE RESTORATION POWER MINISTRY", color = Muted, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
                     Text("LRPM HYMNAL", color = Navy, fontSize = 26.sp, fontWeight = FontWeight.ExtraBold)
+                    Text("$greeting${accountName?.takeIf { it.isNotBlank() }?.let { ", $it" } ?: if (guestId != null) ", worshipper" else ", welcome"}", color = Muted, fontSize = 12.sp)
                 }
                 IconButton(onClick = onSettings) { Icon(Icons.Filled.Settings, "Settings", tint = Navy) }
             }
@@ -409,8 +421,9 @@ private fun HomeScreen(onHymns: () -> Unit, onSettings: () -> Unit, favorites: I
                     Icon(Icons.Filled.AutoAwesome, null, tint = Color(0xFF9A7437), modifier = Modifier.size(30.dp))
                     Spacer(Modifier.width(12.dp))
                     Column {
-                        Text("A note for today", fontWeight = FontWeight.Bold, color = Navy)
-                        Text("Let the word of Christ dwell in you richly… singing with grace in your hearts to the Lord. — Colossians 3:16", color = Ink, fontSize = 13.sp)
+                        Text("Today’s Scripture", fontWeight = FontWeight.Bold, color = Navy)
+                        Text(dailyReading, color = Ink, fontSize = 13.sp)
+                        Text("A moment to pause, reflect and sing.", color = Muted, fontSize = 11.sp)
                     }
                 }
             }
