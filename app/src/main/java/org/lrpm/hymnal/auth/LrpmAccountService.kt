@@ -40,7 +40,7 @@ object LrpmAccountService {
         require(email.contains("@")) { "Enter a valid email address." }
         require(password.length >= 8) { "Use a password with at least 8 characters." }
 
-        client.auth.signUpWith(Email) {
+        client.auth.signUpWith(Email, redirectUrl = AUTH_REDIRECT) {
             this.email = email.trim()
             this.password = password
             data = buildJsonObject {
