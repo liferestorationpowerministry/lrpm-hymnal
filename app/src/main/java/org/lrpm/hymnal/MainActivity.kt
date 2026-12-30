@@ -421,6 +421,29 @@ private fun LrpmHymnalApp(authCallbackVersion: Int, passwordRecoveryLink: Boolea
                     }
                 )
             }
+            // Global GIDEON shortcut: fixed to the app window, never part of a scrolling page.
+            // It stays above the five-tab navigation and is hidden only on the GIDEON AI destination.
+            if (!showSplash && (signedIn || guestId != null) &&
+                !(screen == Screen.MAIN && selectedTab == Tab.GIDEON_AI)
+            ) {
+                FloatingActionButton(
+                    onClick = {
+                        selectedTab = Tab.GIDEON_AI
+                        screen = Screen.MAIN
+                    },
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .padding(
+                            end = 18.dp,
+                            bottom = if (screen == Screen.MAIN) 104.dp else 24.dp
+                        ),
+                    containerColor = Gold,
+                    contentColor = Navy,
+                    shape = RoundedCornerShape(18.dp)
+                ) {
+                    Icon(Icons.Filled.AutoAwesome, contentDescription = "Open GIDEON AI")
+                }
+            }
             if (languageDialog) {
                 AlertDialog(
                     onDismissRequest = { languageDialog = false },
@@ -596,18 +619,6 @@ private fun MainShell(
     ) {
         Scaffold(
             containerColor = Ivory,
-            floatingActionButton = {
-                if (selectedTab == Tab.HOME) {
-                    FloatingActionButton(
-                        onClick = { onTab(Tab.GIDEON_AI) },
-                        containerColor = Gold,
-                        contentColor = Navy,
-                        shape = RoundedCornerShape(18.dp)
-                    ) {
-                        Icon(Icons.Filled.AutoAwesome, contentDescription = "Ask GIDEON AI")
-                    }
-                }
-            },
             bottomBar = {
                 NavigationBar(containerColor = Navy, contentColor = Gold) {
                     Tab.values().forEach { tab ->
