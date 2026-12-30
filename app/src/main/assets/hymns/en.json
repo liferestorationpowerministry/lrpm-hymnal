@@ -89,12 +89,13 @@
       "firstLine": "How shall the young secure their hearts,",
       "category": "Scripture",
       "author": "Isaac Watts",
-      "source": "Hymnary.org, text by Isaac Watts (1719), public-domain text",
+      "source": "Hymnary.org #CCHS1916/217; Isaac Watts (text, 1719), C. G. Gläser (AZMON tune, 1828), Lowell Mason (arrangement, 1839).",
       "history": "Isaac Watts's Psalm 119 hymn, first published in 1719. The AZMON tune is associated with a later setting by C. G. Gläser.",
       "lyrics": "How shall the young secure their hearts,\nAnd guard their lives from sin?\nThy word the choicest rules imparts\nTo keep the conscience clean.\n\n'Tis like the sun, a heavenly light,\nThat guides us all the day;\nAnd through the dangers of the night,\nA lamp to lead our way.\n\nThe starry heavens thy rule obey,\nThe earth maintains her place;\nAnd these, thy servants, night and day,\nThy skill and power express.\n\nBut still thy law and gospel, Lord,\nHave lessons more divine;\nNot earth stands firmer than thy word,\nNor stars so nobly shine.\n\nThy word is everlasting truth;\nHow pure is every page!\nThat holy book shall guide our youth,\nAnd well support our age.",
       "composer": "C. G. Gläser",
       "tune": "AZMON",
-      "year": "1719 (text)"
+      "year": "1719 (text)",
+      "arranger": "Lowell Mason"
     },
     {
       "id": "en-0010",
@@ -105,7 +106,7 @@
       "author": "John Newton",
       "source": "Hymnary.org, The Word More Precious Than Gold (1803), public-domain text; originally published 1774",
       "history": "John Newton published this six-stanza hymn in 1774 under the heading “The Word of God more precious than Gold.”",
-      "lyrics": "Precious Bible! what a treasure,\nDoes the word of God afford!\nAll I want for life or pleasure,\nFood or medicine, shield or sword;\nLet the world account me poor,\nHaving this, I need no more.\n\nFood to which the world's a stranger,\nHere my hungry soul enjoys;\nOf excess there is no danger,\nThough it fills, it never cloys;\nOn a dying Christ I feed,\nHe is meat and drink indeed.\n\nWhen my faith is faint and sickly,\nOr when Satan wounds my mind;\nCordials to revive me quickly,\nHealing medicines here I find:\nTo the promises I flee,\nEach affords a remedy.\n\nIn the hour of dark temptation,\nSatan cannot make me yield;\nFor the word of consolation\nIs to me a mighty shield:\nWhile the Scripture truths are sure,\nFrom his malice I am secure.\n\nVain his threats to overcome me,\nWhen I take the Spirit's sword;\nThen with ease I drive him from me,\nSatan trembles at the word:\n'Tis a sword for conquest made,\nKeen the edge, and strong the blade.\n\nShall I envy, then, the miser,\nDoting on his golden store?\nSure I am, or should be, wiser;\nI am rich—'tis he is poor:\nJesus gives me in his word,\nFood and medicine, shield and sword.",
+      "lyrics": "Precious Bible! what a treasure,\nDoes the word of God afford!\nAll I want for life or pleasure,\nFood or medicine, shield or sword;\nLet the world account me poor,\nHaving this, I want no more.\n\nFood to which the world's a stranger,\nHere my hungry soul enjoys;\nOf excess there is no danger,\nThough it fills, it never cloys;\nOn a dying Christ I feed,\nHe is meat and drink indeed.\n\nWhen my faith is faint and sickly,\nOr when Satan wounds my mind;\nCordials to revive me quickly,\nHealing medicines here I find:\nTo the promises I flee,\nEach affords a remedy.\n\nIn the hour of dark temptation,\nSatan cannot make me yield;\nFor the word of consolation\nIs to me a mighty shield:\nWhile the Scripture truths are sure,\nFrom his malice I am secure.\n\nVain his threats to overcome me,\nWhen I take the Spirit's sword;\nThen with ease I drive him from me,\nSatan trembles at the word:\n'Tis a sword for conquest made,\nKeen the edge, and strong the blade.\n\nShall I envy, then, the miser,\nDoting on his golden store?\nSure I am, or should be, wiser;\nI am rich—'tis he is poor:\nJesus gives me in his word,\nFood and medicine, shield and sword.",
       "year": "1774"
     },
     {
@@ -115,10 +116,12 @@
       "firstLine": "Greatest of beings, source of life,",
       "category": "Praise",
       "author": "George Dyer",
-      "source": "Hymnary.org, A Collection of Hymns and a Liturgy (1814), public-domain text",
+      "source": "Hymnary.org, A Collection of Hymns and a Liturgy (1814), hymn 75; text by George Dyer, tune GILEAD attributed to Étienne-Nicolas Méhul.",
       "history": "A hymn on God's providence, printed in A Collection of Hymns and a Liturgy (1814). The text is attributed to George Dyer in hymnological records.",
       "lyrics": "Greatest of beings, source of life,\nSovereign of air, and earth, and sea!\nAll nature feels thy power; but man\nA grateful tribute pays to thee.\n\nSubject to wants, to thee he looks,\nAnd from thy goodness seeks supplies;\nAnd, when oppressed with guilt, he mourns,\nThy mercy lifts him to the skies.\n\nChildren, whose little minds, unformed,\nNe'er raised a tender thought to heaven;\nAnd men, whom reason lifts to God,\nThough oft by passion downward driven;\n\nThose, too, who bend with age and care,\nAnd faint and tremble near the tomb,\nWho, sickening at the present scenes,\nSigh for that better state to come:\n\nAll, great Creator! all are thine;\nAll feel thy providential care;\nAnd through each varying scene of life,\nAlike thy constant pity share.\n\nAnd, whether grief oppress the heart,\nOr whether joy elate the breast,\nOr life still keep its little course,\nOr death invite the heart to rest:\n\nAll are thy messengers, and all\nThy sacred pleasure, Lord, obey;\nAnd all are training man to dwell\nNearer to bliss, and nearer thee.",
-      "year": "1814 (printed edition)"
+      "year": "1814",
+      "composer": "Étienne-Nicolas Méhul",
+      "tune": "GILEAD"
     },
     {
       "id": "en-0012",
@@ -127,7 +130,7 @@
       "firstLine": "Come, ye that know and fear the Lord,",
       "category": "Worship",
       "author": "George Burder",
-      "source": "Hymnary.org, Collection of Hymns from Various Authors (1784), public-domain text",
+      "source": "Hymnary.org, Collection of Hymns from Various Authors (1784); text by George Burder; DOWNS tune by Lowell Mason (1832).",
       "history": "George Burder's hymn first appeared in his 1784 Collection of Hymns from Various Authors. The DOWNS tune is associated with composer Lowell Mason.",
       "lyrics": "Come, ye that know and fear the Lord,\nAnd raise your souls above;\nLet every heart and voice accord\nTo sing that God is love.\n\nThis precious truth his word declares,\nAnd all his mercies prove;\nWhile Christ, the atoning Lamb, appears,\nTo show that God is love.\n\nBehold his loving-kindness waits\nFor those who from him rove,\nAnd calls of mercy reach their hearts\nTo teach them God is love.\n\nO may we all, while here below,\nThis best of blessings prove;\nTill warmer hearts, in brighter worlds,\nShall shout that God is love.",
       "composer": "Lowell Mason",
