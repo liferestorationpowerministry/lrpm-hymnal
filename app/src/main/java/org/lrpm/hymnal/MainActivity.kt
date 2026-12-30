@@ -12,6 +12,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -30,6 +31,7 @@ import java.util.UUID
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -1618,6 +1620,31 @@ private fun writeGideonArchive(chats: List<GideonArchivedChat>): String =
     }.toString()
 
 @Composable
+private fun GideonAvatar() {
+    val transition = rememberInfiniteTransition(label = "gideon_presence")
+    val pulse by transition.animateFloat(
+        initialValue = 0f, targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(1500), repeatMode = RepeatMode.Reverse),
+        label = "gideon_pulse"
+    )
+    Box(Modifier.size(58.dp), contentAlignment = Alignment.Center) {
+        Box(
+            Modifier.size((48f + pulse * 8f).dp).clip(CircleShape)
+                .background(Brush.radialGradient(listOf(GoldLight.copy(alpha = .45f), Gold.copy(alpha = .08f), Color.Transparent)))
+        )
+        Box(
+            Modifier.size(39.dp).clip(CircleShape)
+                .background(Brush.linearGradient(listOf(Color(0xFF294B70), Navy, Color(0xFF6B542F))))
+                .border(1.dp, Gold.copy(alpha = .8f), CircleShape),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(Icons.Filled.AutoAwesome, contentDescription = "GIDEON AI", tint = GoldLight,
+                modifier = Modifier.size((20f + pulse * 4f).dp).rotate(pulse * 18f))
+        }
+    }
+}
+
+@Composable
 private fun GideonAiScreen() {
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("lrpm_hymnal_gideon", android.content.Context.MODE_PRIVATE) }
@@ -1631,7 +1658,15 @@ private fun GideonAiScreen() {
     var input by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
     var historyOpen by remember { mutableStateOf(false) }
+    var editingIndex by remember { mutableStateOf<Int?>(null) }
+    var editDraft by remember { mutableStateOf("") }
+    var feedback by remember { mutableStateOf<Map<Int, Int>>(emptyMap()) }
     val scope = rememberCoroutineScope()
+    var speechReady by remember { mutableStateOf(false) }
+    val speechEngine = remember {
+        TextToSpeech(context) { status -> speechReady = status == TextToSpeech.SUCCESS }
+    }
+    DisposableEffect(speechEngine) { onDispose { speechEngine.stop(); speechEngine.shutdown() } }
 
     LaunchedEffect(messages.toList()) {
         prefs.edit().putString("active_messages", writeGideonMessages(messages.toList()))
@@ -1647,8 +1682,24 @@ private fun GideonAiScreen() {
     fun startNewChat() {
         archiveCurrent()
         messages.clear()
+        feedback = emptyMap()
         sessionTitle = "New conversation"
         prefs.edit().putString("active_messages", "[]").putString("active_title", sessionTitle).apply()
+    }
+    fun requestAnswer(question: String, userIndex: Int) {
+        if (busy || question.isBlank()) return
+        while (messages.size > userIndex + 1) messages.removeAt(messages.lastIndex)
+        scope.launch {
+            busy = true
+            try {
+                val answer = GideonAiService.ask(question)
+                messages.add(GideonChatMessage("assistant", answer))
+            } catch (_: Exception) {
+                messages.add(GideonChatMessage("assistant", "I’m unable to respond right now. Please check your connection and try again."))
+            } finally {
+                busy = false
+            }
+        }
     }
     fun sendMessage() {
         val question = input.trim()
@@ -1656,21 +1707,25 @@ private fun GideonAiScreen() {
         if (messages.isEmpty()) sessionTitle = question.take(54)
         messages.add(GideonChatMessage("user", question))
         input = ""
-        scope.launch {
-            busy = true
-            try {
-                val answer = GideonAiService.ask(question)
-                messages.add(GideonChatMessage("assistant", answer))
-            } catch (error: Exception) {
-                messages.add(GideonChatMessage("assistant", error.message ?: "Gideon could not connect. Please try again."))
-            } finally {
-                busy = false
-            }
+        requestAnswer(question, messages.lastIndex)
+    }
+    fun copyMessage(text: String) {
+        val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as ClipboardManager
+        clipboard.setPrimaryClip(ClipData.newPlainText("GIDEON AI response", text))
+        android.widget.Toast.makeText(context, "Copied", android.widget.Toast.LENGTH_SHORT).show()
+    }
+    fun readAloud(text: String) {
+        if (!speechReady) {
+            android.widget.Toast.makeText(context, "Preparing your phone's speech engine. Try again shortly.", android.widget.Toast.LENGTH_SHORT).show()
+            return
         }
+        speechEngine.language = Locale.getDefault()
+        speechEngine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "gideon-reply-${System.currentTimeMillis()}")
     }
 
     Column(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
+            GideonAvatar()
             Column(Modifier.weight(1f)) {
                 Text("GIDEON AI", color = Navy, fontSize = 25.sp, fontWeight = FontWeight.Bold)
                 Text("Your LRPM hymn and worship study companion", color = Muted, fontSize = 11.sp)
@@ -1687,12 +1742,12 @@ private fun GideonAiScreen() {
                 Icon(Icons.Filled.AutoAwesome, null, tint = Color(0xFF9A7437))
                 Spacer(Modifier.width(8.dp))
                 Text(sessionTitle, color = Navy, fontSize = 11.sp, maxLines = 1, modifier = Modifier.weight(1f))
-                Text("Private on this device", color = Muted, fontSize = 9.sp)
+                Text("Your private chat", color = Muted, fontSize = 9.sp)
             }
         }
         if (messages.isEmpty()) {
             Column(Modifier.weight(1f).fillMaxWidth(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
-                Icon(Icons.Filled.AutoAwesome, null, tint = Gold, modifier = Modifier.size(52.dp))
+                GideonAvatar()
                 Text("Peace be with you.", color = Navy, fontSize = 21.sp, fontWeight = FontWeight.Bold)
                 Text("Ask Gideon about a hymn, its meaning, Scripture, worship or devotional preparation.", color = Muted, textAlign = TextAlign.Center, fontSize = 13.sp, modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp))
                 listOf("Explain the meaning of a hymn", "Find Scriptures about thanksgiving", "Help me prepare a worship service").forEach { suggestion ->
@@ -1700,20 +1755,76 @@ private fun GideonAiScreen() {
                 }
             }
         } else {
-            LazyColumn(Modifier.weight(1f).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(9.dp), contentPadding = PaddingValues(vertical = 6.dp)) {
-                items(messages) { message ->
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = if (message.role == "user") Arrangement.End else Arrangement.Start) {
-                        Surface(
-                            color = if (message.role == "user") Navy else Color.White,
-                            shape = RoundedCornerShape(17.dp),
-                            border = if (message.role == "user") null else androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .25f)),
-                            modifier = Modifier.widthIn(max = 330.dp)
-                        ) {
-                            Text(message.text, color = if (message.role == "user") Color.White else Ink, fontSize = 13.sp, lineHeight = 20.sp, modifier = Modifier.padding(13.dp))
+            LazyColumn(Modifier.weight(1f).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(11.dp), contentPadding = PaddingValues(vertical = 6.dp)) {
+                items(messages.size) { index ->
+                    val message = messages[index]
+                    if (message.role == "user") {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                            Surface(
+                                color = Navy, shape = RoundedCornerShape(18.dp),
+                                modifier = Modifier.widthIn(max = 330.dp).combinedClickable(
+                                    onClick = {},
+                                    onLongClick = { if (!busy) { editingIndex = index; editDraft = message.text } }
+                                )
+                            ) {
+                                Column(Modifier.padding(13.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                                    Text(message.text, color = Color.White, fontSize = 13.sp, lineHeight = 20.sp)
+                                    Text("Long-press to edit", color = GoldLight.copy(alpha = .75f), fontSize = 9.sp)
+                                }
+                            }
+                        }
+                    } else {
+                        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                                GideonAvatar()
+                                Text("GIDEON", color = Color(0xFF9A7437), fontWeight = FontWeight.Bold, fontSize = 10.sp, letterSpacing = 1.sp)
+                            }
+                            Surface(
+                                color = Color.White, shape = RoundedCornerShape(18.dp),
+                                border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .34f)),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Column(Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    message.text.lines().forEach { line ->
+                                        when {
+                                            line.startsWith("#") -> Text(line.trimStart('#', ' '), color = Navy, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                                            line.startsWith("- ") || line.startsWith("• ") -> Text("•  " + line.drop(2), color = Ink, fontSize = 13.sp, lineHeight = 20.sp)
+                                            line.matches(Regex("^\\d+[.)]\\s+.*")) -> Text(line, color = Ink, fontSize = 13.sp, lineHeight = 20.sp, fontWeight = FontWeight.Medium)
+                                            line.isBlank() -> Spacer(Modifier.height(2.dp))
+                                            else -> Text(line, color = Ink, fontSize = 13.sp, lineHeight = 21.sp)
+                                        }
+                                    }
+                                }
+                            }
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically) {
+                                IconButton(onClick = { feedback = feedback + (index to 1) }) {
+                                    Icon(Icons.Filled.ThumbUp, "Like response", tint = if (feedback[index] == 1) Gold else Muted, modifier = Modifier.size(19.dp))
+                                }
+                                IconButton(onClick = { feedback = feedback + (index to -1) }) {
+                                    Icon(Icons.Filled.ThumbDown, "Dislike response", tint = if (feedback[index] == -1) Gold else Muted, modifier = Modifier.size(19.dp))
+                                }
+                                IconButton(onClick = {
+                                    val lastUser = messages.subList(0, index).indexOfLast { it.role == "user" }
+                                    if (lastUser >= 0) requestAnswer(messages[lastUser].text, lastUser)
+                                }, enabled = !busy) {
+                                    Icon(Icons.Filled.Refresh, "Retry response", tint = Muted, modifier = Modifier.size(19.dp))
+                                }
+                                IconButton(onClick = { copyMessage(message.text) }) {
+                                    Icon(Icons.Filled.ContentCopy, "Copy response", tint = Muted, modifier = Modifier.size(18.dp))
+                                }
+                                IconButton(onClick = { readAloud(message.text) }) {
+                                    Icon(Icons.Filled.VolumeUp, "Read response aloud", tint = Muted, modifier = Modifier.size(19.dp))
+                                }
+                            }
                         }
                     }
                 }
-                if (busy) item { LinearProgressIndicator(Modifier.fillMaxWidth(), color = Gold) }
+                if (busy) item {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+                        GideonAvatar()
+                        Text("Gideon is preparing a response…", color = Muted, fontSize = 11.sp)
+                    }
+                }
             }
         }
         Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -1726,6 +1837,28 @@ private fun GideonAiScreen() {
                 colors = IconButtonDefaults.filledIconButtonColors(containerColor = Navy, contentColor = GoldLight)) {
                 Icon(Icons.Filled.Send, "Send question")
             }
+        }
+        if (editingIndex != null) {
+            AlertDialog(
+                onDismissRequest = { editingIndex = null },
+                title = { Text("Edit your message", color = Navy) },
+                text = {
+                    OutlinedTextField(value = editDraft, onValueChange = { editDraft = it },
+                        modifier = Modifier.fillMaxWidth(), minLines = 2, maxLines = 6)
+                },
+                confirmButton = {
+                    TextButton(onClick = {
+                        val index = editingIndex
+                        val revised = editDraft.trim()
+                        if (index != null && revised.isNotBlank() && !busy) {
+                            messages[index] = GideonChatMessage("user", revised)
+                            requestAnswer(revised, index)
+                        }
+                        editingIndex = null
+                    }) { Text("Save & resend") }
+                },
+                dismissButton = { TextButton(onClick = { editingIndex = null }) { Text("Cancel") } }
+            )
         }
         if (historyOpen) {
             AlertDialog(
