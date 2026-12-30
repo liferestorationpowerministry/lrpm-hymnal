@@ -1,4 +1,4 @@
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@color/lrpm_icon_background" />
-    <foreground android:drawable="@drawable/lrpm_hymnal_icon" />
+    <foreground android:drawable="@drawable/lrpm_hymnal_foreground" />
 </adaptive-icon>
