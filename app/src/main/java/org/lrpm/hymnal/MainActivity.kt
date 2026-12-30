@@ -958,6 +958,25 @@ private fun HymnsScreen(
     category: String, onCategory: (String) -> Unit, hymns: List<Hymn>,
     favorites: List<String>, onOpen: (Hymn) -> Unit, onToggleFavorite: (String) -> Unit, onBack: () -> Unit
 ) {
+    val context = LocalContext.current
+    val searchPrefs = remember { context.getSharedPreferences("lrpm_hymnal_search", android.content.Context.MODE_PRIVATE) }
+    val recentSearches = remember {
+        mutableStateListOf<String>().apply {
+            addAll(searchPrefs.getString("recent_queries", "").orEmpty().split("|").filter { it.isNotBlank() }.take(8))
+        }
+    }
+    LaunchedEffect(search) {
+        val query = search.trim()
+        if (query.length >= 3) {
+            delay(900)
+            if (query == search.trim()) {
+                recentSearches.remove(query)
+                recentSearches.add(0, query)
+                while (recentSearches.size > 8) recentSearches.removeAt(recentSearches.lastIndex)
+                searchPrefs.edit().putString("recent_queries", recentSearches.joinToString("|")).apply()
+            }
+        }
+    }
     var sortMode by remember { mutableStateOf("A–Z") }
     val availableCategories = hymns.filter { category == "Favorites" || it.language == language }.map { it.category }.distinct().sorted()
     val categories = listOf("All", "Favorites") + availableCategories.filter { it != "All" && it != "Favorites" }
@@ -1019,6 +1038,22 @@ private fun HymnsScreen(
             trailingIcon = { if (search.isNotBlank()) IconButton(onClick = { onSearch("") }) { Icon(Icons.Filled.Close, "Clear search") } },
             singleLine = true, shape = RoundedCornerShape(16.dp)
         )
+        if (recentSearches.isNotEmpty() && search.isBlank()) {
+            Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text("Recent searches", color = Muted, fontSize = 11.sp, modifier = Modifier.weight(1f))
+                    TextButton(onClick = {
+                        recentSearches.clear()
+                        searchPrefs.edit().remove("recent_queries").apply()
+                    }) { Text("Clear", fontSize = 11.sp) }
+                }
+                androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                    items(recentSearches) { query ->
+                        AssistChip(onClick = { onSearch(query) }, label = { Text(query, maxLines = 1) })
+                    }
+                }
+            }
+        }
         Spacer(Modifier.height(12.dp))
         androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             items(categories) { item ->
