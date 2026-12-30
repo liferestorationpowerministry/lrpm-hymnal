@@ -215,8 +215,34 @@ private fun LrpmHymnalApp(authCallbackVersion: Int) {
         recentHymnIds.remove(hymn.id)
         recentHymnIds.add(0, hymn.id)
         while (recentHymnIds.size > 20) recentHymnIds.removeAt(recentHymnIds.lastIndex)
+        if (signedIn) scope.launch {
+            runCatching { LrpmAccountService.recordHymnalHistory(hymn.language, hymn.number ?: hymn.id) }
+        }
         selectedHymn = hymn
         screen = Screen.HYMN_DETAIL
+    }
+    val toggleFavorite: (String) -> Unit = { hymnId ->
+        val hymn = hymns.firstOrNull { it.id == hymnId }
+        val wasSaved = favorites.contains(hymnId)
+        if (wasSaved) favorites.remove(hymnId) else favorites.add(hymnId)
+        if (signedIn && hymn != null) scope.launch {
+            runCatching { LrpmAccountService.setHymnalFavorite(hymn.language, hymn.number ?: hymn.id, !wasSaved) }
+        }
+    }
+    LaunchedEffect(signedIn, hymns.size) {
+        if (signedIn && hymns.isNotEmpty()) {
+            runCatching {
+                val remote = LrpmAccountService.fetchHymnalFavorites()
+                remote.forEach { (language, number) ->
+                    hymns.firstOrNull { it.language == language && (it.number ?: it.id) == number }?.let { hymn ->
+                        if (!favorites.contains(hymn.id)) favorites.add(hymn.id)
+                    }
+                }
+                favorites.mapNotNull { id -> hymns.firstOrNull { it.id == id } }.forEach { hymn ->
+                    LrpmAccountService.setHymnalFavorite(hymn.language, hymn.number ?: hymn.id, true)
+                }
+            }
+        }
     }
 
     MaterialTheme(
@@ -250,12 +276,12 @@ private fun LrpmHymnalApp(authCallbackVersion: Int) {
                     category = selectedCategory, onCategory = { selectedCategory = it },
                     hymns = hymns, favorites = favorites,
                     onOpen = openHymn,
-                    onToggleFavorite = { id -> if (favorites.contains(id)) favorites.remove(id) else favorites.add(id) },
+                    onToggleFavorite = toggleFavorite,
                     onBack = { screen = Screen.MAIN }
                 )
                 Screen.HYMN_DETAIL -> selectedHymn?.let { hymn ->
                     HymnDetailScreen(hymn, favorites.contains(hymn.id),
-                        onFavorite = { if (favorites.contains(hymn.id)) favorites.remove(hymn.id) else favorites.add(hymn.id) },
+                        onFavorite = { toggleFavorite(hymn.id) },
                         onListen = { hasOpenedPlayer = true; playing = true; screen = Screen.PLAYER },
                         onShare = {
                             val shareText = buildString {
