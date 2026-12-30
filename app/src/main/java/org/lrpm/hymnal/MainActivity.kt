@@ -1496,7 +1496,7 @@ private fun HymnsScreen(
 }
 
 @Composable
-private fun HymnDetailScreen(hymn: Hymn, favorite: Boolean, canPrevious: Boolean, canNext: Boolean, onFavorite: () -> Unit, onReadAloud: () -> Unit, onInstrumentalListen: () -> Unit, onPrevious: () -> Unit, onNext: () -> Unit, onShare: () -> Unit, onCopy: () -> Unit, onBack: () -> Unit) {
+private fun HymnDetailScreen(hymn: Hymn, favorite: Boolean, canPrevious: Boolean, canNext: Boolean, onFavorite: () -> Unit, onInstrumentalListen: () -> Unit, onPrevious: () -> Unit, onNext: () -> Unit, onBack: () -> Unit) {
     val context = LocalContext.current
     val notePrefs = remember { context.getSharedPreferences("lrpm_hymnal_hymn_notes", android.content.Context.MODE_PRIVATE) }
     var personalNote by remember(hymn.id) { mutableStateOf(notePrefs.getString(hymn.id, "") ?: "") }
@@ -1817,47 +1817,75 @@ private fun MetadataLine(label: String, value: String?) {
 
 @Composable
 private fun InstrumentalListenScreen(hymn: Hymn?, onBack: () -> Unit) {
-    var instrument by remember(hymn?.id) { mutableStateOf("Piano") }
-    var tempo by remember(hymn?.id) { mutableFloatStateOf(100f) }
-    val instruments = listOf("Piano", "Keyboard", "Organ", "Guitar", "Violin", "Flute", "Strings", "Brass", "Cello", "Harp", "Saxophone", "Drums")
-    Column(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Navy, NavyLight))).verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(22.dp), verticalArrangement = Arrangement.spacedBy(15.dp)) {
+    val context = LocalContext.current
+    val prefs = remember { context.getSharedPreferences("lrpm_hymnal_listening", android.content.Context.MODE_PRIVATE) }
+    val instrument = prefs.getString("instrument", "Piano") ?: "Piano"
+    val tempo = prefs.getFloat("tempo", 100f).roundToInt()
+    val key = prefs.getString("key", "Original key") ?: "Original key"
+    val repeatMode = prefs.getString("repeat", "Off") ?: "Off"
+    val syncLyrics = prefs.getBoolean("sync_lyrics", true)
+    Column(
+        Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Navy, NavyLight, Color(0xFF071426))))
+            .padding(22.dp), horizontalAlignment = Alignment.CenterHorizontally
+    ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onBack) { Icon(Icons.Filled.ArrowBack, "Back to hymn", tint = Color.White) }
-            Text("INSTRUMENTAL LISTEN", color = GoldLight, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+            IconButton(onClick = onBack) { Icon(Icons.Filled.ArrowBack, "Return to hymn", tint = Color.White) }
+            Text("HYMN INSTRUMENTAL PLAYER", color = GoldLight, fontWeight = FontWeight.Bold, letterSpacing = .8.sp)
         }
-        Text(hymn?.title ?: "Selected hymn", color = Color.White, fontSize = 25.sp, fontWeight = FontWeight.Bold)
-        Text(hymn?.language ?: "", color = GoldLight, fontSize = 13.sp)
-        Surface(color = Color.White.copy(alpha = .08f), shape = RoundedCornerShape(20.dp), border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .45f))) {
-            Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Icon(Icons.Filled.MusicNote, null, tint = GoldLight, modifier = Modifier.size(42.dp))
-                Text("Choose an instrumental sound", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 16.sp)
-                Text("Choose the sound and preferred tempo for this hymn.", color = Color.White.copy(alpha = .72f), fontSize = 11.sp)
-                instruments.chunked(3).forEach { group ->
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        group.forEach { name ->
-                            FilterChip(selected = instrument == name, onClick = { instrument = name }, label = { Text(name, fontSize = 10.sp) },
-                                colors = FilterChipDefaults.filterChipColors(selectedContainerColor = Gold, selectedLabelColor = Navy, labelColor = Color.White))
-                        }
-                    }
-                }
-                Text("Tempo · ${tempo.roundToInt()} BPM", color = GoldLight, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
-                Slider(value = tempo, onValueChange = { tempo = it }, valueRange = 50f..160f,
-                    colors = SliderDefaults.colors(thumbColor = Gold, activeTrackColor = Gold))
+        Spacer(Modifier.weight(1f))
+        Box(
+            Modifier.size(174.dp).clip(RoundedCornerShape(36.dp))
+                .background(Brush.linearGradient(listOf(Color(0xFF365579), Color(0xFF8B7045), Color(0xFF182B43))))
+                .border(1.dp, Gold.copy(alpha = .7f), RoundedCornerShape(36.dp)),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(Icons.Filled.MusicNote, null, tint = GoldLight, modifier = Modifier.size(76.dp))
+        }
+        Spacer(Modifier.height(26.dp))
+        Text(hymn?.number?.let { "HYMN $it" } ?: "SELECTED HYMN", color = GoldLight, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.5.sp)
+        Text(hymn?.title ?: "No hymn selected", color = Color.White, fontSize = 25.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+        Text(hymn?.language ?: "", color = GoldLight, fontSize = 12.sp)
+        Spacer(Modifier.height(22.dp))
+        Surface(
+            Modifier.fillMaxWidth(), color = Color.White.copy(alpha = .07f),
+            shape = RoundedCornerShape(20.dp),
+            border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .42f))
+        ) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                Text("YOUR LISTENING PRESET", color = GoldLight, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                Text("$instrument  ·  $tempo BPM  ·  $key", color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
+                Text("Repeat: $repeatMode", color = Color.White.copy(alpha = .72f), fontSize = 11.sp)
+                Text(if (syncLyrics) "Synchronized hymn highlighting: On" else "Synchronized hymn highlighting: Off", color = Color.White.copy(alpha = .72f), fontSize = 11.sp)
             }
         }
-        Surface(color = Color(0xFF3A2E1B), shape = RoundedCornerShape(16.dp), border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .55f))) {
-            Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("MATCHED RECORDING NOT AVAILABLE", color = GoldLight, fontWeight = FontWeight.Bold, fontSize = 11.sp, letterSpacing = .7.sp)
-                Text("A verified instrumental arrangement for this exact hymn has not yet been added. Playback is not started and no unrelated music will be substituted.", color = Color.White, fontSize = 12.sp, lineHeight = 18.sp)
-                Text("Instrument: $instrument · Tempo preference: ${tempo.roundToInt()} BPM", color = GoldLight, fontSize = 11.sp)
+        Spacer(Modifier.height(18.dp))
+        Surface(
+            Modifier.fillMaxWidth(), color = Color(0xFF392D1B),
+            shape = RoundedCornerShape(16.dp),
+            border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .55f))
+        ) {
+            Column(Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                Text("INSTRUMENTAL AUDIO IS NOT CONNECTED YET", color = GoldLight, fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                Text("This player will use a verified instrumental arrangement matched to this exact hymn. No unrelated recording or spoken Read Aloud audio will be substituted.", color = Color.White, fontSize = 12.sp, lineHeight = 18.sp)
             }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            OutlinedButton(onClick = onBack, modifier = Modifier.weight(1f)) { Text("Return to hymn", color = GoldLight) }
-            Button(onClick = {}, enabled = false, modifier = Modifier.weight(1f), colors = ButtonDefaults.buttonColors(containerColor = Gold, disabledContainerColor = Gold.copy(alpha = .35f))) {
-                Icon(Icons.Filled.PlayArrow, null); Spacer(Modifier.width(5.dp)); Text("Play", color = Navy)
-            }
+        Spacer(Modifier.height(18.dp))
+        Slider(value = 0f, onValueChange = {}, enabled = false, colors = SliderDefaults.colors(thumbColor = Gold, activeTrackColor = Gold))
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text("0:00", color = Color.White.copy(alpha = .65f), fontSize = 10.sp)
+            Text("—:—", color = Color.White.copy(alpha = .65f), fontSize = 10.sp)
         }
+        Spacer(Modifier.height(12.dp))
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(30.dp)) {
+            IconButton(onClick = onBack) { Icon(Icons.Filled.Close, "Close player", tint = Color.White, modifier = Modifier.size(27.dp)) }
+            FilledIconButton(
+                onClick = {}, enabled = false, modifier = Modifier.size(68.dp),
+                colors = IconButtonDefaults.filledIconButtonColors(containerColor = Gold, disabledContainerColor = Gold.copy(alpha = .4f))
+            ) { Icon(Icons.Filled.PlayArrow, "Play unavailable until audio is connected", tint = Navy, modifier = Modifier.size(36.dp)) }
+            IconButton(onClick = onBack) { Icon(Icons.Filled.StopCircle, "Stop and return", tint = Color.White, modifier = Modifier.size(29.dp)) }
+        }
+        Spacer(Modifier.weight(1f))
+        Text("Change instruments, tempo and playback preferences from Home → menu → Listening settings.", color = Color.White.copy(alpha = .68f), fontSize = 10.sp, textAlign = TextAlign.Center)
     }
 }
 
