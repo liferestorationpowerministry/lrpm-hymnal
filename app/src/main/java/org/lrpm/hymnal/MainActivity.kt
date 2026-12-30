@@ -1106,6 +1106,27 @@ private fun HymnDetailScreen(hymn: Hymn, favorite: Boolean, onFavorite: () -> Un
     var lyricFontSize by remember(hymn.id) {
         mutableFloatStateOf(notePrefs.getFloat("lyric_font_size", 16f).coerceIn(14f, 28f))
     }
+    var lyricLineSpacing by remember(hymn.id) {
+        mutableFloatStateOf(notePrefs.getFloat("lyric_line_spacing", 1.55f).coerceIn(1.2f, 2.2f))
+    }
+    var keepScreenAwake by remember(hymn.id) {
+        mutableStateOf(notePrefs.getBoolean("keep_screen_awake", false))
+    }
+    val readerView = androidx.compose.ui.platform.LocalView.current
+    androidx.compose.runtime.DisposableEffect(readerView, keepScreenAwake) {
+        readerView.keepScreenOn = keepScreenAwake
+        onDispose { readerView.keepScreenOn = false }
+    }
+    val verseBookmarks = remember(hymn.id) {
+        mutableStateListOf<String>().apply {
+            addAll(notePrefs.getStringSet("verse_bookmarks", emptySet()).orEmpty())
+        }
+    }
+    fun toggleVerseBookmark(index: Int) {
+        val key = "${hymn.id}::${index}"
+        if (verseBookmarks.contains(key)) verseBookmarks.remove(key) else verseBookmarks.add(key)
+        notePrefs.edit().putStringSet("verse_bookmarks", verseBookmarks.toSet()).apply()
+    }
     var showWorshipSets by remember { mutableStateOf(false) }
     var newSetName by remember { mutableStateOf("") }
     var worshipSetsRevision by remember { mutableIntStateOf(0) }
@@ -1132,6 +1153,24 @@ private fun HymnDetailScreen(hymn: Hymn, favorite: Boolean, onFavorite: () -> Un
             Text("${lyricFontSize.toInt()} sp", color = Muted, fontSize = 10.sp)
         }
         Slider(value = lyricFontSize, onValueChange = { lyricFontSize = it; notePrefs.edit().putFloat("lyric_font_size", it).apply() }, valueRange = 14f..28f, modifier = Modifier.fillMaxWidth())
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text("Line spacing", color = Muted, fontSize = 12.sp, modifier = Modifier.weight(1f))
+            Text(String.format(java.util.Locale.US, "%.1fx", lyricLineSpacing), color = Muted, fontSize = 11.sp)
+        }
+        Slider(value = lyricLineSpacing, onValueChange = {
+            lyricLineSpacing = it
+            notePrefs.edit().putFloat("lyric_line_spacing", it).apply()
+        }, valueRange = 1.2f..2.2f, modifier = Modifier.fillMaxWidth())
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text("Keep screen awake", color = Navy, fontWeight = FontWeight.Medium, fontSize = 13.sp)
+                Text("Prevent the display from sleeping while this hymn is open.", color = Muted, fontSize = 11.sp)
+            }
+            Switch(checked = keepScreenAwake, onCheckedChange = {
+                keepScreenAwake = it
+                notePrefs.edit().putBoolean("keep_screen_awake", it).apply()
+            })
+        }
         val verseBlocks = remember(hymn.id, hymn.lyrics) {
             hymn.lyrics.trim().split(Regex("\\n\\s*\\n+")).filter { it.isNotBlank() }
         }
@@ -1144,12 +1183,20 @@ private fun HymnDetailScreen(hymn: Hymn, favorite: Boolean, onFavorite: () -> Un
                     Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text("Verse ${index + 1}", color = Color(0xFF9A7437), fontWeight = FontWeight.Bold, fontSize = 11.sp, modifier = Modifier.weight(1f))
+                            IconButton(onClick = { toggleVerseBookmark(index) }, modifier = Modifier.size(30.dp)) {
+                                Icon(
+                                    if (verseBookmarks.contains("${hymn.id}::${index}")) Icons.Filled.Bookmark else Icons.Filled.BookmarkBorder,
+                                    if (verseBookmarks.contains("${hymn.id}::${index}")) "Remove verse bookmark" else "Bookmark verse",
+                                    tint = if (verseBookmarks.contains("${hymn.id}::${index}")) Gold else Muted,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                            }
                             IconButton(onClick = {
                                 val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as ClipboardManager
                                 clipboard.setPrimaryClip(ClipData.newPlainText("Verse ${index + 1}", verse))
                             }, modifier = Modifier.size(30.dp)) { Icon(Icons.Filled.ContentCopy, "Copy verse ${index + 1}", tint = Muted, modifier = Modifier.size(16.dp)) }
                         }
-                        Text(verse, color = Ink, fontSize = lyricFontSize.sp, lineHeight = (lyricFontSize * 1.55f).sp)
+                        Text(verse, color = Ink, fontSize = lyricFontSize.sp, lineHeight = (lyricFontSize * lyricLineSpacing).sp)
                     }
                 }
             }
