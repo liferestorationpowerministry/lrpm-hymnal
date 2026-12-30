@@ -1824,7 +1824,7 @@ private fun MinistryScreen() {
                     Text("GIVE TOWARDS THE WORK", color = GoldLight, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                     Text("MTN Mobile Money", color = Color.White.copy(alpha = .8f), fontSize = 11.sp)
                     Text("054 688 8663", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
-                    Text("Account name: MARY MAMA SOSOO", color = GoldLight, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                    Text("Account name: MAMA MARYSO", color = GoldLight, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
                     Text("Please verify the recipient name and number before confirming a transfer.", color = Color.White.copy(alpha = .65f), fontSize = 10.sp)
                 }
             }
