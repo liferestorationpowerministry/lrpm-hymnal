@@ -90,6 +90,7 @@ private fun LrpmHymnalApp(authCallbackVersion: Int) {
     var memberNumber by remember { mutableStateOf<String?>(null) }
     var accountName by remember { mutableStateOf(LrpmAccountService.currentFullName()) }
     var accountEmail by remember { mutableStateOf(LrpmAccountService.currentEmail()) }
+    var accountPhone by remember { mutableStateOf(LrpmAccountService.currentPhoneNumber()) }
     val scope = rememberCoroutineScope()
     var showSplash by remember { mutableStateOf(true) }
     val splashMessages = listOf(
@@ -179,6 +180,7 @@ private fun LrpmHymnalApp(authCallbackVersion: Int) {
                         prefs.edit().remove("guest_id").apply()
                         accountName = LrpmAccountService.currentFullName()
                         accountEmail = LrpmAccountService.currentEmail()
+                        accountPhone = LrpmAccountService.currentPhoneNumber()
                         screen = Screen.MAIN
                         selectedTab = Tab.PROFILE
                         scope.launch { runCatching { LrpmAccountService.currentMemberNumber()?.let { memberNumber = it.toString() } } }
@@ -189,6 +191,10 @@ private fun LrpmHymnalApp(authCallbackVersion: Int) {
                         prefs.edit().putString("guest_id", newGuestId).apply()
                         screen = Screen.MAIN
                         selectedTab = Tab.PROFILE
+                    },
+                    onRegistrationSubmitted = {
+                        guestId = null
+                        prefs.edit().remove("guest_id").apply()
                     }
                 )
                 Screen.PLAYER -> PlayerScreen(
@@ -211,6 +217,7 @@ private fun LrpmHymnalApp(authCallbackVersion: Int) {
                     memberId = memberNumber?.let { "LRPM-" + it.padStart(6, '0') },
                     accountName = accountName,
                     accountEmail = accountEmail,
+                    accountPhone = accountPhone,
                     guestId = guestId,
                     onLogout = {
                         scope.launch {
@@ -218,6 +225,7 @@ private fun LrpmHymnalApp(authCallbackVersion: Int) {
                             signedIn = false
                             accountName = null
                             accountEmail = null
+                            accountPhone = null
                             memberNumber = null
                             guestId = null
                             prefs.edit().remove("guest_id").apply()
@@ -275,7 +283,7 @@ private fun MainShell(
     selectedTab: Tab, onTab: (Tab) -> Unit, onOpenSettings: () -> Unit,
     onOpenHymns: () -> Unit, onOpenSignIn: () -> Unit,
     hasPlayer: Boolean, isPlaying: Boolean, onPlayer: () -> Unit, favoritesCount: Int,
-    isSignedIn: Boolean, memberId: String?, accountName: String?, accountEmail: String?,
+    isSignedIn: Boolean, memberId: String?, accountName: String?, accountEmail: String?, accountPhone: String?,
     guestId: String?, onLogout: () -> Unit
 ) {
     Scaffold(
@@ -580,6 +588,7 @@ private fun ProfileScreen(
                     Text(accountName ?: if (isSignedIn) "LRPM member" else "Guest worshipper", color = Color.White, fontWeight = FontWeight.Bold)
                     Text(if (isSignedIn) (memberId ?: "Member ID loading…") else (guestId ?: "Guest profile"), color = GoldLight, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
                     if (isSignedIn && !accountEmail.isNullOrBlank()) Text(accountEmail, color = Color.White.copy(alpha = .75f), fontSize = 11.sp)
+                    if (isSignedIn && !accountPhone.isNullOrBlank()) Text(accountPhone, color = Color.White.copy(alpha = .75f), fontSize = 11.sp)
                     Text(if (isSignedIn) "Your account is active on this phone." else "Guest profile saved on this phone.", color = Color.White.copy(alpha = .78f), fontSize = 11.sp)
                 }
             }
