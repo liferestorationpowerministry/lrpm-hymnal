@@ -1,0 +1,585 @@
+package org.lrpm.hymnal
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.google.firebase.FirebaseApp
+import com.google.firebase.auth.FirebaseAuth
+
+private val Navy = Color(0xFF08172C)
+private val NavyLight = Color(0xFF142B49)
+private val Gold = Color(0xFFD8B56D)
+private val GoldLight = Color(0xFFF2DDAA)
+private val Ivory = Color(0xFFFFFCF5)
+private val Ink = Color(0xFF17243A)
+private val Muted = Color(0xFF718096)
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent { LrpmHymnalApp() }
+    }
+}
+
+private enum class Tab(val label: String) {
+    HOME("Home"), HYMNS("Hymns"), GIDEON_AI("GIDEON AI"), PROFILE("Profile"), MINISTRY("Ministry")
+}
+
+private enum class Screen { MAIN, SETTINGS, HYMNS_LIST, HYMN_DETAIL, PLAYER, SIGN_IN }
+
+private data class Hymn(
+    val id: String,
+    val title: String,
+    val firstLine: String,
+    val language: String,
+    val category: String,
+    val author: String? = null,
+    val composer: String? = null,
+    val year: String? = null
+)
+
+// The list intentionally starts empty: no unverified or third-party hymn lyrics are bundled.
+@Composable
+private fun LrpmHymnalApp() {
+    var selectedTab by remember { mutableStateOf(Tab.HOME) }
+    var screen by remember { mutableStateOf(Screen.MAIN) }
+    var selectedLanguage by remember { mutableStateOf("English") }
+    var pendingLanguage by remember { mutableStateOf("English") }
+    var languageDialog by remember { mutableStateOf(false) }
+    var selectedHymn by remember { mutableStateOf<Hymn?>(null) }
+    var playing by remember { mutableStateOf(false) }
+    var hasOpenedPlayer by remember { mutableStateOf(false) }
+    var search by remember { mutableStateOf("") }
+    var selectedCategory by remember { mutableStateOf("All") }
+    var email by remember { mutableStateOf("") }
+    var password by remember { mutableStateOf("") }
+    var authMessage by remember { mutableStateOf("") }
+    var busy by remember { mutableStateOf(false) }
+    val favorites = remember { mutableStateListOf<String>() }
+    val hymns = remember { mutableStateListOf<Hymn>() }
+
+    MaterialTheme(colorScheme = lightColorScheme(
+        primary = Navy, onPrimary = Ivory, secondary = Gold, onSecondary = Navy,
+        background = Ivory, surface = Ivory, onSurface = Ink
+    )) {
+        Box(Modifier.fillMaxSize().background(Ivory)) {
+            when (screen) {
+                Screen.SETTINGS -> SettingsScreen(
+                    selectedLanguage, pendingLanguage,
+                    onPending = { pendingLanguage = it },
+                    onConfirm = { selectedLanguage = pendingLanguage; screen = Screen.MAIN },
+                    onBack = { screen = Screen.MAIN }
+                )
+                Screen.HYMNS_LIST -> HymnsScreen(
+                    language = selectedLanguage, search = search, onSearch = { search = it },
+                    category = selectedCategory, onCategory = { selectedCategory = it },
+                    hymns = hymns, favorites = favorites,
+                    onOpen = { selectedHymn = it; screen = Screen.HYMN_DETAIL },
+                    onBack = { screen = Screen.MAIN }
+                )
+                Screen.HYMN_DETAIL -> selectedHymn?.let { hymn ->
+                    HymnDetailScreen(hymn, favorites.contains(hymn.id),
+                        onFavorite = { if (favorites.contains(hymn.id)) favorites.remove(hymn.id) else favorites.add(hymn.id) },
+                        onListen = { hasOpenedPlayer = true; playing = true; screen = Screen.PLAYER },
+                        onBack = { screen = Screen.HYMNS_LIST })
+                } ?: run { screen = Screen.HYMNS_LIST }
+                Screen.PLAYER -> PlayerScreen(
+                    hymn = selectedHymn, playing = playing,
+                    onToggle = { playing = !playing },
+                    onStop = { playing = false; hasOpenedPlayer = false; screen = Screen.HYMN_DETAIL },
+                    onClose = { playing = false; hasOpenedPlayer = false; screen = Screen.MAIN }
+                )
+                Screen.SIGN_IN -> SignInScreen(
+                    email, { email = it }, password, { password = it },
+                    authMessage, busy,
+                    onBack = { screen = Screen.MAIN },
+                    onSubmit = {
+                        val appConfigured = FirebaseApp.getApps(this@LrpmHymnalAppContext()).isNotEmpty()
+                    }
+                )
+                Screen.MAIN -> MainShell(
+                    selectedTab = selectedTab,
+                    onTab = { selectedTab = it },
+                    onOpenSettings = { pendingLanguage = selectedLanguage; screen = Screen.SETTINGS },
+                    onOpenHymns = { screen = Screen.HYMNS_LIST },
+                    onOpenSignIn = { screen = Screen.SIGN_IN },
+                    hasPlayer = hasOpenedPlayer,
+                    isPlaying = playing,
+                    onPlayer = { screen = Screen.PLAYER },
+                    favoritesCount = favorites.size
+                )
+            }
+            if (languageDialog) {
+                AlertDialog(
+                    onDismissRequest = { languageDialog = false },
+                    title = { Text("Confirm language change") },
+                    text = { Text("Change the app language to $pendingLanguage? This affects the app interface, not hymn-language availability.") },
+                    confirmButton = { TextButton(onClick = { selectedLanguage = pendingLanguage; languageDialog = false }) { Text("Confirm") } },
+                    dismissButton = { TextButton(onClick = { pendingLanguage = selectedLanguage; languageDialog = false }) { Text("Cancel") } }
+                )
+            }
+        }
+    }
+}
+
+// Kept separate so the main shell owns all navigation and each visible action has a destination.
+@Composable
+private fun MainShell(
+    selectedTab: Tab, onTab: (Tab) -> Unit, onOpenSettings: () -> Unit,
+    onOpenHymns: () -> Unit, onOpenSignIn: () -> Unit,
+    hasPlayer: Boolean, isPlaying: Boolean, onPlayer: () -> Unit, favoritesCount: Int
+) {
+    Scaffold(
+        containerColor = Ivory,
+        bottomBar = {
+            NavigationBar(containerColor = Navy, contentColor = Gold) {
+                Tab.values().forEach { tab ->
+                    NavigationBarItem(
+                        selected = selectedTab == tab,
+                        onClick = { onTab(tab) },
+                        icon = {
+                            Icon(when (tab) {
+                                Tab.HOME -> Icons.Filled.Home
+                                Tab.HYMNS -> Icons.Filled.LibraryMusic
+                                Tab.GIDEON_AI -> Icons.Filled.AutoAwesome
+                                Tab.PROFILE -> Icons.Filled.Person
+                                Tab.MINISTRY -> Icons.Filled.Church
+                            }, contentDescription = tab.label)
+                        },
+                        label = { Text(tab.label, fontSize = 10.sp) },
+                        colors = NavigationBarItemDefaults.colors(
+                            selectedIconColor = GoldLight, selectedTextColor = GoldLight,
+                            indicatorColor = NavyLight, unselectedIconColor = Color.LightGray,
+                            unselectedTextColor = Color.LightGray
+                        )
+                    )
+                }
+            }
+        }
+    ) { padding ->
+        Column(Modifier.fillMaxSize().padding(padding)) {
+            when (selectedTab) {
+                Tab.HOME -> HomeScreen(onOpenHymns, onOpenSettings, favoritesCount)
+                Tab.HYMNS -> HymnsLanding(onOpenHymns)
+                Tab.GIDEON_AI -> GideonAiScreen()
+                Tab.PROFILE -> ProfileScreen(onOpenSignIn, onOpenSettings)
+                Tab.MINISTRY -> MinistryScreen()
+            }
+            if (hasPlayer) {
+                Spacer(Modifier.height(4.dp))
+                Surface(
+                    modifier = Modifier.fillMaxWidth().clickable(onClick = onPlayer),
+                    color = NavyLight, shadowElevation = 8.dp
+                ) {
+                    Row(Modifier.padding(horizontal = 18.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Filled.MusicNote, null, tint = Gold)
+                        Spacer(Modifier.width(10.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text("LRPM HYMNAL PLAYER", color = GoldLight, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
+                            Text(if (isPlaying) "Now playing" else "Paused", color = Color.White, fontSize = 11.sp)
+                        }
+                        Icon(if (isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow, null, tint = Gold)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun HomeScreen(onHymns: () -> Unit, onSettings: () -> Unit, favorites: Int) {
+    LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        item {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text("LIFE RESTORATION POWER MINISTRY", color = Muted, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                    Text("LRPM HYMNAL", color = Navy, fontSize = 26.sp, fontWeight = FontWeight.ExtraBold)
+                }
+                IconButton(onClick = onSettings) { Icon(Icons.Filled.Settings, "Settings", tint = Navy) }
+            }
+        }
+        item {
+            Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(
+                Brush.linearGradient(listOf(Navy, Color(0xFF1B385C), Color(0xFF5C4A2D)))
+            ).padding(24.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text("SING WITH FAITH. WORSHIP WITH JOY.", color = GoldLight, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                    Text("A home for the songs
+of our faith.", color = Color.White, fontSize = 27.sp, fontWeight = FontWeight.Bold, lineHeight = 33.sp)
+                    Text("Explore ministry-approved hymns in English, Twi, Ewe and Ga.", color = Color.White.copy(alpha = .82f), fontSize = 14.sp)
+                    Button(onClick = onHymns, colors = ButtonDefaults.buttonColors(containerColor = Gold, contentColor = Navy)) {
+                        Text("Explore hymns", fontWeight = FontWeight.Bold)
+                        Spacer(Modifier.width(8.dp)); Icon(Icons.Filled.ArrowForward, null)
+                    }
+                }
+            }
+        }
+        item { SectionHeading("Your worship space", "Made for personal and congregational worship") }
+        item {
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                FeatureTile("Hymn library", "Browse by language", Icons.Filled.LibraryMusic, Modifier.weight(1f), onHymns)
+                FeatureTile("My favourites", "$favorites saved", Icons.Filled.Favorite, Modifier.weight(1f), onHymns)
+            }
+        }
+        item {
+            Surface(color = Color(0xFFF4EBD8), shape = RoundedCornerShape(20.dp)) {
+                Row(Modifier.padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Filled.AutoAwesome, null, tint = Color(0xFF9A7437), modifier = Modifier.size(30.dp))
+                    Spacer(Modifier.width(12.dp))
+                    Column {
+                        Text("A note for today", fontWeight = FontWeight.Bold, color = Navy)
+                        Text("Let the word of Christ dwell in you richly… singing with grace in your hearts to the Lord. — Colossians 3:16", color = Ink, fontSize = 13.sp)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun HymnsLanding(onBrowse: () -> Unit) {
+    Column(Modifier.fillMaxSize().padding(22.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
+        Text("Hymns", color = Navy, fontSize = 28.sp, fontWeight = FontWeight.Bold)
+        Text("Choose a language to explore its own verified collection. The app will never substitute a hymn from another language.", color = Muted)
+        listOf("English", "Twi", "Ewe", "Ga").forEach { language ->
+            Surface(
+                modifier = Modifier.fillMaxWidth().clickable(onClick = onBrowse),
+                shape = RoundedCornerShape(18.dp), color = Color.White,
+                border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .35f))
+            ) {
+                Row(Modifier.padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Filled.LibraryMusic, null, tint = Gold)
+                    Spacer(Modifier.width(14.dp))
+                    Text(language, Modifier.weight(1f), color = Navy, fontWeight = FontWeight.SemiBold)
+                    Icon(Icons.Filled.ChevronRight, null, tint = Muted)
+                }
+            }
+        }
+        Text("Hymn content is added only after source and wording have been verified by the ministry.", color = Muted, fontSize = 12.sp)
+    }
+}
+
+@Composable
+private fun HymnsScreen(
+    language: String, search: String, onSearch: (String) -> Unit,
+    category: String, onCategory: (String) -> Unit, hymns: List<Hymn>,
+    favorites: List<String>, onOpen: (Hymn) -> Unit, onBack: () -> Unit
+) {
+    val categories = listOf("All", "Praise", "Worship", "Thanksgiving", "Prayer", "Communion", "Christmas", "Easter", "Faith", "Hope", "Comfort")
+    val filtered = hymns.filter {
+        it.language == language && (category == "All" || it.category == category) &&
+            (search.isBlank() || it.title.contains(search, true) || it.firstLine.contains(search, true) ||
+                it.author.orEmpty().contains(search, true) || it.composer.orEmpty().contains(search, true))
+    }
+    Column(Modifier.fillMaxSize().padding(horizontal = 18.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = onBack) { Icon(Icons.Filled.ArrowBack, "Back") }
+            Column {
+                Text("Hymn collection", color = Navy, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                Text(language, color = Muted, fontSize = 12.sp)
+            }
+        }
+        OutlinedTextField(
+            value = search, onValueChange = onSearch, modifier = Modifier.fillMaxWidth(),
+            placeholder = { Text("Search title, first line, author…") },
+            leadingIcon = { Icon(Icons.Filled.Search, null) }, singleLine = true,
+            shape = RoundedCornerShape(16.dp)
+        )
+        Spacer(Modifier.height(12.dp))
+        androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(categories) { item ->
+                FilterChip(selected = category == item, onClick = { onCategory(item) }, label = { Text(item) })
+            }
+        }
+        Spacer(Modifier.height(12.dp))
+        if (filtered.isEmpty()) {
+            Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Icon(Icons.Filled.LibraryMusic, null, tint = Gold, modifier = Modifier.size(48.dp))
+                    Text("Your $language collection is being prepared", color = Navy, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+                    Text("No verified hymns are available in this collection yet. We will not fill it with copied or unverified library content.", color = Muted, textAlign = TextAlign.Center, fontSize = 13.sp)
+                }
+            }
+        } else {
+            LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                items(filtered, key = { it.id }) { hymn ->
+                    Surface(Modifier.fillMaxWidth().clickable { onOpen(hymn) }, color = Color.White, shape = RoundedCornerShape(16.dp)) {
+                        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Filled.MusicNote, null, tint = Gold)
+                            Spacer(Modifier.width(12.dp))
+                            Column(Modifier.weight(1f)) {
+                                Text(hymn.title, color = Navy, fontWeight = FontWeight.SemiBold)
+                                Text(hymn.firstLine, color = Muted, fontSize = 12.sp, maxLines = 1)
+                            }
+                            if (favorites.contains(hymn.id)) Icon(Icons.Filled.Favorite, null, tint = Color(0xFFB34C55))
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun HymnDetailScreen(hymn: Hymn, favorite: Boolean, onFavorite: () -> Unit, onListen: () -> Unit, onBack: () -> Unit) {
+    Column(Modifier.fillMaxSize().padding(22.dp)) {
+        IconButton(onClick = onBack) { Icon(Icons.Filled.ArrowBack, "Back") }
+        Spacer(Modifier.height(16.dp))
+        Text(hymn.language.uppercase(), color = Gold, fontWeight = FontWeight.Bold, letterSpacing = 1.5.sp)
+        Text(hymn.title, color = Navy, fontSize = 27.sp, fontWeight = FontWeight.Bold)
+        Text(hymn.category, color = Muted)
+        Spacer(Modifier.height(24.dp))
+        Text("Hymn text", color = Navy, fontWeight = FontWeight.Bold)
+        Text("Approved lyrics will appear here when the ministry's source text has been supplied and verified.", color = Muted, modifier = Modifier.padding(top = 8.dp))
+        Spacer(Modifier.weight(1f))
+        Text("Hymn details", color = Navy, fontWeight = FontWeight.Bold)
+        MetadataLine("Author", hymn.author)
+        MetadataLine("Composer", hymn.composer)
+        MetadataLine("Year", hymn.year)
+        Spacer(Modifier.height(18.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            OutlinedButton(onClick = onFavorite, modifier = Modifier.weight(1f)) {
+                Icon(if (favorite) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder, null)
+                Spacer(Modifier.width(6.dp)); Text(if (favorite) "Saved" else "Favourite")
+            }
+            Button(onClick = onListen, modifier = Modifier.weight(1f), colors = ButtonDefaults.buttonColors(containerColor = Navy)) {
+                Icon(Icons.Filled.PlayArrow, null); Spacer(Modifier.width(6.dp)); Text("Listen")
+            }
+        }
+    }
+}
+
+@Composable
+private fun MetadataLine(label: String, value: String?) {
+    if (!value.isNullOrBlank()) Row(Modifier.padding(top = 6.dp)) {
+        Text("$label: ", color = Muted, fontSize = 13.sp); Text(value, color = Ink, fontSize = 13.sp)
+    }
+}
+
+@Composable
+private fun PlayerScreen(hymn: Hymn?, playing: Boolean, onToggle: () -> Unit, onStop: () -> Unit, onClose: () -> Unit) {
+    Column(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Navy, NavyLight))).padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = onClose) { Icon(Icons.Filled.Close, "Close player", tint = Color.White) }
+            Spacer(Modifier.weight(1f))
+            Text("LRPM HYMNAL PLAYER", color = GoldLight, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+            Spacer(Modifier.weight(1f))
+            IconButton(onClick = onStop) { Icon(Icons.Filled.Stop, "Stop", tint = Color.White) }
+        }
+        Spacer(Modifier.weight(1f))
+        Box(Modifier.size(220.dp).clip(RoundedCornerShape(36.dp)).background(
+            Brush.linearGradient(listOf(Color(0xFF365579), Color(0xFF8B7045), Color(0xFF182B43)))
+        ), contentAlignment = Alignment.Center) {
+            Icon(Icons.Filled.MusicNote, null, tint = GoldLight, modifier = Modifier.size(90.dp))
+        }
+        Spacer(Modifier.height(30.dp))
+        Text(hymn?.title ?: "No hymn selected", color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+        Text(hymn?.language ?: "Select a hymn to begin", color = GoldLight)
+        Spacer(Modifier.height(38.dp))
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(34.dp)) {
+            IconButton(onClick = onStop) { Icon(Icons.Filled.StopCircle, "Stop", tint = Color.White, modifier = Modifier.size(34.dp)) }
+            FilledIconButton(onClick = onToggle, modifier = Modifier.size(72.dp), colors = IconButtonDefaults.filledIconButtonColors(containerColor = Gold, contentColor = Navy)) {
+                Icon(if (playing) Icons.Filled.Pause else Icons.Filled.PlayArrow, if (playing) "Pause" else "Play", modifier = Modifier.size(38.dp))
+            }
+            IconButton(onClick = onClose) { Icon(Icons.Filled.Close, "Close", tint = Color.White, modifier = Modifier.size(30.dp)) }
+        }
+        Spacer(Modifier.weight(1f))
+        Text("Playback controls are ready; verified audio tracks will be connected when approved recordings or arrangements are supplied.", color = Color.White.copy(alpha = .7f), textAlign = TextAlign.Center, fontSize = 12.sp)
+    }
+}
+
+@Composable
+private fun GideonAiScreen() {
+    Column(Modifier.fillMaxSize().padding(22.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Text("GIDEON AI", color = Navy, fontSize = 27.sp, fontWeight = FontWeight.Bold)
+        Text("A thoughtful companion for exploring hymn meaning, Scripture references and worship preparation.", color = Muted)
+        Surface(color = Navy, shape = RoundedCornerShape(24.dp)) {
+            Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Icon(Icons.Filled.AutoAwesome, null, tint = Gold, modifier = Modifier.size(34.dp))
+                Text("Ask about a hymn or Scripture", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                Text("GIDEON AI will be connected after its ministry-approved AI service and safety settings are configured.", color = Color.White.copy(alpha = .75f), fontSize = 13.sp)
+            }
+        }
+        Text("Suggested study themes", color = Navy, fontWeight = FontWeight.Bold)
+        listOf("The theology of praise", "Hymns about the Holy Spirit", "Scriptures for thanksgiving").forEach {
+            Surface(color = Color.White, shape = RoundedCornerShape(14.dp)) {
+                Row(Modifier.fillMaxWidth().padding(15.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Filled.MenuBook, null, tint = Gold); Spacer(Modifier.width(12.dp)); Text(it, color = Ink)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ProfileScreen(onSignIn: () -> Unit, onSettings: () -> Unit) {
+    Column(Modifier.fillMaxSize().padding(22.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Text("Your profile", color = Navy, fontSize = 27.sp, fontWeight = FontWeight.Bold)
+        Surface(color = Navy, shape = RoundedCornerShape(24.dp)) {
+            Row(Modifier.fillMaxWidth().padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(54.dp).clip(CircleShape).background(Gold), contentAlignment = Alignment.Center) {
+                    Icon(Icons.Filled.Person, null, tint = Navy, modifier = Modifier.size(30.dp))
+                }
+                Spacer(Modifier.width(14.dp))
+                Column(Modifier.weight(1f)) {
+                    Text("Welcome to LRPM HYMNAL", color = Color.White, fontWeight = FontWeight.Bold)
+                    Text("Sign in to keep your personal worship library in sync.", color = Color.White.copy(alpha = .75f), fontSize = 12.sp)
+                }
+            }
+        }
+        OutlinedButton(onClick = onSignIn, modifier = Modifier.fillMaxWidth().height(52.dp)) {
+            Icon(Icons.Filled.Login, null); Spacer(Modifier.width(8.dp)); Text("Sign in or create account")
+        }
+        ProfileAction("Settings", "Language and app preferences", Icons.Filled.Settings, onSettings)
+        ProfileAction("Privacy and account", "Account controls and privacy information", Icons.Filled.Security, onSignIn)
+        Text("Browsing hymns will remain available without an account. Sign-in is optional.", color = Muted, fontSize = 12.sp)
+    }
+}
+
+@Composable
+private fun SignInScreen(
+    email: String, onEmail: (String) -> Unit, password: String, onPassword: (String) -> Unit,
+    message: String, busy: Boolean, onBack: () -> Unit, onSubmit: () -> Unit
+) {
+    Column(Modifier.fillMaxSize().padding(22.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        IconButton(onClick = onBack) { Icon(Icons.Filled.ArrowBack, "Back") }
+        Text("Your LRPM account", color = Navy, fontSize = 27.sp, fontWeight = FontWeight.Bold)
+        Text("Sign in to sync your profile, favourites and personal playlists. Hymn browsing remains available as a guest.", color = Muted)
+        OutlinedTextField(email, onEmail, modifier = Modifier.fillMaxWidth(), label = { Text("Email address") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email))
+        OutlinedTextField(password, onPassword, modifier = Modifier.fillMaxWidth(), label = { Text("Password") }, singleLine = true, visualTransformation = PasswordVisualTransformation())
+        if (message.isNotBlank()) Text(message, color = Color(0xFF9B3D3D), fontSize = 12.sp)
+        Button(onClick = onSubmit, enabled = !busy && email.contains("@") && password.length >= 6, modifier = Modifier.fillMaxWidth().height(52.dp)) {
+            Text(if (busy) "Please wait…" else "Sign in / Create account")
+        }
+        Text("Firebase Authentication will be activated once the LRPM HYMNAL Firebase Android app is linked to this project.", color = Muted, fontSize = 12.sp)
+    }
+}
+
+@Composable
+private fun SettingsScreen(current: String, pending: String, onPending: (String) -> Unit, onConfirm: () -> Unit, onBack: () -> Unit) {
+    Column(Modifier.fillMaxSize().padding(22.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = onBack) { Icon(Icons.Filled.ArrowBack, "Back") }
+            Text("Settings", color = Navy, fontSize = 26.sp, fontWeight = FontWeight.Bold)
+        }
+        Text("App language", color = Navy, fontWeight = FontWeight.Bold)
+        Text("The interface language can only be changed here. You must confirm before the change takes effect.", color = Muted, fontSize = 13.sp)
+        listOf("English", "Twi", "Ewe", "Ga").forEach { language ->
+            Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Color.White).clickable { onPending(language) }.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(language, Modifier.weight(1f), color = Navy)
+                RadioButton(selected = pending == language, onClick = { onPending(language) })
+            }
+        }
+        Text("Current interface language: $current", color = Muted, fontSize = 12.sp)
+        Button(onClick = onConfirm, enabled = pending != current, modifier = Modifier.fillMaxWidth()) { Text("Confirm language change") }
+        Text("Hymn collection language is selected separately while browsing hymns.", color = Muted, fontSize = 12.sp)
+    }
+}
+
+@Composable
+private fun MinistryScreen() {
+    LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        item {
+            Text("LIFE RESTORATION", color = Gold, fontWeight = FontWeight.Bold, letterSpacing = 2.sp, fontSize = 11.sp)
+            Text("POWER MINISTRY", color = Navy, fontWeight = FontWeight.ExtraBold, fontSize = 27.sp)
+            Text("Restoring Lives. Raising Destinies. Releasing Power.", color = Muted, fontSize = 13.sp)
+        }
+        item {
+            // Crystalline ministry panel: layered translucent surfaces, fine gold edge and luminous highlight.
+            Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(
+                Brush.linearGradient(listOf(Color(0xFF07172D), Color(0xFF1D3B5D), Color(0xFF6D5938)))
+            ).border(1.dp, Gold.copy(alpha = .65f), RoundedCornerShape(28.dp)).padding(22.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Icon(Icons.Filled.AutoAwesome, null, tint = GoldLight, modifier = Modifier.size(34.dp))
+                    Text("A ministry of restoration and purpose", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                    Text("Founded on 28 November 2019", color = GoldLight, fontSize = 13.sp)
+                    Text("Founder & Prophetess in Charge", color = Color.White.copy(alpha = .7f), fontSize = 11.sp)
+                    Text("Prophetess Mama Rosalina Agbekpornu", color = Color.White, fontWeight = FontWeight.SemiBold)
+                }
+            }
+        }
+        item { Text("Worship with us", color = Navy, fontSize = 19.sp, fontWeight = FontWeight.Bold) }
+        item {
+            val services = listOf("Wednesday" to "7:00 PM – 9:00 PM", "Thursday" to "9:00 AM – 1:00 PM", "Friday" to "7:00 PM – 9:00 PM", "Sunday" to "9:00 AM – 12:30 PM")
+            Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
+                services.forEach { (day, time) ->
+                    Surface(color = Color.White, shape = RoundedCornerShape(16.dp)) {
+                        Row(Modifier.fillMaxWidth().padding(15.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Filled.Schedule, null, tint = Gold)
+                            Spacer(Modifier.width(12.dp)); Text(day, Modifier.weight(1f), color = Navy, fontWeight = FontWeight.SemiBold)
+                            Text(time, color = Muted, fontSize = 12.sp)
+                        }
+                    }
+                }
+            }
+        }
+        item {
+            Surface(color = Color(0xFFF3EBD9), shape = RoundedCornerShape(18.dp)) {
+                Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text("Visit us", color = Navy, fontWeight = FontWeight.Bold)
+                    Text("Okominibre, Off Tebu Road, Kasoa, Ghana", color = Ink, fontSize = 13.sp)
+                    Text("Established 28 November 2019", color = Muted, fontSize = 12.sp)
+                    Text("Website: lrpm.floot.app", color = Navy, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                }
+            }
+        }
+        item { Text("App development", color = Muted, fontSize = 11.sp); Text("GIDEON GALLEY-FIADONU · IT Department", color = Navy, fontSize = 12.sp, fontWeight = FontWeight.Bold) }
+    }
+}
+
+@Composable
+private fun SectionHeading(title: String, subtitle: String) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(title, color = Navy, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+        Text(subtitle, color = Muted, fontSize = 12.sp)
+    }
+}
+
+@Composable
+private fun FeatureTile(title: String, subtitle: String, icon: androidx.compose.ui.graphics.vector.ImageVector, modifier: Modifier, onClick: () -> Unit) {
+    Surface(modifier.clickable(onClick = onClick), color = Color.White, shape = RoundedCornerShape(18.dp), border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .3f))) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Icon(icon, null, tint = Gold, modifier = Modifier.size(26.dp))
+            Text(title, color = Navy, fontWeight = FontWeight.Bold)
+            Text(subtitle, color = Muted, fontSize = 11.sp)
+        }
+    }
+}
+
+@Composable
+private fun ProfileAction(title: String, subtitle: String, icon: androidx.compose.ui.graphics.vector.ImageVector, onClick: () -> Unit) {
+    Surface(Modifier.fillMaxWidth().clickable(onClick = onClick), color = Color.White, shape = RoundedCornerShape(16.dp)) {
+        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(icon, null, tint = Gold); Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                Text(title, color = Navy, fontWeight = FontWeight.SemiBold)
+                Text(subtitle, color = Muted, fontSize = 11.sp)
+            }
+            Icon(Icons.Filled.ChevronRight, null, tint = Muted)
+        }
+    }
+}
