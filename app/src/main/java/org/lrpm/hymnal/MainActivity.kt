@@ -880,7 +880,28 @@ private fun HymnDetailScreen(hymn: Hymn, favorite: Boolean, onFavorite: () -> Un
             Text("${lyricFontSize.toInt()} sp", color = Muted, fontSize = 10.sp)
         }
         Slider(value = lyricFontSize, onValueChange = { lyricFontSize = it }, valueRange = 14f..28f, modifier = Modifier.fillMaxWidth())
-        Text(hymn.lyrics.ifBlank { "Approved lyrics will appear here when the ministry's source text has been supplied and verified." }, color = if (hymn.lyrics.isBlank()) Muted else Ink, modifier = Modifier.padding(top = 8.dp), fontSize = lyricFontSize.sp, lineHeight = (lyricFontSize * 1.55f).sp)
+        val verseBlocks = remember(hymn.id, hymn.lyrics) {
+            hymn.lyrics.trim().split(Regex("\\n\\s*\\n+")).filter { it.isNotBlank() }
+        }
+        if (hymn.lyrics.isBlank()) {
+            Text("Approved lyrics will appear here when the ministry's source text has been supplied and verified.", color = Muted, modifier = Modifier.padding(top = 8.dp), fontSize = lyricFontSize.sp)
+        } else {
+            Text("${verseBlocks.size} verse section${if (verseBlocks.size == 1) "" else "s"}", color = Muted, fontSize = 11.sp)
+            verseBlocks.forEachIndexed { index, verse ->
+                Surface(color = Color.White, shape = RoundedCornerShape(14.dp), border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .18f))) {
+                    Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text("Verse ${index + 1}", color = Color(0xFF9A7437), fontWeight = FontWeight.Bold, fontSize = 11.sp, modifier = Modifier.weight(1f))
+                            IconButton(onClick = {
+                                val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as ClipboardManager
+                                clipboard.setPrimaryClip(ClipData.newPlainText("Verse ${index + 1}", verse))
+                            }, modifier = Modifier.size(30.dp)) { Icon(Icons.Filled.ContentCopy, "Copy verse ${index + 1}", tint = Muted, modifier = Modifier.size(16.dp)) }
+                        }
+                        Text(verse, color = Ink, fontSize = lyricFontSize.sp, lineHeight = (lyricFontSize * 1.55f).sp)
+                    }
+                }
+            }
+        }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = onCopy, modifier = Modifier.weight(1f)) { Icon(Icons.Filled.ContentCopy, null); Spacer(Modifier.width(5.dp)); Text("Copy lyrics") }
             OutlinedButton(onClick = onShare, modifier = Modifier.weight(1f)) { Icon(Icons.Filled.Share, null); Spacer(Modifier.width(5.dp)); Text("Share hymn") }
@@ -891,6 +912,9 @@ private fun HymnDetailScreen(hymn: Hymn, favorite: Boolean, onFavorite: () -> Un
         Text("Hymn information", color = Navy, fontWeight = FontWeight.Bold, fontSize = 17.sp)
         Text(hymn.category, color = Muted, fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))
         MetadataLine("Hymn number", hymn.number)
+        Surface(color = Color(0xFFF4EBD8), shape = RoundedCornerShape(10.dp), modifier = Modifier.padding(top = 8.dp)) {
+            Text("LRPM-HYMN-${hymn.number ?: hymn.id}", color = Color(0xFF795B2C), fontSize = 10.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp))
+        }
         MetadataLine("Author", hymn.author)
         MetadataLine("Composer", hymn.composer)
         MetadataLine("Tune", hymn.tune)
