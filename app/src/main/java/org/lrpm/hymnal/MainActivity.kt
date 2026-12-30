@@ -25,13 +25,12 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.google.firebase.FirebaseApp
-import com.google.firebase.auth.FirebaseAuth
 
 private val Navy = Color(0xFF08172C)
 private val NavyLight = Color(0xFF142B49)
@@ -52,7 +51,7 @@ private enum class Tab(val label: String) {
     HOME("Home"), HYMNS("Hymns"), GIDEON_AI("GIDEON AI"), PROFILE("Profile"), MINISTRY("Ministry")
 }
 
-private enum class Screen { MAIN, SETTINGS, HYMNS_LIST, HYMN_DETAIL, PLAYER, SIGN_IN }
+private enum class Screen { MAIN, SETTINGS, HYMNS_LIST, HYMN_DETAIL, PLAYER }
 
 private data class Hymn(
     val id: String,
@@ -81,17 +80,34 @@ private fun LrpmHymnalApp() {
     var hasOpenedPlayer by remember { mutableStateOf(false) }
     var search by remember { mutableStateOf("") }
     var selectedCategory by remember { mutableStateOf("All") }
-    var email by remember { mutableStateOf("") }
-    var password by remember { mutableStateOf("") }
-    var authMessage by remember { mutableStateOf("") }
-    var busy by remember { mutableStateOf(false) }
-    val favorites = remember { mutableStateListOf<String>() }
+    val favorites = remember {
+        mutableStateListOf<String>().apply {
+            addAll(context.getSharedPreferences("lrpm_hymnal_local", android.content.Context.MODE_PRIVATE)
+                .getStringSet("favorites", emptySet()).orEmpty())
+        }
+    }
+    LaunchedEffect(favorites.toList()) {
+        context.getSharedPreferences("lrpm_hymnal_local", android.content.Context.MODE_PRIVATE)
+            .edit().putStringSet("favorites", favorites.toSet()).apply()
+    }
     val hymns = remember { mutableStateListOf<Hymn>() }
 
-    MaterialTheme(colorScheme = lightColorScheme(
-        primary = Navy, onPrimary = Ivory, secondary = Gold, onSecondary = Navy,
-        background = Ivory, surface = Ivory, onSurface = Ink
-    )) {
+    MaterialTheme(
+        colorScheme = lightColorScheme(
+            primary = Navy, onPrimary = Ivory, secondary = Gold, onSecondary = Navy,
+            background = Ivory, surface = Ivory, onSurface = Ink
+        ),
+        typography = Typography(
+            displayLarge = androidx.compose.ui.text.TextStyle(fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold),
+            headlineLarge = androidx.compose.ui.text.TextStyle(fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold),
+            headlineMedium = androidx.compose.ui.text.TextStyle(fontFamily = FontFamily.Serif, fontWeight = FontWeight.SemiBold),
+            titleLarge = androidx.compose.ui.text.TextStyle(fontFamily = FontFamily.Serif, fontWeight = FontWeight.SemiBold),
+            bodyLarge = androidx.compose.ui.text.TextStyle(fontFamily = FontFamily.SansSerif),
+            bodyMedium = androidx.compose.ui.text.TextStyle(fontFamily = FontFamily.SansSerif),
+            bodySmall = androidx.compose.ui.text.TextStyle(fontFamily = FontFamily.SansSerif),
+            labelLarge = androidx.compose.ui.text.TextStyle(fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.SemiBold)
+        )
+    ) {
         Box(Modifier.fillMaxSize().background(Ivory)) {
             if (showSplash) {
                 SplashScreen()
@@ -121,40 +137,12 @@ private fun LrpmHymnalApp() {
                     onStop = { playing = false; hasOpenedPlayer = false; screen = Screen.HYMN_DETAIL },
                     onClose = { playing = false; hasOpenedPlayer = false; screen = Screen.MAIN }
                 )
-                Screen.SIGN_IN -> SignInScreen(
-                    email, { email = it }, password, { password = it },
-                    authMessage, busy,
-                    onBack = { screen = Screen.MAIN },
-                    onSubmit = { createAccount ->
-                        if (FirebaseApp.getApps(context).isEmpty()) {
-                            authMessage = "Firebase is not linked to this Android app yet. The Firebase project connection and Android configuration are still required."
-                            busy = false
-                        } else {
-                            busy = true
-                            val auth = FirebaseAuth.getInstance()
-                            val operation = if (createAccount) {
-                                auth.createUserWithEmailAndPassword(email.trim(), password)
-                            } else {
-                                auth.signInWithEmailAndPassword(email.trim(), password)
-                            }
-                            operation.addOnCompleteListener { result ->
-                                busy = false
-                                if (result.isSuccessful) {
-                                    authMessage = "Your account is ready."
-                                    screen = Screen.MAIN
-                                } else {
-                                    authMessage = result.exception?.localizedMessage ?: "We could not complete sign-in. Please check your details and try again."
-                                }
-                            }
-                        }
-                    }
-                )
                 Screen.MAIN -> MainShell(
                     selectedTab = selectedTab,
                     onTab = { selectedTab = it },
                     onOpenSettings = { pendingLanguage = selectedLanguage; screen = Screen.SETTINGS },
                     onOpenHymns = { screen = Screen.HYMNS_LIST },
-                    onOpenSignIn = { screen = Screen.SIGN_IN },
+                    onOpenSignIn = { /* Guest-first: no account required. */ },
                     hasPlayer = hasOpenedPlayer,
                     isPlaying = playing,
                     onPlayer = { screen = Screen.PLAYER },
@@ -243,7 +231,7 @@ private fun MainShell(
                 Tab.HOME -> HomeScreen(onOpenHymns, onOpenSettings, favoritesCount)
                 Tab.HYMNS -> HymnsLanding(onOpenHymns)
                 Tab.GIDEON_AI -> GideonAiScreen()
-                Tab.PROFILE -> ProfileScreen(onOpenSignIn, onOpenSettings)
+                Tab.PROFILE -> ProfileScreen(onOpenSettings, favoritesCount)
                 Tab.MINISTRY -> MinistryScreen()
             }
             if (hasPlayer) {
@@ -492,9 +480,9 @@ private fun GideonAiScreen() {
 }
 
 @Composable
-private fun ProfileScreen(onSignIn: () -> Unit, onSettings: () -> Unit) {
+private fun ProfileScreen(onSettings: () -> Unit, favoritesCount: Int) {
     Column(Modifier.fillMaxSize().padding(22.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Text("Your profile", color = Navy, fontSize = 27.sp, fontWeight = FontWeight.Bold)
+        Text("Your profile", color = Navy, fontSize = 28.sp, fontWeight = FontWeight.Bold)
         Surface(color = Navy, shape = RoundedCornerShape(24.dp)) {
             Row(Modifier.fillMaxWidth().padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(54.dp).clip(CircleShape).background(Gold), contentAlignment = Alignment.Center) {
@@ -502,45 +490,15 @@ private fun ProfileScreen(onSignIn: () -> Unit, onSettings: () -> Unit) {
                 }
                 Spacer(Modifier.width(14.dp))
                 Column(Modifier.weight(1f)) {
-                    Text("Welcome to LRPM HYMNAL", color = Color.White, fontWeight = FontWeight.Bold)
-                    Text("Sign in to keep your personal worship library in sync.", color = Color.White.copy(alpha = .75f), fontSize = 12.sp)
+                    Text("Guest worshipper", color = Color.White, fontWeight = FontWeight.Bold)
+                    Text("Your hymnal works without an account or internet connection.", color = Color.White.copy(alpha = .78f), fontSize = 12.sp)
                 }
             }
         }
-        OutlinedButton(onClick = onSignIn, modifier = Modifier.fillMaxWidth().height(52.dp)) {
-            Icon(Icons.Filled.Login, null); Spacer(Modifier.width(8.dp)); Text("Sign in or create account")
-        }
+        ProfileAction("My favourites", "$favoritesCount hymns saved on this device", Icons.Filled.Favorite, onSettings)
         ProfileAction("Settings", "Language and app preferences", Icons.Filled.Settings, onSettings)
-        ProfileAction("Privacy and account", "Account controls and privacy information", Icons.Filled.Security, onSignIn)
-        Text("Browsing hymns will remain available without an account. Sign-in is optional.", color = Muted, fontSize = 12.sp)
-    }
-}
-
-@Composable
-private fun SignInScreen(
-    email: String, onEmail: (String) -> Unit, password: String, onPassword: (String) -> Unit,
-    message: String, busy: Boolean, onBack: () -> Unit, onSubmit: (Boolean) -> Unit
-) {
-    Column(Modifier.fillMaxSize().padding(22.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        IconButton(onClick = onBack) { Icon(Icons.Filled.ArrowBack, "Back") }
-        Text("Your LRPM account", color = Navy, fontSize = 27.sp, fontWeight = FontWeight.Bold)
-        Text("Sign in to sync your profile, favourites and personal playlists. Hymn browsing remains available as a guest.", color = Muted)
-        OutlinedTextField(email, onEmail, modifier = Modifier.fillMaxWidth(), label = { Text("Email address") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email))
-        OutlinedTextField(password, onPassword, modifier = Modifier.fillMaxWidth(), label = { Text("Password") }, singleLine = true, visualTransformation = PasswordVisualTransformation())
-        if (message.isNotBlank()) Text(message, color = Color(0xFF9B3D3D), fontSize = 12.sp)
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            OutlinedButton(
-                onClick = { onSubmit(false) },
-                enabled = !busy && email.contains("@") && password.length >= 6,
-                modifier = Modifier.weight(1f).height(52.dp)
-            ) { Text("Sign in") }
-            Button(
-                onClick = { onSubmit(true) },
-                enabled = !busy && email.contains("@") && password.length >= 6,
-                modifier = Modifier.weight(1f).height(52.dp)
-            ) { Text(if (busy) "Please wait…" else "Create account") }
-        }
-        Text("Firebase Authentication will be activated once the LRPM HYMNAL Firebase Android app is linked to this project.", color = Muted, fontSize = 12.sp)
+        Text("Your favourites stay on this phone, even when you are offline.", color = Muted, fontSize = 12.sp)
+        Text("Developer: GIDEON GALLEY-FIADONU", color = Muted, fontSize = 11.sp)
     }
 }
 
