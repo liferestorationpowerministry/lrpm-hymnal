@@ -4,11 +4,55 @@
   "sourceLicense": "MIT file present; repository metadata also identifies Rejnac Foundation as copyright holder. Underlying SDA translation rights require confirmation before redistribution.",
   "sourceRecordCount": 770,
   "recordsWithNoUsableLyrics": 16,
+  "exactDuplicateGroups": [
+    {
+      "title": "Sɛ Mehwɛ Asɛnnua Nwanwá a",
+      "sourceNumbers": [
+        154,
+        155
+      ]
+    },
+    {
+      "title": "Anigye Ne Homeda",
+      "sourceNumbers": [
+        382,
+        383
+      ]
+    },
+    {
+      "title": "Aw'rade, Amansan Agya",
+      "sourceNumbers": [
+        480,
+        481
+      ]
+    },
+    {
+      "title": "Yesu, Me Kra Dɔfo Pa",
+      "sourceNumbers": [
+        489,
+        490
+      ]
+    },
+    {
+      "title": "Mepɛ Sɛ Yesu Nem' Nantew",
+      "sourceNumbers": [
+        624,
+        625
+      ]
+    },
+    {
+      "title": "Domfo Nyame Munyi N'aye",
+      "sourceNumbers": [
+        694,
+        695
+      ]
+    }
+  ],
   "exactDuplicateRecordsRemoved": 6,
   "recordsAfterExactDeduplication": 748,
-  "duplicateTitleGroupsWithDifferentLyrics": 16,
-  "extraRecordsInThoseTitleGroups": 17,
-  "uniqueTitleCandidatesAfterWithholdingTitleCollisions": 731,
+  "duplicateTitleGroupsWithDifferentLyrics": 10,
+  "extraRecordsInThoseTitleGroups": 11,
+  "uniqueTitleCandidatesAfterWithholdingTitleCollisions": 737,
   "incompleteSourceNumbers": [
     215,
     216,
@@ -26,44 +70,6 @@
     748,
     749,
     750
-  ],
-  "exactDuplicateGroups": [
-    {
-      "title": "Sɛ Mehwɛ Asɛnnua Nwanwá a",
-      "sourceNumbers": [
-        155
-      ]
-    },
-    {
-      "title": "Anigye Ne Homeda",
-      "sourceNumbers": [
-        383
-      ]
-    },
-    {
-      "title": "Aw'rade, Amansan Agya",
-      "sourceNumbers": [
-        481
-      ]
-    },
-    {
-      "title": "Yesu, Me Kra Dɔfo Pa",
-      "sourceNumbers": [
-        490
-      ]
-    },
-    {
-      "title": "Mepɛ Sɛ Yesu Nem' Nantew",
-      "sourceNumbers": [
-        625
-      ]
-    },
-    {
-      "title": "Domfo Nyame Munyi N'aye",
-      "sourceNumbers": [
-        695
-      ]
-    }
   ],
   "titleCollisionGroups": [
     {
@@ -88,17 +94,6 @@
       "verseCounts": [
         4,
         2
-      ]
-    },
-    {
-      "title": "Sɛ Mehwɛ Asɛnnua Nwanwá a",
-      "sourceNumbers": [
-        154,
-        155
-      ],
-      "verseCounts": [
-        4,
-        4
       ]
     },
     {
@@ -146,39 +141,6 @@
       ]
     },
     {
-      "title": "Anigye Ne Homeda",
-      "sourceNumbers": [
-        382,
-        383
-      ],
-      "verseCounts": [
-        3,
-        3
-      ]
-    },
-    {
-      "title": "Aw'rade, Amansan Agya",
-      "sourceNumbers": [
-        480,
-        481
-      ],
-      "verseCounts": [
-        5,
-        5
-      ]
-    },
-    {
-      "title": "Yesu, Me Kra Dɔfo Pa",
-      "sourceNumbers": [
-        489,
-        490
-      ],
-      "verseCounts": [
-        4,
-        4
-      ]
-    },
-    {
       "title": "'W'rade Ne M' Hwɛfo",
       "sourceNumbers": [
         546,
@@ -201,17 +163,6 @@
       ]
     },
     {
-      "title": "Mepɛ Sɛ Yesu Nem' Nantew",
-      "sourceNumbers": [
-        624,
-        625
-      ],
-      "verseCounts": [
-        3,
-        3
-      ]
-    },
-    {
       "title": "Nyame Ntra Me T'rim'",
       "sourceNumbers": [
         678,
@@ -227,17 +178,6 @@
       "sourceNumbers": [
         687,
         692
-      ],
-      "verseCounts": [
-        1,
-        1
-      ]
-    },
-    {
-      "title": "Domfo Nyame Munyi N'aye",
-      "sourceNumbers": [
-        694,
-        695
       ],
       "verseCounts": [
         1,
