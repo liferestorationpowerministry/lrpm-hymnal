@@ -9,6 +9,11 @@ import java.util.Locale
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -555,10 +560,25 @@ private fun MainShell(
                         )
                     )
                 }
+                drawerItem("Browse hymn collections", "English, Twi, Ewe and Ga repositories", Icons.Filled.LibraryMusic) { onTab(Tab.HYMNS) }
+                drawerItem("GIDEON AI", "Ask about hymns, Scripture and worship", Icons.Filled.AutoAwesome) { onTab(Tab.GIDEON_AI) }
                 drawerItem("My favourites", "$favoritesCount saved hymns", Icons.Filled.Favorite, onOpenFavorites)
+                drawerItem("Recently opened", if (recentHymns.isEmpty()) "Your recent hymns will appear here" else "${recentHymns.size} recently viewed hymns", Icons.Filled.History) {
+                    recentHymns.firstOrNull()?.let(onOpenRecentHymn) ?: onTab(Tab.HYMNS)
+                }
+                drawerItem("My profile", "Guest or registered member details", Icons.Filled.Person) { onTab(Tab.PROFILE) }
+                drawerItem("Ministry", "LRPM identity, services and contacts", Icons.Filled.Church) { onTab(Tab.MINISTRY) }
+                HorizontalDivider(color = Gold.copy(alpha = .25f), modifier = Modifier.padding(horizontal = 18.dp, vertical = 7.dp))
                 drawerItem("Settings", "Language and app preferences", Icons.Filled.Settings, onOpenSettings)
                 drawerItem("Help & support", "Visit the official LRPM website", Icons.Filled.HelpOutline) {
                     runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://lrpm.floot.app"))) }
+                }
+                drawerItem("Share LRPM HYMNAL", "Invite someone to explore the hymnal", Icons.Filled.Share) {
+                    val share = Intent(Intent.ACTION_SEND).apply {
+                        type = "text/plain"
+                        putExtra(Intent.EXTRA_TEXT, "Explore LRPM HYMNAL — the hymn and worship companion of LIFE RESTORATION POWER MINISTRY. https://lrpm.floot.app")
+                    }
+                    runCatching { context.startActivity(Intent.createChooser(share, "Share LRPM HYMNAL")) }
                 }
                 drawerItem("About LRPM HYMNAL", "App information and credits", Icons.Filled.Info) { showAbout = true }
                 Spacer(Modifier.weight(1f))
@@ -638,8 +658,8 @@ private fun MainShell(
                             Icon(Icons.Filled.MusicNote, null, tint = Gold)
                             Spacer(Modifier.width(10.dp))
                             Column(Modifier.weight(1f)) {
-                                Text("LRPM HYMNAL PLAYER", color = GoldLight, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
-                                Text(if (isPlaying) "Now playing" else "Paused", color = Color.White, fontSize = 11.sp)
+                                Text("HYMN READ-ALOUD", color = GoldLight, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
+                                Text(if (isPlaying) "Reading lyrics aloud" else "Read-aloud paused", color = Color.White, fontSize = 11.sp)
                             }
                             Icon(if (isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow, null, tint = Gold)
                         }
