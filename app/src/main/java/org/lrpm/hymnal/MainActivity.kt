@@ -470,70 +470,148 @@ private fun MainShell(
     isSignedIn: Boolean, memberId: String?, accountName: String?, accountEmail: String?,
     guestId: String?, onLogout: () -> Unit
 ) {
-    Scaffold(
-        containerColor = Ivory,
-        bottomBar = {
-            NavigationBar(containerColor = Navy, contentColor = Gold) {
-                Tab.values().forEach { tab ->
-                    NavigationBarItem(
-                        selected = selectedTab == tab,
-                        onClick = { onTab(tab) },
-                        icon = {
-                            Icon(when (tab) {
-                                Tab.HOME -> Icons.Filled.Home
-                                Tab.HYMNS -> Icons.Filled.LibraryMusic
-                                Tab.GIDEON_AI -> Icons.Filled.AutoAwesome
-                                Tab.PROFILE -> Icons.Filled.Person
-                                Tab.MINISTRY -> Icons.Filled.Church
-                            }, contentDescription = tab.label)
+    val context = LocalContext.current
+    val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
+    val drawerScope = rememberCoroutineScope()
+    var showAbout by remember { mutableStateOf(false) }
+    ModalNavigationDrawer(
+        drawerState = drawerState,
+        gesturesEnabled = selectedTab == Tab.HOME,
+        scrimColor = Navy.copy(alpha = .48f),
+        drawerContent = {
+            ModalDrawerSheet(
+                drawerContainerColor = Navy,
+                drawerContentColor = Ivory
+            ) {
+                Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 24.dp)) {
+                    Text("LRPM HYMNAL", color = GoldLight, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
+                    Text("LIFE RESTORATION POWER MINISTRY", color = Ivory.copy(alpha = .7f), fontSize = 9.sp, letterSpacing = 1.sp)
+                    Spacer(Modifier.height(22.dp))
+                    Text("QUICK ACCESS", color = Gold, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp)
+                }
+                @Composable
+                fun drawerItem(label: String, subtitle: String, icon: androidx.compose.ui.graphics.vector.ImageVector, action: () -> Unit) {
+                    NavigationDrawerItem(
+                        icon = { Icon(icon, null, tint = GoldLight) },
+                        label = {
+                            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Text(label, color = Ivory, fontWeight = FontWeight.SemiBold)
+                                Text(subtitle, color = Ivory.copy(alpha = .62f), fontSize = 10.sp)
+                            }
                         },
-                        label = { Text(tab.label, fontSize = 10.sp) },
-                        colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = GoldLight, selectedTextColor = GoldLight,
-                            indicatorColor = NavyLight, unselectedIconColor = Color.LightGray,
-                            unselectedTextColor = Color.LightGray
+                        selected = false,
+                        onClick = { drawerScope.launch { drawerState.close(); action() } },
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp),
+                        colors = NavigationDrawerItemDefaults.colors(
+                            unselectedContainerColor = Color.Transparent,
+                            selectedContainerColor = NavyLight
                         )
                     )
                 }
+                drawerItem("My favourites", "$favoritesCount saved hymns", Icons.Filled.Favorite, onOpenFavorites)
+                drawerItem("Settings", "Language and app preferences", Icons.Filled.Settings, onOpenSettings)
+                drawerItem("Help & support", "Visit the official LRPM website", Icons.Filled.HelpOutline) {
+                    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://lrpm.floot.app"))) }
+                }
+                drawerItem("About LRPM HYMNAL", "App information and credits", Icons.Filled.Info) { showAbout = true }
+                Spacer(Modifier.weight(1f))
+                Text("Restoring Lives. Raising Destinies. Releasing Power.", color = GoldLight.copy(alpha = .72f), fontSize = 10.sp, modifier = Modifier.padding(20.dp))
             }
         }
-    ) { padding ->
-        Column(Modifier.fillMaxSize().padding(padding)) {
-            when (selectedTab) {
-                Tab.HOME -> HomeScreen(onOpenHymns, onOpenFavorites, onSelectHymnLanguage, onOpenSettings, { onTab(Tab.GIDEON_AI) }, { onTab(Tab.PROFILE) }, favoritesCount, accountName, guestId, recentHymns, onOpenRecentHymn, featuredHymn, hymnCounts, hymnsTotal, announcements)
-                Tab.HYMNS -> HymnsLanding(onSelectHymnLanguage, hymnCounts)
-                Tab.GIDEON_AI -> GideonAiScreen()
-                Tab.PROFILE -> ProfileScreen(
-                    onOpenSettings, onOpenFavorites, favoritesCount, onOpenSignIn, isSignedIn,
-                    memberId, accountName, accountEmail, guestId, onLogout
-                )
-                Tab.MINISTRY -> MinistryScreen()
+    ) {
+        Scaffold(
+            containerColor = Ivory,
+            floatingActionButton = {
+                if (selectedTab == Tab.HOME) {
+                    FloatingActionButton(
+                        onClick = { onTab(Tab.GIDEON_AI) },
+                        containerColor = Gold,
+                        contentColor = Navy,
+                        shape = RoundedCornerShape(18.dp)
+                    ) {
+                        Icon(Icons.Filled.AutoAwesome, contentDescription = "Ask GIDEON AI")
+                    }
+                }
+            },
+            bottomBar = {
+                NavigationBar(containerColor = Navy, contentColor = Gold) {
+                    Tab.values().forEach { tab ->
+                        NavigationBarItem(
+                            selected = selectedTab == tab,
+                            onClick = { onTab(tab) },
+                            icon = {
+                                Icon(when (tab) {
+                                    Tab.HOME -> Icons.Filled.Home
+                                    Tab.HYMNS -> Icons.Filled.LibraryMusic
+                                    Tab.GIDEON_AI -> Icons.Filled.AutoAwesome
+                                    Tab.PROFILE -> Icons.Filled.Person
+                                    Tab.MINISTRY -> Icons.Filled.Church
+                                }, contentDescription = tab.label)
+                            },
+                            label = { Text(tab.label, fontSize = 10.sp) },
+                            colors = NavigationBarItemDefaults.colors(
+                                selectedIconColor = GoldLight, selectedTextColor = GoldLight,
+                                indicatorColor = NavyLight, unselectedIconColor = Color.LightGray,
+                                unselectedTextColor = Color.LightGray
+                            )
+                        )
+                    }
+                }
             }
-            if (hasPlayer) {
-                Spacer(Modifier.height(4.dp))
-                Surface(
-                    modifier = Modifier.fillMaxWidth().clickable(onClick = onPlayer),
-                    color = NavyLight, shadowElevation = 8.dp
-                ) {
-                    Row(Modifier.padding(horizontal = 18.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Filled.MusicNote, null, tint = Gold)
-                        Spacer(Modifier.width(10.dp))
-                        Column(Modifier.weight(1f)) {
-                            Text("LRPM HYMNAL PLAYER", color = GoldLight, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
-                            Text(if (isPlaying) "Now playing" else "Paused", color = Color.White, fontSize = 11.sp)
+        ) { padding ->
+            Column(Modifier.fillMaxSize().padding(padding)) {
+                when (selectedTab) {
+                    Tab.HOME -> HomeScreen(
+                        onOpenHymns, onOpenFavorites, onSelectHymnLanguage, onOpenSettings,
+                        { onTab(Tab.GIDEON_AI) }, { onTab(Tab.PROFILE) },
+                        { drawerScope.launch { drawerState.open() } },
+                        favoritesCount, accountName, guestId, recentHymns, onOpenRecentHymn,
+                        featuredHymn, hymnCounts, hymnsTotal, announcements
+                    )
+                    Tab.HYMNS -> HymnsLanding(onSelectHymnLanguage, hymnCounts)
+                    Tab.GIDEON_AI -> GideonAiScreen()
+                    Tab.PROFILE -> ProfileScreen(
+                        onOpenSettings, onOpenFavorites, favoritesCount, onOpenSignIn, isSignedIn,
+                        memberId, accountName, accountEmail, guestId, onLogout
+                    )
+                    Tab.MINISTRY -> MinistryScreen()
+                }
+                if (hasPlayer) {
+                    Spacer(Modifier.height(4.dp))
+                    Surface(
+                        modifier = Modifier.fillMaxWidth().clickable(onClick = onPlayer),
+                        color = NavyLight, shadowElevation = 8.dp
+                    ) {
+                        Row(Modifier.padding(horizontal = 18.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Filled.MusicNote, null, tint = Gold)
+                            Spacer(Modifier.width(10.dp))
+                            Column(Modifier.weight(1f)) {
+                                Text("LRPM HYMNAL PLAYER", color = GoldLight, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
+                                Text(if (isPlaying) "Now playing" else "Paused", color = Color.White, fontSize = 11.sp)
+                            }
+                            Icon(if (isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow, null, tint = Gold)
                         }
-                        Icon(if (isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow, null, tint = Gold)
                     }
                 }
             }
         }
+    }
+    if (showAbout) {
+        AlertDialog(
+            onDismissRequest = { showAbout = false },
+            title = { Text("About LRPM HYMNAL", color = Navy) },
+            text = {
+                Text("A hymn and worship companion of LIFE RESTORATION POWER MINISTRY. Created to help people explore hymns, worship, learn and grow in faith.\n\nDeveloped by GIDEON GALLEY-FIADONU · IT Department.", color = Ink)
+            },
+            confirmButton = { TextButton(onClick = { showAbout = false }) { Text("Close") } }
+        )
     }
 }
 
 @Composable
 private fun HomeScreen(
     onHymns: () -> Unit, onFavorites: () -> Unit, onSelectLanguage: (String) -> Unit,
-    onSettings: () -> Unit, onGideon: () -> Unit, onProfile: () -> Unit,
+    onSettings: () -> Unit, onGideon: () -> Unit, onProfile: () -> Unit, onMenu: () -> Unit,
     favorites: Int, accountName: String?, guestId: String?,
     recentHymns: List<Hymn>, onOpenRecentHymn: (Hymn) -> Unit, featuredHymn: Hymn?,
     hymnCounts: Map<String, Int>, hymnsTotal: Int, announcements: List<HymnalAnnouncement>
@@ -560,6 +638,7 @@ private fun HomeScreen(
     ) {
         item {
             Row(verticalAlignment = Alignment.CenterVertically) {
+                IconButton(onClick = onMenu) { Icon(Icons.Filled.Menu, "Open app menu", tint = Navy) }
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                     Text("LIFE RESTORATION POWER MINISTRY", color = Muted, fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
                     Text("LRPM HYMNAL", color = Navy, fontSize = 25.sp, fontWeight = FontWeight.ExtraBold)
@@ -567,7 +646,6 @@ private fun HomeScreen(
                 }
                 IconButton(onClick = onHymns) { Icon(Icons.Filled.Search, "Search hymns", tint = Navy) }
                 IconButton(onClick = onProfile) { Icon(Icons.Filled.Person, "Your profile", tint = Navy) }
-                IconButton(onClick = onSettings) { Icon(Icons.Filled.Settings, "Settings", tint = Navy) }
             }
         }
         item {
@@ -1791,7 +1869,7 @@ private fun MinistryScreen() {
                             Text("FOUNDER & PROPHETESS IN CHARGE", color = GoldLight, fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
                             Text("Prophetess Mama Rosalina Agbekpornu", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
                             Text("LIFE RESTORATION POWER MINISTRY", color = GoldLight.copy(alpha = .9f), fontSize = 10.sp)
-                            Text("Leading with faith, prayer, the teaching of Scripture and a heart for the restoration and spiritual growth of people.", color = Color.White.copy(alpha = .82f), fontSize = 12.sp, lineHeight = 18.sp)
+                            Text("Since establishing LRPM in November 2019, Prophetess Mama Rosalina Agbekpornu has served as its Founder and Prophetess in Charge. The ministry describes her leadership as rooted in faith in God, prayer and the teaching of Scripture, with a deep concern for seeing people restored and growing spiritually. This calling is reflected in LRPM's vision: Restoring Lives. Raising Destinies. Releasing Power.", color = Color.White.copy(alpha = .82f), fontSize = 12.sp, lineHeight = 18.sp)
                         }
                     }
                 }
