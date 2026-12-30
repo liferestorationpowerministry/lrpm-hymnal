@@ -1667,8 +1667,15 @@ private fun HymnDetailScreen(hymn: Hymn, favorite: Boolean, onFavorite: () -> Un
                 Spacer(Modifier.width(6.dp)); Text(if (favorite) "Saved" else "Favourite")
             }
             Button(onClick = onListen, modifier = Modifier.weight(1f), colors = ButtonDefaults.buttonColors(containerColor = Navy)) {
-                Icon(Icons.Filled.PlayArrow, null); Spacer(Modifier.width(6.dp)); Text("Listen")
+                Icon(Icons.Filled.RecordVoiceOver, null); Spacer(Modifier.width(6.dp)); Text("Read aloud")
             }
+        }
+        OutlinedButton(
+            onClick = {},
+            enabled = false,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Icon(Icons.Filled.MusicNote, null); Spacer(Modifier.width(7.dp)); Text("Instrumental Listen · matched recording unavailable")
         }
     }
 }
