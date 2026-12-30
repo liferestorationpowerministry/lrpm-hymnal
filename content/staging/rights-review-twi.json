@@ -1,0 +1,28 @@
+{
+  "language": "Twi",
+  "hymns": [
+    {
+      "id": "twi-0001",
+      "number": "001",
+      "title": "Ɔhɔho ne Mamfrani",
+      "firstLine": "Ɔhɔho ne mamfrani na meyɛ wɔ fam ha.",
+      "category": "Faith",
+      "author": "Theophilus Opoku",
+      "year": "c. 1877",
+      "scripture": "Hebrews 11:13–16",
+      "source": "Presbyterian Hymn Book (PHB 791); text and attribution cross-checked against a biographical record and a published Twi transcription.",
+      "history": "Theophilus Opoku composed this hymn while ill after his 1877 journey to Salaga. It presents the Christian as a stranger on earth whose true home is with God. Spelling has been normalized for modern Twi reading.",
+      "rightsStatus": "Historical public-domain text; author died in 1913.",
+      "lyrics": "Ɔhɔho ne mamfrani\nna meyɛ wɔ fam ha.\nM'asase mmɛn ha baabi,\nminni fi pa wɔ ha.\nOhaw, ɔbrɛ, amane\nna yɛde tu ha kwan;\nn'ɔsoro hɔ na Nyame\nbɛma mahome sann.\n\nSo mamfi me mmofraase\nmanhyia haw ne brɛ,\nahoguan ne amane,\nɔko ne ɔpere?\nMannya nea me kɔn dɔ,\nm'ani anwie gye;\nenti mema m'anan so\nna mentena ha menkyɛ.\n\nƐha amane kwan no,\nbebree adi so kan;\nOnyame adiyifo,\nne ne man mu mpanyin.\nBoasetɔ ne gyidi\nna wɔde tuu wɔn kwan;\nna wɔn akyi na medi\nwɔ nkwa ne wu nyinaa.\n\nKae Abraham akwantu,\nna kae ne nhyira bi!\nƆhɔho ne mamfrani,\nna sua no yɛ bi.\nAtamfo no, di wɔn so;\namane no fa mu.\nƆsraani pa nokwafo\nbɛdi nkonim daa.\n\nƐnde meremia so\nmakodu kwan n'ase.\nNea sesɛɛ masoɛ yi,\nɛnyɛ me fi no nen.\nOnyankopɔn kuro no,\nsoro Yerusalem,\nhann ne ɔdɔ kuro no,\nm'ahotɔ fi no nen!",
+      "lrpmTag": "LRPM.HYMN.TW.001",
+      "lrpmTags": [
+        "LRPM.THEME.FAITH",
+        "LRPM.THEME.PILGRIMAGE"
+      ],
+      "tags": [
+        "LRPM.THEME.FAITH",
+        "LRPM.THEME.PILGRIMAGE"
+      ]
+    }
+  ]
+}
