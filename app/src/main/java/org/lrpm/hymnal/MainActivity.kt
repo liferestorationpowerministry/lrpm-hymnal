@@ -2169,6 +2169,7 @@ private fun SettingsScreen(current: String, pending: String, onPending: (String)
 private fun MinistryScreen() {
     val context = LocalContext.current
     val ministrySite = "https://lrpm.floot.app"
+    val ministrySitePrevious = "https://life-restoration-power-ministry-int.netlify.app"
     val phone = "+233551656753"
     val whatsapp = "https://wa.me/233551656753"
     val facebook = "https://www.facebook.com/share/1EZrGpAJ3S/"
@@ -2186,7 +2187,7 @@ private fun MinistryScreen() {
         android.widget.Toast.makeText(context, "$label copied", android.widget.Toast.LENGTH_SHORT).show()
     }
     fun shareMinistry() {
-        val details = "LIFE RESTORATION POWER MINISTRY\nRestoring Lives. Raising Destinies. Releasing Power.\nFounder & Prophetess in Charge: Prophetess Mama Rosalina Agbekpornu\nOkominibre, Off Tebu Road, Kasoa, Ghana\nServices: Wed 7–9 PM, Thu 9 AM–1 PM, Fri 7–9 PM, Sun 9 AM–12:30 PM\nPhone/WhatsApp: 055 165 6753\nWebsite: $ministrySite\nFacebook: $facebook\nInstagram: $instagram\nTikTok: $tiktok\nMTN MoMo: $momoNumber\nAccount name: $momoRecipient"
+        val details = "LIFE RESTORATION POWER MINISTRY\nRestoring Lives. Raising Destinies. Releasing Power.\nFounder & Prophetess in Charge: Prophetess Mama Rosalina Agbekpornu\nOkominibre, Off Tebu Road, Kasoa, Ghana\nServices: Wed 7–9 PM, Thu 9 AM–1 PM, Fri 7–9 PM, Sun 9 AM–12:30 PM\nPhone/WhatsApp: 055 165 6753\nWebsite: $ministrySite\nPrevious ministry website: $ministrySitePrevious\nFacebook: $facebook\nInstagram: $instagram\nTikTok: $tiktok\nMTN MoMo: $momoNumber\nAccount name: $momoRecipient"
         val send = Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_TEXT, details) }
         context.startActivity(Intent.createChooser(send, "Share LRPM"))
     }
@@ -2302,8 +2303,25 @@ private fun MinistryScreen() {
                     OutlinedButton(onClick = { shareMinistry() }, modifier = Modifier.fillMaxWidth()) {
                         Icon(Icons.Filled.Share, null); Spacer(Modifier.width(7.dp)); Text("Share ministry contact card")
                     }
-                    TextButton(onClick = { openLink(ministrySite) }, modifier = Modifier.fillMaxWidth()) {
-                        Text("Visit official ministry website  ↗")
+                    Surface(color = Color.White, shape = RoundedCornerShape(14.dp), border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .3f))) {
+                        Row(Modifier.fillMaxWidth().padding(start = 14.dp, end = 6.dp, top = 5.dp, bottom = 5.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f)) {
+                                Text("Current ministry website", color = Navy, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
+                                Text("Open the current LRPM website", color = Muted, fontSize = 10.sp)
+                            }
+                            IconButton(onClick = { openLink(ministrySite) }) { Icon(Icons.Filled.OpenInNew, "Open current ministry website", tint = Gold) }
+                            IconButton(onClick = { copyText("Website link", ministrySite) }) { Icon(Icons.Filled.ContentCopy, "Copy current ministry website link", tint = Muted) }
+                        }
+                    }
+                    Surface(color = Color.White, shape = RoundedCornerShape(14.dp), border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .3f))) {
+                        Row(Modifier.fillMaxWidth().padding(start = 14.dp, end = 6.dp, top = 5.dp, bottom = 5.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f)) {
+                                Text("Previous ministry website", color = Navy, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
+                                Text("Open the earlier LRPM website", color = Muted, fontSize = 10.sp)
+                            }
+                            IconButton(onClick = { openLink(ministrySitePrevious) }) { Icon(Icons.Filled.OpenInNew, "Open previous ministry website", tint = Gold) }
+                            IconButton(onClick = { copyText("Previous website link", ministrySitePrevious) }) { Icon(Icons.Filled.ContentCopy, "Copy previous ministry website link", tint = Muted) }
+                        }
                     }
                 }
             }
@@ -2322,6 +2340,9 @@ private fun MinistryScreen() {
                             Icon(icon, null, tint = Gold)
                             Spacer(Modifier.width(11.dp))
                             Text(label, Modifier.weight(1f), color = Navy, fontWeight = FontWeight.SemiBold)
+                            IconButton(onClick = { copyText("$label link", url) }, modifier = Modifier.size(38.dp)) {
+                                Icon(Icons.Filled.ContentCopy, "Copy $label link", tint = Muted, modifier = Modifier.size(17.dp))
+                            }
                             Icon(Icons.Filled.OpenInNew, null, tint = Muted)
                         }
                     }
