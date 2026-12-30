@@ -48,6 +48,8 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         runCatching { LrpmAccountService.handleDeepLink(intent) }
+        // A cold-start OAuth return arrives through onCreate rather than onNewIntent.
+        if (intent?.data != null) authCallbackVersion = 1
         setContent { LrpmHymnalApp(authCallbackVersion) }
     }
 
