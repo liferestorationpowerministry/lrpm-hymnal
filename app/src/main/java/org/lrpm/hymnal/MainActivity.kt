@@ -769,10 +769,54 @@ private fun HomeWorshipTools() {
         }
         WorshipFocusTimer()
         LocalPrayerList()
+        LocalWorshipSetLibrary()
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             WorshipMiniCard("Daily focus", "Praise & thanksgiving", Icons.Filled.Celebration, Modifier.weight(1f))
             WorshipMiniCard("Worship reminder", "Make time to sing", Icons.Filled.NotificationsActive, Modifier.weight(1f))
         }
+    }
+}
+
+@Composable
+private fun LocalWorshipSetLibrary() {
+    val context = LocalContext.current
+    val prefs = remember { context.getSharedPreferences("lrpm_hymnal_hymn_notes", android.content.Context.MODE_PRIVATE) }
+    var revision by remember { mutableIntStateOf(0) }
+    val sets = remember(revision) {
+        runCatching { org.json.JSONObject(prefs.getString("worship_sets", "{}") ?: "{}") }
+            .getOrDefault(org.json.JSONObject())
+    }
+    val namesArray = sets.names()
+    val names = if (namesArray == null) emptyList() else
+        (0 until namesArray.length()).map { namesArray.optString(it) }.filter { it.isNotBlank() }.sorted()
+    Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
+        SectionHeading("My worship sets", "Build offline collections of hymns for services and personal worship")
+        if (names.isEmpty()) {
+            Surface(color = Color.White, shape = RoundedCornerShape(15.dp)) {
+                Text("No worship sets yet. Open any hymn and choose “Add to a worship set” to create your first collection.", color = Muted, fontSize = 12.sp, modifier = Modifier.fillMaxWidth().padding(14.dp))
+            }
+        } else {
+            names.forEach { name ->
+                val count = sets.optJSONArray(name)?.length() ?: 0
+                Surface(color = Color.White, shape = RoundedCornerShape(14.dp), border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .2f))) {
+                    Row(Modifier.fillMaxWidth().padding(start = 13.dp, end = 4.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Filled.QueueMusic, null, tint = Gold)
+                        Spacer(Modifier.width(10.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text(name, color = Navy, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+                            Text("$count hymns · saved on this device", color = Muted, fontSize = 10.sp)
+                        }
+                        IconButton(onClick = {
+                            val updated = runCatching { org.json.JSONObject(prefs.getString("worship_sets", "{}") ?: "{}") }.getOrDefault(org.json.JSONObject())
+                            updated.remove(name)
+                            prefs.edit().putString("worship_sets", updated.toString()).apply()
+                            revision++
+                        }) { Icon(Icons.Filled.DeleteOutline, "Delete worship set", tint = Muted) }
+                    }
+                }
+            }
+        }
+        Text("Worship sets store hymn selections offline. Licensed music recordings are managed separately.", color = Muted, fontSize = 10.sp)
     }
 }
 
