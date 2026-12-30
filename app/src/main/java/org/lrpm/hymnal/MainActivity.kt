@@ -483,25 +483,70 @@ private fun MainShell(
                 drawerContainerColor = Navy,
                 drawerContentColor = Ivory
             ) {
-                Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 24.dp)) {
-                    Text("LRPM HYMNAL", color = GoldLight, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
-                    Text("LIFE RESTORATION POWER MINISTRY", color = Ivory.copy(alpha = .7f), fontSize = 9.sp, letterSpacing = 1.sp)
-                    Spacer(Modifier.height(22.dp))
-                    Text("QUICK ACCESS", color = Gold, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp)
+                Column(
+                    Modifier.fillMaxWidth()
+                        .background(Brush.verticalGradient(listOf(Color(0xFF193657), Navy)))
+                        .padding(horizontal = 18.dp, vertical = 20.dp)
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text("LRPM HYMNAL", color = GoldLight, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = .7.sp)
+                            Text("LIFE RESTORATION POWER MINISTRY", color = Ivory.copy(alpha = .72f), fontSize = 9.sp, letterSpacing = 1.sp)
+                        }
+                        Surface(
+                            shape = CircleShape,
+                            color = Color.White.copy(alpha = .09f),
+                            border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .65f))
+                        ) {
+                            IconButton(
+                                onClick = {
+                                    drawerScope.launch {
+                                        runCatching { drawerState.close() }
+                                    }
+                                },
+                                modifier = Modifier.size(42.dp)
+                            ) {
+                                Icon(Icons.Filled.Close, contentDescription = "Close menu", tint = GoldLight)
+                            }
+                        }
+                    }
+                    Spacer(Modifier.height(17.dp))
+                    Surface(
+                        shape = RoundedCornerShape(15.dp),
+                        color = Color.White.copy(alpha = .06f),
+                        border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .28f))
+                    ) {
+                        Row(Modifier.fillMaxWidth().padding(13.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Filled.AutoAwesome, contentDescription = null, tint = Gold, modifier = Modifier.size(21.dp))
+                            Spacer(Modifier.width(10.dp))
+                            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Text("YOUR WORSHIP SPACE", color = GoldLight, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                                Text("Quick access to your hymnal tools", color = Ivory.copy(alpha = .72f), fontSize = 10.sp)
+                            }
+                        }
+                    }
+                    Spacer(Modifier.height(20.dp))
+                    Text("QUICK ACCESS", color = Gold, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.3.sp)
                 }
                 @Composable
                 fun drawerItem(label: String, subtitle: String, icon: androidx.compose.ui.graphics.vector.ImageVector, action: () -> Unit) {
                     NavigationDrawerItem(
                         icon = { Icon(icon, null, tint = GoldLight) },
                         label = {
-                            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
                                 Text(label, color = Ivory, fontWeight = FontWeight.SemiBold)
                                 Text(subtitle, color = Ivory.copy(alpha = .62f), fontSize = 10.sp)
                             }
                         },
                         selected = false,
-                        onClick = { drawerScope.launch { drawerState.close(); action() } },
+                        onClick = {
+                            drawerScope.launch {
+                                runCatching { drawerState.close() }
+                                runCatching { action() }
+                            }
+                        },
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp),
+                        shape = RoundedCornerShape(14.dp),
                         colors = NavigationDrawerItemDefaults.colors(
                             unselectedContainerColor = Color.Transparent,
                             selectedContainerColor = NavyLight
@@ -515,7 +560,12 @@ private fun MainShell(
                 }
                 drawerItem("About LRPM HYMNAL", "App information and credits", Icons.Filled.Info) { showAbout = true }
                 Spacer(Modifier.weight(1f))
-                Text("Restoring Lives. Raising Destinies. Releasing Power.", color = GoldLight.copy(alpha = .72f), fontSize = 10.sp, modifier = Modifier.padding(20.dp))
+                Text(
+                    "Restoring Lives. Raising Destinies. Releasing Power.",
+                    color = GoldLight.copy(alpha = .72f), fontSize = 10.sp,
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 22.dp),
+                    textAlign = TextAlign.Center
+                )
             }
         }
     ) {
