@@ -82,6 +82,13 @@ object LrpmAccountService {
         client.auth.resetPasswordForEmail(email.trim(), redirectUrl = AUTH_REDIRECT)
     }
 
+    suspend fun updatePassword(newPassword: String) {
+        require(newPassword.length >= 8) { "Use a password with at least 8 characters." }
+        client.auth.updateUser {
+            password = newPassword
+        }
+    }
+
     suspend fun signInWithGoogle() {
         client.auth.signInWith(Google, redirectUrl = AUTH_REDIRECT)
     }
