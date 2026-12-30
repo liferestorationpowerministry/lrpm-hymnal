@@ -51,6 +51,7 @@ fun AccountScreen(
     var confirmPassword by remember { mutableStateOf("") }
     var message by remember { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
+    var registrationPending by remember { mutableStateOf(false) }
     var showPassword by remember { mutableStateOf(false) }
     var showConfirmPassword by remember { mutableStateOf(false) }
     val context = LocalContext.current
@@ -134,7 +135,8 @@ fun AccountScreen(
                                     onSignedIn()
                                 } else {
                                     onRegistrationSubmitted()
-                                    message = "Registration received. Check your email and verify your address before signing in."
+                                    registrationPending = true
+                                    message = "Your account has been created. Open the verification email sent to $email, then return here to sign in."
                                 }
                             }
                             "reset" -> {
@@ -185,6 +187,27 @@ fun AccountScreen(
             }, enabled = !busy, modifier = Modifier.fillMaxWidth().height(48.dp)) {
                 Icon(Icons.Filled.Login, null); Spacer(Modifier.width(8.dp)); Text("Continue with Google")
             }
+        }
+
+        if (mode == "register" && registrationPending) {
+            OutlinedButton(
+                onClick = {
+                    scope.launch {
+                        busy = true
+                        message = null
+                        try {
+                            LrpmAccountService.resendSignupConfirmation(email)
+                            message = "A new verification email has been requested. Check your inbox and spam folder."
+                        } catch (e: Exception) {
+                            message = e.message ?: "We could not resend the verification email. Please try again later."
+                        } finally {
+                            busy = false
+                        }
+                    }
+                },
+                enabled = !busy && email.isNotBlank(),
+                modifier = Modifier.fillMaxWidth()
+            ) { Text(if (busy) "Please wait…" else "Resend verification email", color = AuthGold) }
         }
 
         if (mode == "signin") {
