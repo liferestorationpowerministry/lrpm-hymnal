@@ -18,6 +18,8 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.LaunchedEffect
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import java.util.UUID
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -82,10 +84,33 @@ private data class Hymn(
 @Composable
 private fun LrpmHymnalApp(authCallbackVersion: Int) {
     val context = LocalContext.current
+    val prefs = remember { context.getSharedPreferences("lrpm_hymnal_state", android.content.Context.MODE_PRIVATE) }
+    var guestId by remember { mutableStateOf(prefs.getString("guest_id", null)) }
+    var signedIn by remember { mutableStateOf(LrpmAccountService.isSignedIn()) }
+    var memberNumber by remember { mutableStateOf<String?>(null) }
+    var accountName by remember { mutableStateOf(LrpmAccountService.currentFullName()) }
+    var accountEmail by remember { mutableStateOf(LrpmAccountService.currentEmail()) }
+    val scope = rememberCoroutineScope()
     var showSplash by remember { mutableStateOf(true) }
-    LaunchedEffect(Unit) { delay(1800); showSplash = false }
+    val splashMessages = listOf(
+        "The Lord is my strength and my song.",
+        "Sing to the Lord a new song.",
+        "Let everything that has breath praise the Lord.",
+        "His mercies are new every morning.",
+        "Worship in spirit and in truth.",
+        "The joy of the Lord is your strength."
+    )
+    val splashMessage = splashMessages[(prefs.getInt("splash_entry_count", 0) + (guestId?.length ?: accountName?.length ?: 0)) % splashMessages.size]
+    LaunchedEffect(Unit) {
+        prefs.edit().putInt("splash_entry_count", prefs.getInt("splash_entry_count", 0) + 1).apply()
+        if (signedIn) {
+            runCatching { LrpmAccountService.currentMemberNumber()?.let { memberNumber = it.toString() } }
+        }
+        delay(1800)
+        showSplash = false
+    }
     var selectedTab by remember { mutableStateOf(Tab.HOME) }
-    var screen by remember { mutableStateOf(Screen.MAIN) }
+    var screen by remember { mutableStateOf(if (signedIn || guestId != null) Screen.MAIN else Screen.ACCOUNT) }
     var selectedLanguage by remember { mutableStateOf("English") }
     var pendingLanguage by remember { mutableStateOf("English") }
     var languageDialog by remember { mutableStateOf(false) }
@@ -124,7 +149,7 @@ private fun LrpmHymnalApp(authCallbackVersion: Int) {
     ) {
         Box(Modifier.fillMaxSize().background(Ivory)) {
             if (showSplash) {
-                SplashScreen()
+                SplashScreen(message = splashMessage, displayName = accountName ?: if (guestId != null) "Guest worshipper" else null)
             } else when (screen) {
                 Screen.SETTINGS -> SettingsScreen(
                     selectedLanguage, pendingLanguage,
@@ -147,8 +172,24 @@ private fun LrpmHymnalApp(authCallbackVersion: Int) {
                 } ?: run { screen = Screen.HYMNS_LIST }
                 Screen.ACCOUNT -> AccountScreen(
                     authCallbackVersion = authCallbackVersion,
-                    onBack = { screen = Screen.MAIN },
-                    onSignedIn = { screen = Screen.MAIN; selectedTab = Tab.PROFILE }
+                    onBack = { if (signedIn || guestId != null) screen = Screen.MAIN },
+                    onSignedIn = {
+                        signedIn = true
+                        guestId = null
+                        prefs.edit().remove("guest_id").apply()
+                        accountName = LrpmAccountService.currentFullName()
+                        accountEmail = LrpmAccountService.currentEmail()
+                        screen = Screen.MAIN
+                        selectedTab = Tab.PROFILE
+                        scope.launch { runCatching { LrpmAccountService.currentMemberNumber()?.let { memberNumber = it.toString() } } }
+                    },
+                    onGuest = {
+                        val newGuestId = guestId ?: "GUEST-" + UUID.randomUUID().toString().replace("-", "").take(8).uppercase()
+                        guestId = newGuestId
+                        prefs.edit().putString("guest_id", newGuestId).apply()
+                        screen = Screen.MAIN
+                        selectedTab = Tab.PROFILE
+                    }
                 )
                 Screen.PLAYER -> PlayerScreen(
                     hymn = selectedHymn, playing = playing,
@@ -165,7 +206,24 @@ private fun LrpmHymnalApp(authCallbackVersion: Int) {
                     hasPlayer = hasOpenedPlayer,
                     isPlaying = playing,
                     onPlayer = { screen = Screen.PLAYER },
-                    favoritesCount = favorites.size
+                    favoritesCount = favorites.size,
+                    isSignedIn = signedIn,
+                    memberId = memberNumber?.let { "LRPM-" + it.padStart(6, '0') },
+                    accountName = accountName,
+                    accountEmail = accountEmail,
+                    guestId = guestId,
+                    onLogout = {
+                        scope.launch {
+                            runCatching { LrpmAccountService.signOut() }
+                            signedIn = false
+                            accountName = null
+                            accountEmail = null
+                            memberNumber = null
+                            guestId = null
+                            prefs.edit().remove("guest_id").apply()
+                            screen = Screen.ACCOUNT
+                        }
+                    }
                 )
             }
             if (languageDialog) {
@@ -183,7 +241,7 @@ private fun LrpmHymnalApp(authCallbackVersion: Int) {
 
 
 @Composable
-private fun SplashScreen() {
+private fun SplashScreen(message: String, displayName: String?) {
     Box(
         Modifier.fillMaxSize().background(
             Brush.verticalGradient(listOf(Navy, Color(0xFF102746), Color(0xFF061326)))
@@ -199,7 +257,8 @@ private fun SplashScreen() {
                 Text("LRPM", color = GoldLight, fontSize = 25.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 2.sp)
             }
             Text("LRPM HYMNAL", color = Ivory, fontSize = 27.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 2.sp)
-            Text("Songs of faith • Worship • Praise", color = GoldLight, fontSize = 13.sp)
+            displayName?.let { Text("Welcome, $it", color = GoldLight, fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
+            Text(message, color = Color.White, fontSize = 15.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(horizontal = 28.dp))
             Text("LIFE RESTORATION POWER MINISTRY", color = Color.White.copy(alpha = .7f), fontSize = 10.sp, letterSpacing = 1.4.sp)
         }
         Text(
@@ -215,7 +274,9 @@ private fun SplashScreen() {
 private fun MainShell(
     selectedTab: Tab, onTab: (Tab) -> Unit, onOpenSettings: () -> Unit,
     onOpenHymns: () -> Unit, onOpenSignIn: () -> Unit,
-    hasPlayer: Boolean, isPlaying: Boolean, onPlayer: () -> Unit, favoritesCount: Int
+    hasPlayer: Boolean, isPlaying: Boolean, onPlayer: () -> Unit, favoritesCount: Int,
+    isSignedIn: Boolean, memberId: String?, accountName: String?, accountEmail: String?,
+    guestId: String?, onLogout: () -> Unit
 ) {
     Scaffold(
         containerColor = Ivory,
@@ -250,7 +311,10 @@ private fun MainShell(
                 Tab.HOME -> HomeScreen(onOpenHymns, onOpenSettings, favoritesCount)
                 Tab.HYMNS -> HymnsLanding(onOpenHymns)
                 Tab.GIDEON_AI -> GideonAiScreen()
-                Tab.PROFILE -> ProfileScreen(onOpenSettings, favoritesCount, onOpenSignIn)
+                Tab.PROFILE -> ProfileScreen(
+                    onOpenSettings, favoritesCount, onOpenSignIn, isSignedIn,
+                    memberId, accountName, accountEmail, guestId, onLogout
+                )
                 Tab.MINISTRY -> MinistryScreen()
             }
             if (hasPlayer) {
@@ -499,25 +563,35 @@ private fun GideonAiScreen() {
 }
 
 @Composable
-private fun ProfileScreen(onSettings: () -> Unit, favoritesCount: Int, onAccount: () -> Unit) {
+private fun ProfileScreen(
+    onSettings: () -> Unit, favoritesCount: Int, onAccount: () -> Unit,
+    isSignedIn: Boolean, memberId: String?, accountName: String?, accountEmail: String?,
+    guestId: String?, onLogout: () -> Unit
+) {
     Column(Modifier.fillMaxSize().padding(22.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Text("Your profile", color = Navy, fontSize = 28.sp, fontWeight = FontWeight.Bold)
-        Surface(color = Navy, shape = RoundedCornerShape(24.dp)) {
+        Surface(color = Navy, shape = RoundedCornerShape(24.dp), border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .55f))) {
             Row(Modifier.fillMaxWidth().padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(54.dp).clip(CircleShape).background(Gold), contentAlignment = Alignment.Center) {
                     Icon(Icons.Filled.Person, null, tint = Navy, modifier = Modifier.size(30.dp))
                 }
                 Spacer(Modifier.width(14.dp))
-                Column(Modifier.weight(1f)) {
-                    Text("Guest worshipper", color = Color.White, fontWeight = FontWeight.Bold)
-                    Text("Your hymnal works without an account or internet connection.", color = Color.White.copy(alpha = .78f), fontSize = 12.sp)
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(accountName ?: if (isSignedIn) "LRPM member" else "Guest worshipper", color = Color.White, fontWeight = FontWeight.Bold)
+                    Text(if (isSignedIn) (memberId ?: "Member ID loading…") else (guestId ?: "Guest profile"), color = GoldLight, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+                    if (isSignedIn && !accountEmail.isNullOrBlank()) Text(accountEmail, color = Color.White.copy(alpha = .75f), fontSize = 11.sp)
+                    Text(if (isSignedIn) "Your account is active on this phone." else "Guest profile saved on this phone.", color = Color.White.copy(alpha = .78f), fontSize = 11.sp)
                 }
             }
         }
-        ProfileAction("Sign in / Create account", "Optional account and cross-device profile", Icons.Filled.AccountCircle, onAccount)
+        if (isSignedIn) {
+            ProfileAction("Sign out", "Return to the account registration screen", Icons.Filled.Logout, onLogout)
+        } else {
+            ProfileAction("Create permanent account", "Keep your profile with a permanent LRPM ID", Icons.Filled.AccountCircle, onAccount)
+        }
         ProfileAction("My favourites", "$favoritesCount hymns saved on this device", Icons.Filled.Favorite, onSettings)
         ProfileAction("Settings", "Language and app preferences", Icons.Filled.Settings, onSettings)
-        Text("Your favourites stay on this phone, even when you are offline.", color = Muted, fontSize = 12.sp)
+        Text("Your hymnal remains available offline.", color = Muted, fontSize = 12.sp)
         Text("Developer: GIDEON GALLEY-FIADONU", color = Muted, fontSize = 11.sp)
     }
 }
