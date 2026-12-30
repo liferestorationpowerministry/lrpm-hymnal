@@ -41,7 +41,6 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil.compose.AsyncImage
 import androidx.compose.ui.layout.ContentScale
 import org.lrpm.hymnal.auth.AccountScreen
 import org.lrpm.hymnal.auth.LrpmAccountService
@@ -1713,8 +1712,20 @@ private fun MinistryScreen() {
     val instagram = "https://www.instagram.com/Life_Restoration_PM/"
     val tiktok = "https://www.tiktok.com/@liferestorationpo"
     val map = "https://maps.app.goo.gl/h15Y71bJjVgDuumx9"
+    val momoNumber = "0546888663"
+    val momoRecipient = "Mama Mary Sosoo"
     fun openLink(url: String) {
         runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url))) }
+    }
+    fun copyText(label: String, value: String) {
+        val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as ClipboardManager
+        clipboard.setPrimaryClip(ClipData.newPlainText(label, value))
+        android.widget.Toast.makeText(context, "$label copied", android.widget.Toast.LENGTH_SHORT).show()
+    }
+    fun shareMinistry() {
+        val details = "LIFE RESTORATION POWER MINISTRY\nRestoring Lives. Raising Destinies. Releasing Power.\nOkominibre, Off Tebu Road, Kasoa, Ghana\nServices: Wed 7–9 PM, Thu 9 AM–1 PM, Fri 7–9 PM, Sun 9 AM–12:30 PM\nWebsite: $ministrySite\nPhone: 055 165 6753"
+        val send = Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_TEXT, details) }
+        context.startActivity(Intent.createChooser(send, "Share LRPM"))
     }
     LazyColumn(contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 16.dp, bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         item {
@@ -1728,7 +1739,7 @@ private fun MinistryScreen() {
             Box(
                 Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp))
                     .background(Brush.linearGradient(listOf(Color(0xFF061326), Color(0xFF102C4A), Color(0xFF6D542E))))
-                    .border(1.dp, Gold.copy(alpha = .72f), RoundedCornerShape(26.dp))
+                    .border(1.dp, Gold.copy(alpha = .78f), RoundedCornerShape(26.dp))
                     .padding(20.dp)
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(11.dp)) {
@@ -1736,6 +1747,9 @@ private fun MinistryScreen() {
                     Text("Restoring lives.\nRaising destinies.\nReleasing power.", color = Color.White, fontSize = 25.sp, fontWeight = FontWeight.Bold, lineHeight = 31.sp)
                     Text("Established 28 November 2019", color = GoldLight, fontSize = 11.sp)
                     Text("A Christ-centred family of faith, prayer, worship and the Word of God.", color = Color.White.copy(alpha = .82f), fontSize = 12.sp, lineHeight = 18.sp)
+                    OutlinedButton(onClick = { shareMinistry() }, colors = ButtonDefaults.outlinedButtonColors(contentColor = GoldLight)) {
+                        Icon(Icons.Filled.Share, null); Spacer(Modifier.width(7.dp)); Text("Share our ministry")
+                    }
                 }
             }
         }
@@ -1744,19 +1758,19 @@ private fun MinistryScreen() {
                 Text("OUR FOUNDER & PROPHETESS IN CHARGE", color = Color(0xFF9A7437), fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
                 Surface(
                     Modifier.fillMaxWidth(), color = Color(0xFF0A1B31), shape = RoundedCornerShape(24.dp),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .65f)), shadowElevation = 8.dp
+                    border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .72f)), shadowElevation = 9.dp
                 ) {
                     Column {
-                        AsyncImage(
-                            model = "https://lrpm.floot.app/_cdn/static/437c46f7-4301-426c-97f9-801f1067f761-prophetess-mama-rosalina-agbekpornu.jpg",
+                        Image(
+                            painter = painterResource(id = R.drawable.prophetess_mama_rosalina),
                             contentDescription = "Prophetess Mama Rosalina Agbekpornu, Founder and Prophetess in Charge of LRPM",
-                            modifier = Modifier.fillMaxWidth().height(270.dp).clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)),
+                            modifier = Modifier.fillMaxWidth().height(285.dp).clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)),
                             contentScale = ContentScale.Crop
                         )
                         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
-                            Text("PROPHETESS IN CHARGE", color = GoldLight, fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                            Text("FOUNDER & PROPHETESS IN CHARGE", color = GoldLight, fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
                             Text("Prophetess Mama Rosalina Agbekpornu", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                            Text("Founder of LIFE RESTORATION POWER MINISTRY", color = Color.White.copy(alpha = .78f), fontSize = 11.sp)
+                            Text("LIFE RESTORATION POWER MINISTRY", color = GoldLight.copy(alpha = .9f), fontSize = 10.sp)
                             Text("Leading with faith, prayer, the teaching of Scripture and a heart for the restoration and spiritual growth of people.", color = Color.White.copy(alpha = .82f), fontSize = 12.sp, lineHeight = 18.sp)
                         }
                     }
@@ -1766,9 +1780,10 @@ private fun MinistryScreen() {
         item {
             Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
                 Text("WORSHIP WITH US", color = Color(0xFF9A7437), fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                Text("You are warmly invited to join our services.", color = Muted, fontSize = 11.sp)
                 val services = listOf("Wednesday" to "7:00 PM – 9:00 PM", "Thursday" to "9:00 AM – 1:00 PM", "Friday" to "7:00 PM – 9:00 PM", "Sunday" to "9:00 AM – 12:30 PM")
                 services.forEach { (day, time) ->
-                    Surface(color = Color.White, shape = RoundedCornerShape(15.dp), border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .2f))) {
+                    Surface(color = Color.White, shape = RoundedCornerShape(15.dp), border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .25f))) {
                         Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Filled.Schedule, null, tint = Gold)
                             Spacer(Modifier.width(11.dp))
@@ -1780,12 +1795,15 @@ private fun MinistryScreen() {
             }
         }
         item {
-            Surface(color = Color(0xFFF3EBD9), shape = RoundedCornerShape(19.dp)) {
+            Surface(color = Color(0xFFF3EBD9), shape = RoundedCornerShape(19.dp), border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .35f))) {
                 Column(Modifier.padding(17.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
                     Text("VISIT LIFE RESTORATION POWER MINISTRY", color = Color(0xFF8D6B36), fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = .8.sp)
                     Text("Okominibre, Off Tebu Road, Kasoa, Ghana", color = Navy, fontWeight = FontWeight.Bold, fontSize = 14.sp)
                     OutlinedButton(onClick = { openLink(map) }, modifier = Modifier.fillMaxWidth()) {
                         Icon(Icons.Filled.LocationOn, null); Spacer(Modifier.width(7.dp)); Text("Get directions")
+                    }
+                    OutlinedButton(onClick = { copyText("Ministry address", "Okominibre, Off Tebu Road, Kasoa, Ghana") }, modifier = Modifier.fillMaxWidth()) {
+                        Icon(Icons.Filled.ContentCopy, null); Spacer(Modifier.width(7.dp)); Text("Copy address")
                     }
                     OutlinedButton(onClick = { openLink("tel:$phone") }, modifier = Modifier.fillMaxWidth()) {
                         Icon(Icons.Filled.Call, null); Spacer(Modifier.width(7.dp)); Text("Call 055 165 6753")
@@ -1802,6 +1820,7 @@ private fun MinistryScreen() {
         item {
             Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
                 Text("CONNECT WITH THE MINISTRY", color = Color(0xFF9A7437), fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                Text("Follow our official social channels.", color = Muted, fontSize = 11.sp)
                 listOf(
                     Triple("Facebook", facebook, Icons.Filled.Public),
                     Triple("Instagram", instagram, Icons.Filled.CameraAlt),
@@ -1819,13 +1838,19 @@ private fun MinistryScreen() {
             }
         }
         item {
-            Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Navy).border(1.dp, Gold.copy(alpha = .55f), RoundedCornerShape(20.dp)).padding(17.dp)) {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("GIVE TOWARDS THE WORK", color = GoldLight, fontWeight = FontWeight.Bold, fontSize = 13.sp)
-                    Text("MTN Mobile Money", color = Color.White.copy(alpha = .8f), fontSize = 11.sp)
-                    Text("054 688 8663", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
-                    Text("Account name: MAMA MARYSO", color = GoldLight, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
-                    Text("Please verify the recipient name and number before confirming a transfer.", color = Color.White.copy(alpha = .65f), fontSize = 10.sp)
+            Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Brush.linearGradient(listOf(Color(0xFF071426), Color(0xFF173657), Color(0xFF6D542E)))).border(1.dp, Gold.copy(alpha = .72f), RoundedCornerShape(22.dp)).padding(18.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
+                    Text("SUPPORT THE WORK OF THE MINISTRY", color = GoldLight, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                    Text("MTN Mobile Money", color = Color.White.copy(alpha = .82f), fontSize = 11.sp)
+                    Text(momoNumber.chunked(3).joinToString(" "), color = Color.White, fontSize = 23.sp, fontWeight = FontWeight.Bold)
+                    Text("Account name: $momoRecipient", color = GoldLight, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    Text("Copy the details and verify the recipient name before confirming a transfer.", color = Color.White.copy(alpha = .72f), fontSize = 10.sp)
+                    OutlinedButton(onClick = { copyText("MoMo number", momoNumber) }, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.outlinedButtonColors(contentColor = GoldLight)) {
+                        Icon(Icons.Filled.ContentCopy, null); Spacer(Modifier.width(7.dp)); Text("Copy MoMo number")
+                    }
+                    OutlinedButton(onClick = { copyText("MoMo details", "MTN MoMo: $momoNumber\nAccount name: $momoRecipient") }, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.outlinedButtonColors(contentColor = GoldLight)) {
+                        Icon(Icons.Filled.CopyAll, null); Spacer(Modifier.width(7.dp)); Text("Copy payment details")
+                    }
                 }
             }
         }
