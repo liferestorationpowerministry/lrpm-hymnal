@@ -31,6 +31,8 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.lrpm.hymnal.auth.AccountScreen
+import org.lrpm.hymnal.auth.LrpmAccountService
 
 private val Navy = Color(0xFF08172C)
 private val NavyLight = Color(0xFF142B49)
@@ -43,7 +45,14 @@ private val Muted = Color(0xFF718096)
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        runCatching { LrpmAccountService.handleDeepLink(intent) }
         setContent { LrpmHymnalApp() }
+    }
+
+    override fun onNewIntent(intent: android.content.Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        runCatching { LrpmAccountService.handleDeepLink(intent) }
     }
 }
 
@@ -51,7 +60,7 @@ private enum class Tab(val label: String) {
     HOME("Home"), HYMNS("Hymns"), GIDEON_AI("GIDEON AI"), PROFILE("Profile"), MINISTRY("Ministry")
 }
 
-private enum class Screen { MAIN, SETTINGS, HYMNS_LIST, HYMN_DETAIL, PLAYER }
+private enum class Screen { MAIN, SETTINGS, HYMNS_LIST, HYMN_DETAIL, PLAYER, ACCOUNT }
 
 private data class Hymn(
     val id: String,
@@ -131,6 +140,10 @@ private fun LrpmHymnalApp() {
                         onListen = { hasOpenedPlayer = true; playing = true; screen = Screen.PLAYER },
                         onBack = { screen = Screen.HYMNS_LIST })
                 } ?: run { screen = Screen.HYMNS_LIST }
+                Screen.ACCOUNT -> AccountScreen(
+                    onBack = { screen = Screen.MAIN },
+                    onSignedIn = { screen = Screen.MAIN; selectedTab = Tab.PROFILE }
+                )
                 Screen.PLAYER -> PlayerScreen(
                     hymn = selectedHymn, playing = playing,
                     onToggle = { playing = !playing },
@@ -142,7 +155,7 @@ private fun LrpmHymnalApp() {
                     onTab = { selectedTab = it },
                     onOpenSettings = { pendingLanguage = selectedLanguage; screen = Screen.SETTINGS },
                     onOpenHymns = { screen = Screen.HYMNS_LIST },
-                    onOpenSignIn = { /* Guest-first: no account required. */ },
+                    onOpenSignIn = { screen = Screen.ACCOUNT },
                     hasPlayer = hasOpenedPlayer,
                     isPlaying = playing,
                     onPlayer = { screen = Screen.PLAYER },
@@ -231,7 +244,7 @@ private fun MainShell(
                 Tab.HOME -> HomeScreen(onOpenHymns, onOpenSettings, favoritesCount)
                 Tab.HYMNS -> HymnsLanding(onOpenHymns)
                 Tab.GIDEON_AI -> GideonAiScreen()
-                Tab.PROFILE -> ProfileScreen(onOpenSettings, favoritesCount)
+                Tab.PROFILE -> ProfileScreen(onOpenSettings, favoritesCount, onOpenSignIn)
                 Tab.MINISTRY -> MinistryScreen()
             }
             if (hasPlayer) {
@@ -480,7 +493,7 @@ private fun GideonAiScreen() {
 }
 
 @Composable
-private fun ProfileScreen(onSettings: () -> Unit, favoritesCount: Int) {
+private fun ProfileScreen(onSettings: () -> Unit, favoritesCount: Int, onAccount: () -> Unit) {
     Column(Modifier.fillMaxSize().padding(22.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Text("Your profile", color = Navy, fontSize = 28.sp, fontWeight = FontWeight.Bold)
         Surface(color = Navy, shape = RoundedCornerShape(24.dp)) {
@@ -495,6 +508,7 @@ private fun ProfileScreen(onSettings: () -> Unit, favoritesCount: Int) {
                 }
             }
         }
+        ProfileAction("Sign in / Create account", "Optional account and cross-device profile", Icons.Filled.AccountCircle, onAccount)
         ProfileAction("My favourites", "$favoritesCount hymns saved on this device", Icons.Filled.Favorite, onSettings)
         ProfileAction("Settings", "Language and app preferences", Icons.Filled.Settings, onSettings)
         Text("Your favourites stay on this phone, even when you are offline.", color = Muted, fontSize = 12.sp)
