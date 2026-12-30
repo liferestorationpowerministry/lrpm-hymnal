@@ -2278,17 +2278,16 @@ private fun MinistryScreen() {
                 Column(Modifier.padding(17.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
                     Text("VISIT LIFE RESTORATION POWER MINISTRY", color = Color(0xFF8D6B36), fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = .8.sp)
                     Text("Okominibre, Off Tebu Road, Kasoa, Ghana", color = Navy, fontWeight = FontWeight.Bold, fontSize = 14.sp)
-                    OutlinedButton(onClick = { openLink(map) }, modifier = Modifier.fillMaxWidth()) {
-                        Icon(Icons.Filled.LocationOn, null); Spacer(Modifier.width(7.dp)); Text("Get directions")
+                    Text("Kasoa · Ghana", color = Muted, fontSize = 11.sp)
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Icon(Icons.Filled.Place, tint = Gold, contentDescription = "Ministry location")
+                        Text("Use the map pin for turn-by-turn directions to the ministry.", color = Muted, fontSize = 11.sp, lineHeight = 16.sp)
                     }
-                    OutlinedButton(onClick = { copyText("Ministry address", "Okominibre, Off Tebu Road, Kasoa, Ghana") }, modifier = Modifier.fillMaxWidth()) {
-                        Icon(Icons.Filled.ContentCopy, null); Spacer(Modifier.width(7.dp)); Text("Copy address")
+                    OutlinedButton(onClick = { openLink(map) }, modifier = Modifier.fillMaxWidth()) {
+                        Icon(Icons.Filled.Directions, null); Spacer(Modifier.width(7.dp)); Text("Open ministry location in Maps")
                     }
                     OutlinedButton(onClick = { openLink("tel:$phone") }, modifier = Modifier.fillMaxWidth()) {
                         Icon(Icons.Filled.Call, null); Spacer(Modifier.width(7.dp)); Text("Call 055 165 6753")
-                    }
-                    OutlinedButton(onClick = { copyText("Ministry phone number", "055 165 6753") }, modifier = Modifier.fillMaxWidth()) {
-                        Icon(Icons.Filled.ContentCopy, null); Spacer(Modifier.width(7.dp)); Text("Copy phone number")
                     }
                     OutlinedButton(onClick = { openLink(whatsapp) }, modifier = Modifier.fillMaxWidth()) {
                         Icon(Icons.Filled.Chat, null); Spacer(Modifier.width(7.dp)); Text("Chat on WhatsApp")
@@ -2319,9 +2318,6 @@ private fun MinistryScreen() {
                             Icon(Icons.Filled.OpenInNew, null, tint = Muted)
                         }
                     }
-                }
-                OutlinedButton(onClick = { copyText("Ministry social links", "Facebook: $facebook\nInstagram: $instagram\nTikTok: $tiktok") }, modifier = Modifier.fillMaxWidth()) {
-                    Icon(Icons.Filled.ContentCopy, null); Spacer(Modifier.width(7.dp)); Text("Copy all social media links")
                 }
             }
         }
@@ -2362,13 +2358,6 @@ private fun MinistryScreen() {
                     Text("MTN Mobile Money", color = Color.White.copy(alpha = .82f), fontSize = 11.sp)
                     Text("054 688 8663", color = Color.White, fontSize = 23.sp, fontWeight = FontWeight.Bold)
                     Text("Account name: $momoRecipient", color = GoldLight, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-                    Text("Copy the details and verify the recipient name before confirming a transfer.", color = Color.White.copy(alpha = .72f), fontSize = 10.sp)
-                    OutlinedButton(onClick = { copyText("MoMo number", momoNumber) }, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.outlinedButtonColors(contentColor = GoldLight)) {
-                        Icon(Icons.Filled.ContentCopy, null); Spacer(Modifier.width(7.dp)); Text("Copy MoMo number")
-                    }
-                    OutlinedButton(onClick = { copyText("MoMo details", "MTN MoMo: $momoNumber\nAccount name: $momoRecipient") }, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.outlinedButtonColors(contentColor = GoldLight)) {
-                        Icon(Icons.Filled.CopyAll, null); Spacer(Modifier.width(7.dp)); Text("Copy payment details")
-                    }
                 }
             }
         }
