@@ -670,20 +670,6 @@ private fun HomeScreen(
         }
         item {
             Surface(
-                Modifier.fillMaxWidth(),
-                color = Color(0xFFF3EBD9),
-                shape = RoundedCornerShape(18.dp),
-                border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .32f))
-            ) {
-                Column(Modifier.padding(17.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("A WORD ABOUT OUR LEADERSHIP", color = Color(0xFF9A7437), fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
-                    Text("Prophetess Mama Rosalina Agbekpornu", color = Navy, fontWeight = FontWeight.Bold, fontSize = 15.sp)
-                    Text("As Founder and Prophetess in Charge, she leads LRPM's vision of restoring lives, raising destinies and releasing power. We welcome you to make this hymnal part of your daily worship.", color = Ink, fontSize = 11.sp, lineHeight = 17.sp)
-                }
-            }
-        }
-        item {
-            Surface(
                 Modifier.fillMaxWidth().clickable(onClick = onHymns),
                 color = Color.White, shape = RoundedCornerShape(17.dp),
                 border = androidx.compose.foundation.BorderStroke(1.dp, Gold.copy(alpha = .35f))
