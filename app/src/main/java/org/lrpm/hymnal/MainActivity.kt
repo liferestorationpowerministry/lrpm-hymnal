@@ -794,7 +794,7 @@ private fun MainShell(
                         featuredHymn, hymnCounts, hymnsTotal, announcements
                     )
                     Tab.HYMNS -> HymnsLanding(onSelectHymnLanguage, hymnCounts)
-                    Tab.GIDEON_AI -> GideonAiScreen()
+                    Tab.GIDEON_AI -> GideonAiScreen(hymns = hymns.toList(), onOpenHymn = openHymn)
                     Tab.PROFILE -> ProfileScreen(
                         onOpenSettings, onOpenFavorites, favoritesCount, onOpenSignIn, isSignedIn,
                         memberId, accountName, accountEmail, guestId, onLogout
@@ -2150,9 +2150,20 @@ private fun GideonAvatar() {
     }
 }
 
+private fun findGideonHymnMatches(question: String, hymns: List<Hymn>): List<Hymn> {
+    val ignored = setOf("find", "show", "give", "read", "open", "hymn", "hymns", "lyrics", "please", "tell", "about", "what", "the", "for", "me", "you", "of")
+    val words = question.lowercase().replace(Regex("[^\\p{L}\\p{N} ]"), " ").split(Regex("\\s+")).filter { it.length >= 2 && it !in ignored }.toSet()
+    if (words.isEmpty()) return emptyList()
+    return hymns.mapNotNull { hymn ->
+        val titleWords = hymn.title.lowercase().replace(Regex("[^\\p{L}\\p{N} ]"), " ").split(Regex("\\s+")).filter { it.isNotBlank() }.toSet()
+        val score = words.count { it in titleWords }
+        if (score == 0) null else hymn to score
+    }.sortedByDescending { it.second }.take(3).map { it.first }
+}
+
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun GideonAiScreen() {
+private fun GideonAiScreen(hymns: List<Hymn>, onOpenHymn: (Hymn) -> Unit) {
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("lrpm_hymnal_gideon", android.content.Context.MODE_PRIVATE) }
     val messages = remember {
@@ -2199,8 +2210,13 @@ private fun GideonAiScreen() {
         scope.launch {
             busy = true
             try {
-                val answer = GideonAiService.ask(question)
-                messages.add(GideonChatMessage("assistant", answer))
+                val matches = findGideonHymnMatches(question, hymns)
+                val catalogue = hymns.joinToString("\n") { h -> h.title + " — " + h.language + ", " + h.category + (h.number?.let { ", No. " + it } ?: "") + (h.author?.let { ", by " + it } ?: "") }
+                val details = matches.joinToString("\n\n") { h -> "LOCAL MATCH: " + h.title + " (ID " + h.id + ")\nLanguage: " + h.language + "\nNumber: " + (h.number ?: "not assigned") + "\nAuthor: " + (h.author ?: "not recorded") + "\nComposer: " + (h.composer ?: "not recorded") + "\nYear: " + (h.year ?: "not recorded") + "\nScripture: " + (h.scriptureReference ?: "not recorded") + "\nLyrics:\n" + h.lyrics.take(3000) }
+                val facts = "LRPM HYMNAL is the native hymnal app of LIFE RESTORATION POWER MINISTRY, Okominibre, off Tebu Road, Kasoa, Ghana. Website: https://lrpm.floot.app. Author and IT developer: Gideon Galley-Fiadonu. GIDEON AI is named after Gideon in Judges 6–7. It is a hymn and worship study companion.\n\nOFFLINE HYMNS ON THIS DEVICE:\n" + catalogue + "\n\n" + details
+                val answer = GideonAiService.ask(question, facts)
+                val actions = matches.joinToString("") { "\n\n[LRPM_OPEN_HYMN:" + it.id + "]" }
+                messages.add(GideonChatMessage("assistant", answer + actions))
             } catch (_: Exception) {
                 messages.add(GideonChatMessage("assistant", "I’m unable to respond right now. Please check your connection and try again."))
             } finally {
@@ -2292,7 +2308,7 @@ private fun GideonAiScreen() {
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Column(Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    message.text.lines().forEach { line ->
+                                    message.text.substringBefore("[LRPM_OPEN_HYMN:").trim().lines().forEach { line ->
                                         when {
                                             line.startsWith("#") -> Text(line.trimStart('#', ' '), color = Navy, fontSize = 15.sp, fontWeight = FontWeight.Bold)
                                             line.startsWith("- ") || line.startsWith("• ") -> Text("•  " + line.drop(2), color = Ink, fontSize = 13.sp, lineHeight = 20.sp)
@@ -2300,6 +2316,28 @@ private fun GideonAiScreen() {
                                             line.isBlank() -> Spacer(Modifier.height(2.dp))
                                             else -> Text(line, color = Ink, fontSize = 13.sp, lineHeight = 21.sp)
                                         }
+                                    }
+                                }
+                            }
+                            Regex("\\[LRPM_OPEN_HYMN:([^\\]]+)\\]").findAll(message.text).mapNotNull { match ->
+                                hymns.firstOrNull { it.id == match.groupValues[1] }
+                            }.distinctBy { it.id }.forEach { linkedHymn ->
+                                val pulse = rememberInfiniteTransition(label = "hymn-link-glow")
+                                    .animateFloat(0.45f, 1f, infiniteRepeatable(tween(900), RepeatMode.Reverse), label = "hymn-link-alpha")
+                                Surface(
+                                    modifier = Modifier.fillMaxWidth().clickable { onOpenHymn(linkedHymn) },
+                                    color = Navy, shape = RoundedCornerShape(18.dp),
+                                    border = androidx.compose.foundation.BorderStroke(1.5.dp, Gold.copy(alpha = pulse.value)),
+                                    shadowElevation = 10.dp
+                                ) {
+                                    Row(Modifier.padding(horizontal = 15.dp, vertical = 13.dp), verticalAlignment = Alignment.CenterVertically) {
+                                        Icon(Icons.Filled.MenuBook, null, tint = GoldLight)
+                                        Spacer(Modifier.width(9.dp))
+                                        Column(Modifier.weight(1f)) {
+                                            Text("READ THIS HYMN", color = GoldLight, fontWeight = FontWeight.Bold, fontSize = 11.sp, letterSpacing = 1.sp)
+                                            Text(linkedHymn.title, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                                        }
+                                        Icon(Icons.Filled.ArrowForward, "Open hymn", tint = GoldLight)
                                     }
                                 }
                             }

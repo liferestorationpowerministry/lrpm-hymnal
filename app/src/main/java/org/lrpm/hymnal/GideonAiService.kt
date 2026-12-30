@@ -22,7 +22,7 @@ object GideonAiService {
                 connection.setRequestProperty("Authorization", "Bearer " + BuildConfig.SUPABASE_PUBLISHABLE_KEY)
                 val body = JSONObject()
                     .put("message", message.take(6000))
-                    .put("hymnContext", hymnContext.take(2000))
+                    .put("hymnContext", hymnContext.take(24000))
                     .put("language", language)
                 connection.outputStream.use { it.write(body.toString().toByteArray(Charsets.UTF_8)) }
                 val status = connection.responseCode
