@@ -1547,13 +1547,14 @@ private fun ProfileScreen(
 
 @Composable
 private fun SettingsScreen(current: String, pending: String, onPending: (String) -> Unit, onConfirm: () -> Unit, onBack: () -> Unit) {
+    var confirmLanguageChange by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().padding(22.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) { Icon(Icons.Filled.ArrowBack, "Back") }
             Text("Settings", color = Navy, fontSize = 26.sp, fontWeight = FontWeight.Bold)
         }
         Text("App language", color = Navy, fontWeight = FontWeight.Bold)
-        Text("The interface language can only be changed here. You must confirm before the change takes effect.", color = Muted, fontSize = 13.sp)
+        Text("The interface language can only be changed here. Selecting a language does not apply it until you review and confirm the change.", color = Muted, fontSize = 13.sp)
         listOf("English", "Twi", "Ewe", "Ga").forEach { language ->
             Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Color.White).clickable { onPending(language) }.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(language, Modifier.weight(1f), color = Navy)
@@ -1561,8 +1562,24 @@ private fun SettingsScreen(current: String, pending: String, onPending: (String)
             }
         }
         Text("Current interface language: $current", color = Muted, fontSize = 12.sp)
-        Button(onClick = onConfirm, enabled = pending != current, modifier = Modifier.fillMaxWidth()) { Text("Confirm language change") }
+        Button(onClick = { confirmLanguageChange = true }, enabled = pending != current, modifier = Modifier.fillMaxWidth()) { Text("Review language change") }
         Text("Hymn collection language is selected separately while browsing hymns.", color = Muted, fontSize = 12.sp)
+    }
+    if (confirmLanguageChange) {
+        AlertDialog(
+            onDismissRequest = { confirmLanguageChange = false },
+            title = { Text("Change app language?") },
+            text = { Text("Change the LRPM HYMNAL interface language from $current to $pending? You can change it again later in Settings.") },
+            confirmButton = {
+                TextButton(onClick = {
+                    confirmLanguageChange = false
+                    onConfirm()
+                }) { Text("Confirm change") }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmLanguageChange = false }) { Text("Keep current language") }
+            }
+        )
     }
 }
 
