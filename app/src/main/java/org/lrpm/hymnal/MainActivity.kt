@@ -120,7 +120,8 @@ private data class Hymn(
     val history: String? = null,
     val license: String? = null,
     val licenseVersion: String? = null,
-    val licenseUrl: String? = null
+    val licenseUrl: String? = null,
+    val tags: List<String> = emptyList()
 )
 
 // The list intentionally starts empty: no unverified or third-party hymn lyrics are bundled.
@@ -259,7 +260,10 @@ private fun LrpmHymnalApp(authCallbackVersion: Int, passwordRecoveryLink: Boolea
                                 history = item.optString("history").takeIf { it.isNotBlank() },
                                 license = item.optString("license").takeIf { it.isNotBlank() },
                                 licenseVersion = item.optString("licenseVersion").takeIf { it.isNotBlank() },
-                                licenseUrl = item.optString("licenseUrl").takeIf { it.isNotBlank() }
+                                licenseUrl = item.optString("licenseUrl").takeIf { it.isNotBlank() },
+                                tags = (item.optJSONArray("lrpmTags") ?: item.optJSONArray("tags") ?: org.json.JSONArray()).let { tagArray ->
+                                    (0 until tagArray.length()).map { tagArray.optString(it) }.filter { it.isNotBlank() }
+                                }
                             )
                         )
                     }
@@ -2156,7 +2160,9 @@ private fun findGideonHymnMatches(question: String, hymns: List<Hymn>): List<Hym
     if (words.isEmpty()) return emptyList()
     return hymns.mapNotNull { hymn ->
         val titleWords = hymn.title.lowercase().replace(Regex("[^\\p{L}\\p{N} ]"), " ").split(Regex("\\s+")).filter { it.isNotBlank() }.toSet()
-        val score = words.count { it in titleWords }
+        val tagWords = hymn.tags.joinToString(" ").lowercase().replace(Regex("[^\\p{L}\\p{N} ]"), " ").split(Regex("\\s+")).filter { it.isNotBlank() }.toSet()
+        val firstLineWords = hymn.firstLine.lowercase().replace(Regex("[^\\p{L}\\p{N} ]"), " ").split(Regex("\\s+")).filter { it.isNotBlank() }.toSet()
+        val score = words.count { it in titleWords } * 4 + words.count { it in tagWords } * 2 + words.count { it in firstLineWords }
         if (score == 0) null else hymn to score
     }.sortedByDescending { it.second }.take(3).map { it.first }
 }
@@ -2211,7 +2217,7 @@ private fun GideonAiScreen(hymns: List<Hymn>, onOpenHymn: (Hymn) -> Unit) {
             busy = true
             try {
                 val matches = findGideonHymnMatches(question, hymns)
-                val catalogue = hymns.joinToString("\n") { h -> h.title + " — " + h.language + ", " + h.category + (h.number?.let { ", No. " + it } ?: "") + (h.author?.let { ", by " + it } ?: "") }
+                val catalogue = hymns.joinToString("\n") { h -> h.title + " — " + h.language + ", " + h.category + (h.number?.let { ", No. " + it } ?: "") + (h.author?.let { ", by " + it } ?: "") + (if (h.tags.isNotEmpty()) ", tags: " + h.tags.joinToString(", ") else "") }
                 val details = matches.joinToString("\n\n") { h -> "LOCAL MATCH: " + h.title + " (ID " + h.id + ")\nLanguage: " + h.language + "\nNumber: " + (h.number ?: "not assigned") + "\nAuthor: " + (h.author ?: "not recorded") + "\nComposer: " + (h.composer ?: "not recorded") + "\nYear: " + (h.year ?: "not recorded") + "\nScripture: " + (h.scriptureReference ?: "not recorded") + "\nLyrics:\n" + h.lyrics.take(3000) }
                 val facts = "LRPM HYMNAL is the native hymnal app of LIFE RESTORATION POWER MINISTRY, Okominibre, off Tebu Road, Kasoa, Ghana. Website: https://lrpm.floot.app. Author and IT developer: Gideon Galley-Fiadonu. GIDEON AI is named after Gideon in Judges 6–7. It is a hymn and worship study companion.\n\nOFFLINE HYMNS ON THIS DEVICE:\n" + catalogue + "\n\n" + details
                 val answer = GideonAiService.ask(question, facts)

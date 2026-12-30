@@ -39,9 +39,9 @@ Never invent hymn lyrics, authors, composers, dates, tunes, Scripture quotations
   try {
     // Provider listed by https://github.com/mnfst/awesome-free-llm-apis
     // Kilo's OpenAI-compatible free-model gateway does not require an embedded API key.
-    const response = await fetch("https://api.kilo.ai/api/gateway/chat/completions", {
+    const response = await fetch("https://ai-gateway.kilo.ai/api/v1/chat/completions", {
       method: "POST",
-      headers: { "Content-Type": "application/json", "Authorization": "Bearer anonymous" },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         model: "kilo-auto/free",
         messages: [{ role: "system", content: instructions }, { role: "user", content: input }],
